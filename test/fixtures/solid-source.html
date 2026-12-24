@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solid source component verification</title>
+<link rel="stylesheet" href="/solid-design-system/src/styles/theme.css">
+<style>body{padding:1rem;background:var(--color-surface-base);color:var(--color-text-base)}main{display:grid;gap:1.5rem;max-width:48rem}section{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;min-width:0}h1,h2{margin:0;inline-size:100%}</style>
+<script type="module">
+// Same modules, in the same order, as the Studio's Solid preview (src/showcase/preview.js).
+import '/src/components/solid-icon/solid-icon.js';
+import '/solid-design-system/src/components/button/solid-button.js';
+import '/solid-design-system/src/components/solid-input/solid-input.js';
+import '/solid-design-system/src/components/button-group/solid-button-group.js';
+import '/solid-design-system/src/components/icon-button/solid-icon-button.js';
+import '/solid-design-system/src/components/typpography/solid-typography.js';
+window.ready = true;
+</script></head><body><main><h1>Solid source components</h1>
+<section aria-label="Actions"><h2>Actions</h2>
+<solid-button id="action">Save changes</solid-button>
+<solid-button id="disabled" disabled>Unavailable action</solid-button>
+<solid-button id="loading" loading>Saving</solid-button>
+<solid-icon-button id="icon" aria-label="Add to favourites" icon="heart"></solid-icon-button>
+<solid-button-group id="group" aria-label="Document actions"><solid-button>Save</solid-button><solid-button variant="secondary">Cancel</solid-button></solid-button-group>
+</section>
+<section aria-label="Fields"><h2>Fields</h2>
+<solid-input id="email" label="Email address" type="email" helpertext="Use your work email address."></solid-input>
+<solid-input id="postcode" label="Postcode" state="error" helpertext="Enter a valid postcode."></solid-input>
+</section>
+</main></body></html>

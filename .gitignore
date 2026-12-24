@@ -1,0 +1,21 @@
+node_modules
+
+.artifacts/
+
+# Trial font license permits local evaluation only
+/src/fonts/tt_hoves_pro/
+
+# UX/UI Master Studio build output
+packages/*/dist/
+
+# Storybook builds (Solid source and Studio); regenerate from source
+storybook-static/
+
+# Local OS, debug and backup files
+.DS_Store
+*.log
+vitest.config.backup.js
+
+# Earlier AI-agent checkpoint repo for solid-design-system/ (kept, not committed). Rename back to .git to restore.
+solid-design-system/.agent-git-backup/
+

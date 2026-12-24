@@ -1,0 +1,844 @@
+/* templates: styles for this family. Every value comes from a --uxms-* custom property. */
+/* Page layouts: regions are placed with grid areas and container queries (no viewport media queries), so a template
+   adapts to the space it is given, e.g. inside an app shell or a narrow Storybook frame. Logical properties only. */
+
+/* Shared: skip link (revealed by VisuallyHidden focusable) ---------------------------------------- */
+.uxms-template-skip-link > a {
+  color: inherit;
+  font-weight: var(--uxms-semantic-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.uxms-template-skip-link > a:focus-visible {
+  outline: var(--uxms-semantic-focus-width) solid var(--uxms-semantic-color-focus-ring);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+
+/* App shell ---------------------------------------------------------------------------------- */
+.uxms-app-shell {
+  --_header-size: 0px;
+  --_sticky-top: 0px;
+  box-sizing: border-box;
+  position: relative;
+  container: uxms-app-shell / inline-size;
+  min-inline-size: 0;
+  background: var(--uxms-component-app-shell-bg);
+  color: var(--uxms-component-app-shell-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-app-shell[data-sticky] {
+  --_sticky-top: var(--_header-size);
+}
+.uxms-app-shell__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "header" "nav" "main" "aside" "footer";
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+.uxms-app-shell[data-nested] .uxms-app-shell__layout {
+  min-block-size: 0;
+}
+.uxms-app-shell__header {
+  grid-area: header;
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+}
+.uxms-app-shell[data-sticky] .uxms-app-shell__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--uxms-component-app-shell-header-layer);
+}
+.uxms-app-shell__toggle-slot {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  padding-inline-start: var(--uxms-component-app-shell-header-padding-inline);
+  border-block-end: var(--uxms-component-app-shell-border-width) solid var(--uxms-component-app-shell-border-color);
+  background: var(--uxms-component-app-shell-header-bg);
+}
+.uxms-app-shell__header-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.uxms-app-shell__nav {
+  grid-area: nav;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+/* In the shell the side navigation is a full-height column: flush edges, a single end border. */
+.uxms-app-shell__nav > .uxms-side-navigation {
+  flex: 1 1 auto;
+  border-block: 0;
+  border-inline-start: 0;
+  border-radius: 0;
+}
+.uxms-app-shell__main {
+  grid-area: main;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--uxms-component-app-shell-padding);
+  /* The skip link focuses <main>; keep its start clear of the sticky header. */
+  scroll-margin-block-start: var(--_sticky-top);
+}
+.uxms-app-shell__main:focus {
+  outline: none;
+}
+.uxms-app-shell__main:focus-visible {
+  outline: var(--uxms-component-app-shell-focus-ring-width) solid var(--uxms-component-app-shell-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-app-shell-focus-ring-width));
+}
+.uxms-app-shell__aside {
+  grid-area: aside;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--uxms-component-app-shell-region-padding);
+  border-block-start: var(--uxms-component-app-shell-border-width) solid var(--uxms-component-app-shell-border-color);
+  background: var(--uxms-component-app-shell-aside-bg);
+  color: var(--uxms-component-app-shell-aside-fg);
+  overflow-wrap: anywhere;
+}
+.uxms-app-shell__footer {
+  grid-area: footer;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--uxms-component-app-shell-region-padding);
+  border-block-start: var(--uxms-component-app-shell-border-width) solid var(--uxms-component-app-shell-border-color);
+  background: var(--uxms-component-app-shell-footer-bg);
+  color: var(--uxms-component-app-shell-footer-fg);
+  font-size: var(--uxms-component-app-shell-footer-font-size);
+  overflow-wrap: anywhere;
+}
+/* Inside the drawer the navigation fills the sheet; the drawer supplies the surface and edges. */
+.uxms-app-shell__drawer .uxms-side-navigation {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+@container uxms-app-shell (min-width: 64rem) {
+  .uxms-app-shell__layout {
+    grid-template-columns: fit-content(var(--uxms-component-app-shell-nav-width)) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "header header" "nav main" "nav aside" "nav footer";
+  }
+  .uxms-app-shell[data-nav-collapsed] .uxms-app-shell__layout {
+    grid-template-columns: fit-content(var(--uxms-component-app-shell-nav-rail-width)) minmax(0, 1fr);
+  }
+  /* Sticky column with its own scroll, sized to the viewport below the header. */
+  .uxms-app-shell__nav {
+    position: sticky;
+    inset-block-start: var(--_sticky-top);
+    z-index: var(--uxms-component-app-shell-nav-layer);
+    align-self: start;
+    block-size: calc(100vh - var(--_header-size));
+    block-size: calc(100dvh - var(--_header-size));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  /* The icon rail shows tooltips beside it, so it must not clip: it grows instead of scrolling. */
+  .uxms-app-shell[data-nav-collapsed] .uxms-app-shell__nav,
+  .uxms-app-shell__nav:has(> .uxms-side-navigation[data-collapsed]) {
+    block-size: auto;
+    min-block-size: calc(100vh - var(--_header-size));
+    min-block-size: calc(100dvh - var(--_header-size));
+    overflow: visible;
+  }
+}
+@container uxms-app-shell (min-width: 80rem) {
+  .uxms-app-shell[data-has-aside] .uxms-app-shell__layout {
+    grid-template-columns: fit-content(var(--uxms-component-app-shell-nav-width)) minmax(0, 1fr) var(--uxms-component-app-shell-aside-width);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "header header header" "nav main aside" "nav footer footer";
+  }
+  .uxms-app-shell[data-has-aside][data-nav-collapsed] .uxms-app-shell__layout {
+    grid-template-columns: fit-content(var(--uxms-component-app-shell-nav-rail-width)) minmax(0, 1fr) var(--uxms-component-app-shell-aside-width);
+  }
+  .uxms-app-shell__aside {
+    border-block-start: 0;
+    border-inline-start: var(--uxms-component-app-shell-border-width) solid var(--uxms-component-app-shell-border-color);
+  }
+}
+
+/* Shared: the main regions are focused by skip links; only keyboard focus shows a ring (rules below). */
+.uxms-form-layout__main:focus,
+.uxms-detail-layout__main:focus,
+.uxms-dashboard-layout__main:focus,
+.uxms-auth-layout__main:focus,
+.uxms-marketing-layout__main:focus {
+  outline: none;
+}
+
+/* Form layout -------------------------------------------------------------------------------- */
+.uxms-form-layout {
+  --_form-width: var(--uxms-component-form-layout-width-medium);
+  --_pad: var(--uxms-component-form-layout-padding);
+  box-sizing: border-box;
+  container: uxms-form-layout / inline-size;
+  min-inline-size: 0;
+  background: var(--uxms-component-form-layout-bg);
+  color: var(--uxms-component-form-layout-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-form-layout:not([data-nested]) {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+.uxms-form-layout[data-nested] {
+  --_pad: 0px;
+  background: transparent;
+}
+.uxms-form-layout[data-form-width="narrow"] {
+  --_form-width: var(--uxms-component-form-layout-width-narrow);
+}
+.uxms-form-layout[data-form-width="wide"] {
+  --_form-width: var(--uxms-component-form-layout-width-wide);
+}
+.uxms-form-layout__main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-form-layout-gap);
+  min-inline-size: 0;
+  padding: var(--_pad);
+}
+.uxms-form-layout[data-has-actions] .uxms-form-layout__main {
+  padding-block-end: 0;
+}
+.uxms-form-layout__main:focus-visible {
+  outline: var(--uxms-component-form-layout-focus-ring-width) solid var(--uxms-component-form-layout-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-form-layout-focus-ring-width));
+}
+.uxms-form-layout__header {
+  min-inline-size: 0;
+}
+.uxms-form-layout__body {
+  display: grid;
+  gap: var(--uxms-component-form-layout-gap);
+  min-inline-size: 0;
+  margin: 0;
+}
+.uxms-form-layout__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--uxms-component-form-layout-gap);
+  min-inline-size: 0;
+}
+.uxms-form-layout__content {
+  display: grid;
+  gap: var(--uxms-component-form-layout-content-gap);
+  inline-size: 100%;
+  max-inline-size: var(--_form-width);
+  min-inline-size: 0;
+}
+.uxms-form-layout__intro {
+  color: var(--uxms-component-form-layout-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-form-layout__intro > :first-child {
+  margin-block-start: 0;
+}
+.uxms-form-layout__intro > :last-child {
+  margin-block-end: 0;
+}
+.uxms-form-layout__aside {
+  box-sizing: border-box;
+  max-inline-size: var(--_form-width);
+  min-inline-size: 0;
+  padding: var(--uxms-component-form-layout-aside-padding);
+  border: var(--uxms-component-form-layout-border-width) solid var(--uxms-component-form-layout-border-color);
+  border-radius: var(--uxms-component-form-layout-aside-radius);
+  background: var(--uxms-component-form-layout-aside-bg);
+  color: var(--uxms-component-form-layout-aside-fg);
+  overflow-wrap: anywhere;
+}
+.uxms-form-layout__actions {
+  box-sizing: border-box;
+  margin-inline: calc(-1 * var(--_pad));
+  padding-block: var(--uxms-component-form-layout-actions-padding-block);
+  padding-inline: max(var(--_pad), var(--uxms-component-form-layout-actions-padding-block));
+  border-block-start: var(--uxms-component-form-layout-border-width) solid var(--uxms-component-form-layout-border-color);
+  background: var(--uxms-component-form-layout-actions-bg);
+}
+.uxms-form-layout[data-sticky-actions] .uxms-form-layout__actions {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--uxms-component-form-layout-actions-layer);
+}
+.uxms-form-layout__actions-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--uxms-component-form-layout-actions-gap);
+  max-inline-size: var(--_form-width);
+}
+@container uxms-form-layout (min-width: 60rem) {
+  .uxms-form-layout[data-has-aside] .uxms-form-layout__columns {
+    grid-template-columns: minmax(0, var(--_form-width)) minmax(0, var(--uxms-component-form-layout-aside-width));
+    justify-content: start;
+  }
+  .uxms-form-layout__aside {
+    max-inline-size: none;
+  }
+}
+
+/* Detail layout ------------------------------------------------------------------------------ */
+.uxms-detail-layout {
+  --_sidebar-width: var(--uxms-component-detail-layout-sidebar-width-md);
+  box-sizing: border-box;
+  container: uxms-detail-layout / inline-size;
+  min-inline-size: 0;
+  background: var(--uxms-component-detail-layout-bg);
+  color: var(--uxms-component-detail-layout-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-detail-layout:not([data-nested]) {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+.uxms-detail-layout[data-nested] {
+  background: transparent;
+}
+.uxms-detail-layout[data-sidebar-width="sm"] {
+  --_sidebar-width: var(--uxms-component-detail-layout-sidebar-width-sm);
+}
+.uxms-detail-layout[data-sidebar-width="lg"] {
+  --_sidebar-width: var(--uxms-component-detail-layout-sidebar-width-lg);
+}
+.uxms-detail-layout__main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-detail-layout-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-detail-layout-padding);
+}
+.uxms-detail-layout[data-nested] .uxms-detail-layout__main {
+  padding: 0;
+}
+.uxms-detail-layout__main:focus-visible {
+  outline: var(--uxms-component-detail-layout-focus-ring-width) solid var(--uxms-component-detail-layout-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-detail-layout-focus-ring-width));
+}
+.uxms-detail-layout__header,
+.uxms-detail-layout__tabs,
+.uxms-detail-layout__content {
+  min-inline-size: 0;
+}
+.uxms-detail-layout__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--uxms-component-detail-layout-gap);
+  min-inline-size: 0;
+}
+.uxms-detail-layout__primary,
+.uxms-detail-layout__content {
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-detail-layout-content-gap);
+  min-inline-size: 0;
+}
+.uxms-detail-layout__sidebar {
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-detail-layout-sidebar-gap);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+@container uxms-detail-layout (min-width: 56rem) {
+  .uxms-detail-layout[data-has-sidebar] .uxms-detail-layout__body {
+    grid-template-columns: minmax(0, 1fr) var(--_sidebar-width);
+    grid-template-areas: "primary sidebar";
+  }
+  .uxms-detail-layout__primary {
+    grid-area: primary;
+  }
+  .uxms-detail-layout__sidebar {
+    grid-area: sidebar;
+  }
+}
+
+/* Dashboard layout --------------------------------------------------------------------------- */
+.uxms-dashboard-layout {
+  --_columns: 4;
+  box-sizing: border-box;
+  container: uxms-dashboard-layout / inline-size;
+  min-inline-size: 0;
+  background: var(--uxms-component-dashboard-layout-bg);
+  color: var(--uxms-component-dashboard-layout-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-dashboard-layout:not([data-nested]) {
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+.uxms-dashboard-layout[data-nested] {
+  background: transparent;
+}
+.uxms-dashboard-layout__main {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-dashboard-layout-section-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-dashboard-layout-padding);
+}
+.uxms-dashboard-layout[data-nested] .uxms-dashboard-layout__main {
+  padding: 0;
+}
+.uxms-dashboard-layout__main:focus-visible {
+  outline: var(--uxms-component-dashboard-layout-focus-ring-width) solid var(--uxms-component-dashboard-layout-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-dashboard-layout-focus-ring-width));
+}
+.uxms-dashboard-layout__header,
+.uxms-dashboard-layout__toolbar,
+.uxms-dashboard-layout__kpis,
+.uxms-dashboard-layout__content {
+  min-inline-size: 0;
+}
+.uxms-dashboard-layout__kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--uxms-component-dashboard-layout-kpi-min-width)), 1fr));
+  gap: var(--uxms-component-dashboard-layout-gap);
+}
+.uxms-dashboard-layout__kpi-row > * {
+  min-inline-size: 0;
+}
+.uxms-dashboard-layout__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--uxms-component-dashboard-layout-gap);
+}
+.uxms-dashboard-layout[data-columns="1"] .uxms-dashboard-layout__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.uxms-dashboard-layout__widget {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-dashboard-layout-widget-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-dashboard-layout-widget-padding);
+  border: var(--uxms-component-dashboard-layout-widget-border-width) solid var(--uxms-component-dashboard-layout-widget-border-color);
+  border-radius: var(--uxms-component-dashboard-layout-widget-radius);
+  background: var(--uxms-component-dashboard-layout-widget-bg);
+  color: var(--uxms-component-dashboard-layout-widget-fg);
+  box-shadow: var(--uxms-component-dashboard-layout-widget-shadow);
+}
+.uxms-dashboard-layout__widget-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--uxms-space-2);
+  min-inline-size: 0;
+}
+.uxms-dashboard-layout__widget-heading {
+  display: grid;
+  gap: var(--uxms-space-1);
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+.uxms-dashboard-layout__widget-title {
+  margin: 0;
+  font-family: var(--uxms-component-dashboard-layout-widget-title-font-family);
+  font-size: var(--uxms-component-dashboard-layout-widget-title-font-size);
+  font-weight: var(--uxms-component-dashboard-layout-widget-title-font-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+  line-height: var(--uxms-semantic-font-role-heading-line-height);
+  overflow-wrap: anywhere;
+}
+.uxms-dashboard-layout__widget-description {
+  margin: 0;
+  color: var(--uxms-component-dashboard-layout-widget-muted);
+  font-size: var(--uxms-semantic-font-size-sm);
+  overflow-wrap: anywhere;
+}
+.uxms-dashboard-layout__widget-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uxms-space-2);
+}
+.uxms-dashboard-layout__widget-body {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+@container uxms-dashboard-layout (min-width: 40rem) {
+  .uxms-dashboard-layout .uxms-dashboard-layout__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uxms-dashboard-layout__widget:not([data-span="1"]) {
+    grid-column: auto / span 2;
+  }
+}
+@container uxms-dashboard-layout (min-width: 64rem) {
+  .uxms-dashboard-layout .uxms-dashboard-layout__grid {
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+  }
+  .uxms-dashboard-layout[data-columns="auto"] .uxms-dashboard-layout__grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--uxms-component-dashboard-layout-widget-min-width)), 1fr));
+  }
+  .uxms-dashboard-layout__widget[data-span="1"] {
+    grid-column: auto / span 1;
+  }
+  .uxms-dashboard-layout__widget[data-span="2"] {
+    grid-column: auto / span 2;
+  }
+  .uxms-dashboard-layout__widget[data-span="3"] {
+    grid-column: auto / span 3;
+  }
+  .uxms-dashboard-layout__widget[data-span="4"] {
+    grid-column: auto / span 4;
+  }
+}
+
+/* Auth layout -------------------------------------------------------------------------------- */
+.uxms-auth-layout {
+  box-sizing: border-box;
+  container: uxms-auth-layout / inline-size;
+  min-inline-size: 0;
+  background: var(--uxms-component-auth-layout-bg);
+  color: var(--uxms-component-auth-layout-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-auth-layout__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+.uxms-auth-layout[data-nested] .uxms-auth-layout__frame {
+  min-block-size: 0;
+}
+.uxms-auth-layout__main {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: var(--uxms-component-auth-layout-padding);
+}
+.uxms-auth-layout__main:focus-visible {
+  outline: var(--uxms-component-auth-layout-focus-ring-width) solid var(--uxms-component-auth-layout-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-auth-layout-focus-ring-width));
+}
+.uxms-auth-layout__panel {
+  display: grid;
+  gap: var(--uxms-component-auth-layout-gap);
+  inline-size: 100%;
+  max-inline-size: var(--uxms-component-auth-layout-card-width);
+  min-inline-size: 0;
+}
+.uxms-auth-layout__brand {
+  display: flex;
+  justify-content: center;
+  min-inline-size: 0;
+}
+.uxms-auth-layout__card {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--uxms-component-auth-layout-card-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-auth-layout-card-padding);
+  border: var(--uxms-component-auth-layout-border-width) solid var(--uxms-component-auth-layout-border-color);
+  border-radius: var(--uxms-component-auth-layout-corners);
+  clip-path: var(--uxms-component-auth-layout-clip);
+  background: var(--uxms-component-auth-layout-card-bg);
+  color: var(--uxms-component-auth-layout-card-fg);
+  box-shadow: var(--uxms-component-auth-layout-shadow);
+}
+.uxms-auth-layout__heading {
+  display: grid;
+  gap: var(--uxms-space-2);
+}
+.uxms-auth-layout__title {
+  margin: 0;
+  font-family: var(--uxms-component-auth-layout-title-font-family);
+  font-size: var(--uxms-component-auth-layout-title-font-size);
+  font-weight: var(--uxms-component-auth-layout-title-font-weight);
+  line-height: var(--uxms-component-auth-layout-title-line-height);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+  overflow-wrap: anywhere;
+}
+.uxms-auth-layout__description {
+  margin: 0;
+  color: var(--uxms-component-auth-layout-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-auth-layout__body {
+  display: grid;
+  gap: var(--uxms-component-auth-layout-card-gap);
+  min-inline-size: 0;
+}
+.uxms-auth-layout__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--uxms-space-2) var(--uxms-space-4);
+  color: var(--uxms-component-auth-layout-muted);
+  font-size: var(--uxms-semantic-font-size-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.uxms-auth-layout__aside {
+  display: none;
+}
+@container uxms-auth-layout (max-width: 30rem) {
+  .uxms-auth-layout__card {
+    padding: var(--uxms-component-auth-layout-padding);
+  }
+}
+@container uxms-auth-layout (min-width: 64rem) {
+  .uxms-auth-layout[data-variant="split"] .uxms-auth-layout__frame {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .uxms-auth-layout[data-variant="split"] .uxms-auth-layout__aside {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    min-inline-size: 0;
+    padding: var(--uxms-component-auth-layout-aside-padding);
+    /* Transparent border: the panel edge stays visible in forced-colours mode. */
+    border-inline-start: var(--uxms-component-auth-layout-border-width) solid transparent;
+    background: var(--uxms-component-auth-layout-aside-bg);
+    color: var(--uxms-component-auth-layout-aside-fg);
+  }
+}
+.uxms-auth-layout__aside-content {
+  display: grid;
+  gap: var(--uxms-space-3);
+  max-inline-size: 32rem;
+  font-size: var(--uxms-semantic-font-size-lg);
+  overflow-wrap: anywhere;
+}
+.uxms-auth-layout__aside-content :is(p, figcaption, small, cite) {
+  color: var(--uxms-component-auth-layout-aside-muted);
+}
+.uxms-auth-layout__aside-content :is(h2, h3, blockquote, strong) {
+  color: var(--uxms-component-auth-layout-aside-fg);
+}
+
+/* Marketing layout --------------------------------------------------------------------------- */
+.uxms-marketing-layout {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  background: var(--uxms-component-marketing-layout-bg);
+  color: var(--uxms-component-marketing-layout-fg);
+  font-family: var(--uxms-semantic-font-family-body);
+}
+.uxms-marketing-layout[data-nested] {
+  min-block-size: 0;
+}
+.uxms-marketing-layout__header {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border-block-end: var(--uxms-component-marketing-layout-border-width) solid var(--uxms-component-marketing-layout-border-color);
+  background: var(--uxms-component-marketing-layout-header-bg);
+  color: var(--uxms-component-marketing-layout-header-fg);
+}
+.uxms-marketing-layout[data-sticky] .uxms-marketing-layout__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--uxms-component-marketing-layout-header-layer);
+}
+.uxms-marketing-layout__header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uxms-space-2) var(--uxms-space-4);
+  min-block-size: var(--uxms-component-marketing-layout-header-min-height);
+  padding-block: var(--uxms-component-marketing-layout-header-padding-block);
+}
+.uxms-marketing-layout__main {
+  flex: 1 0 auto;
+  min-inline-size: 0;
+}
+.uxms-marketing-layout__main:focus-visible {
+  outline: var(--uxms-component-marketing-layout-focus-ring-width) solid var(--uxms-component-marketing-layout-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-marketing-layout-focus-ring-width));
+}
+.uxms-marketing-layout[data-sticky] .uxms-marketing-layout__main :is([id], [tabindex="-1"]) {
+  scroll-margin-block-start: calc(var(--uxms-component-marketing-layout-header-min-height) + 2 * var(--uxms-component-marketing-layout-header-padding-block));
+}
+.uxms-marketing-layout__footer {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-block: var(--uxms-component-marketing-layout-footer-padding-block);
+  border-block-start: var(--uxms-component-marketing-layout-border-width) solid var(--uxms-component-marketing-layout-border-color);
+  background: var(--uxms-component-marketing-layout-footer-bg);
+  color: var(--uxms-component-marketing-layout-footer-fg);
+  font-size: var(--uxms-component-marketing-layout-footer-font-size);
+  overflow-wrap: anywhere;
+}
+
+/* Marketing section -------------------------------------------------------------------------- */
+.uxms-marketing-section {
+  --_bg: var(--uxms-component-marketing-section-default-bg);
+  --_fg: var(--uxms-component-marketing-section-default-fg);
+  --_muted: var(--uxms-component-marketing-section-default-muted);
+  --_eyebrow: var(--uxms-component-marketing-section-default-eyebrow);
+  --_title-size: var(--uxms-component-marketing-section-title-font-size-md);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-block: var(--uxms-component-marketing-section-padding-block-md);
+  /* Transparent border: section edges stay visible in forced-colours mode. */
+  border-block-start: var(--uxms-component-marketing-section-border-width) solid transparent;
+  background: var(--_bg);
+  color: var(--_fg);
+}
+.uxms-marketing-section:first-child {
+  border-block-start: 0;
+}
+.uxms-marketing-section[data-tone="subtle"] {
+  --_bg: var(--uxms-component-marketing-section-subtle-bg);
+  --_fg: var(--uxms-component-marketing-section-subtle-fg);
+  --_muted: var(--uxms-component-marketing-section-subtle-muted);
+  --_eyebrow: var(--uxms-component-marketing-section-subtle-eyebrow);
+}
+.uxms-marketing-section[data-tone="inverse"] {
+  --_bg: var(--uxms-component-marketing-section-inverse-bg);
+  --_fg: var(--uxms-component-marketing-section-inverse-fg);
+  --_muted: var(--uxms-component-marketing-section-inverse-muted);
+  --_eyebrow: var(--uxms-component-marketing-section-inverse-eyebrow);
+}
+.uxms-marketing-section[data-tone="accent"] {
+  --_bg: var(--uxms-component-marketing-section-accent-bg);
+  --_fg: var(--uxms-component-marketing-section-accent-fg);
+  --_muted: var(--uxms-component-marketing-section-accent-muted);
+  --_eyebrow: var(--uxms-component-marketing-section-accent-eyebrow);
+}
+.uxms-marketing-section[data-size="sm"] {
+  --_title-size: var(--uxms-component-marketing-section-title-font-size-sm);
+  padding-block: var(--uxms-component-marketing-section-padding-block-sm);
+}
+.uxms-marketing-section[data-size="lg"] {
+  --_title-size: var(--uxms-component-marketing-section-title-font-size-lg);
+  padding-block: var(--uxms-component-marketing-section-padding-block-lg);
+}
+.uxms-marketing-section__inner {
+  display: grid;
+  gap: var(--uxms-component-marketing-section-gap);
+}
+.uxms-marketing-section__header {
+  display: grid;
+  gap: var(--uxms-component-marketing-section-header-gap);
+  max-inline-size: var(--uxms-component-marketing-section-header-max-width);
+  min-inline-size: 0;
+  text-align: start;
+}
+.uxms-marketing-section[data-align="center"] .uxms-marketing-section__header {
+  justify-self: center;
+  text-align: center;
+}
+.uxms-marketing-section[data-align="end"] .uxms-marketing-section__header {
+  justify-self: end;
+  text-align: end;
+}
+.uxms-marketing-section[data-align="stretch"] .uxms-marketing-section__header {
+  max-inline-size: none;
+}
+.uxms-marketing-section__eyebrow {
+  margin: 0;
+  color: var(--_eyebrow);
+  font-family: var(--uxms-semantic-font-family-label);
+  font-size: var(--uxms-component-marketing-section-eyebrow-font-size);
+  font-weight: var(--uxms-component-marketing-section-eyebrow-font-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+}
+.uxms-marketing-section__title {
+  margin: 0;
+  color: var(--_fg);
+  font-family: var(--uxms-component-marketing-section-title-font-family);
+  font-size: var(--_title-size);
+  font-weight: var(--uxms-component-marketing-section-title-font-weight);
+  line-height: var(--uxms-component-marketing-section-title-line-height);
+  letter-spacing: var(--uxms-semantic-font-role-display-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-display-text-transform);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.uxms-marketing-section__description {
+  margin: 0;
+  color: var(--_muted);
+  font-size: var(--uxms-component-marketing-section-description-font-size);
+  line-height: var(--uxms-semantic-font-line-height-relaxed);
+  overflow-wrap: anywhere;
+}
+.uxms-marketing-section__content {
+  min-inline-size: 0;
+}
+/* Background media: a photograph or an ambient video covers the band behind a dark scrim, and the content keeps the
+   on-media text roles in every mode (the scrim colour shows while the media loads or if it fails). */
+.uxms-marketing-section[data-media] {
+  --_bg: var(--uxms-semantic-color-overlay-scrim);
+  --_fg: var(--uxms-semantic-color-text-on-media);
+  --_muted: var(--uxms-semantic-color-text-on-media-secondary);
+  --_eyebrow: var(--uxms-semantic-color-text-on-media);
+  position: relative;
+  isolation: isolate;
+}
+.uxms-marketing-section__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.uxms-marketing-section__image,
+.uxms-marketing-section__video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.uxms-marketing-section__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--uxms-semantic-color-overlay-scrim);
+  opacity: var(--_scrim-opacity, var(--uxms-opacity-60));
+  pointer-events: none;
+}
+.uxms-marketing-section[data-media] .uxms-marketing-section__inner {
+  position: relative;
+  z-index: 1;
+}
+.uxms-video-toggle.uxms-marketing-section__toggle {
+  inset-block-end: var(--uxms-semantic-space-inset-md);
+  inset-inline-end: var(--uxms-semantic-space-inset-md);
+}
+
+/* Forced colours: region edges are borders, so they survive; keep the main focus outline visible too. */
+@media (forced-colors: active) {
+  .uxms-app-shell__main:focus-visible,
+  :is(.uxms-form-layout, .uxms-detail-layout, .uxms-dashboard-layout, .uxms-auth-layout, .uxms-marketing-layout) :is(main, div)[tabindex="-1"]:focus-visible {
+    outline-color: Highlight;
+  }
+  .uxms-template-skip-link > a:focus-visible {
+    outline-color: Highlight;
+  }
+  /* Decorative background media gives way to the system colours. */
+  .uxms-marketing-section__media {
+    display: none;
+  }
+}

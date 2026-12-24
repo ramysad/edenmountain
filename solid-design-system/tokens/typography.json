@@ -1,0 +1,101 @@
+{
+  "font": {
+    "family": {
+      "informative": {
+        "value": "system-ui, -apple-system, sans-serif",
+        "type": "fontFamilies"
+      },
+      "expressive": {
+        "value": "'Playfair Display', serif",
+        "type": "fontFamilies"
+      },
+      "ar-informative": {
+        "value": "'Cairo', sans-serif",
+        "type": "fontFamilies"
+      },
+      "ar-expressive": {
+        "value": "'Amiri', serif",
+        "type": "fontFamilies"
+      },
+      "code": {
+        "value": "ui-monospace, SFMono-Regular, Menlo, monospace",
+        "type": "fontFamilies"
+      }
+    },
+    "weight": {
+      "regular": { "value": "400", "type": "fontWeight" },
+      "medium": { "value": "500", "type": "fontWeight" },
+      "semibold": { "value": "600", "type": "fontWeight" },
+      "bold": { "value": "700", "type": "fontWeight" }
+    },
+    "line-height": {
+      "tight": { "value": "1.1", "type": "number" },
+      "heading": { "value": "1.2", "type": "number" },
+      "body": { "value": "1.5", "type": "number" },
+      "relaxed": { "value": "1.75", "type": "number" }
+    },
+    "letter-spacing": {
+      "tight": { "value": "-0.02em", "type": "dimension" },
+      "normal": { "value": "0", "type": "dimension" },
+      "wide": { "value": "0.04em", "type": "dimension" }
+    },
+    "ratio": {
+      "active": { "value": "1.250", "type": "number" }
+    },
+    "size": {
+      "tiny": {
+        "value": "calc(var(--font-size-small) / var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "small": {
+        "value": "calc(var(--font-size-p) / var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "p": { "value": "var(--font-size-base)", "type": "fontSizes" },
+      "h6": {
+        "value": "calc(var(--font-size-p) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "h5": {
+        "value": "calc(var(--font-size-h6) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "h4": {
+        "value": "calc(var(--font-size-h5) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "h3": {
+        "value": "calc(var(--font-size-h4) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "h2": {
+        "value": "calc(var(--font-size-h3) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "h1": {
+        "value": "calc(var(--font-size-h2) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "display-sm": {
+        "value": "calc(var(--font-size-h1) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "display-md": {
+        "value": "calc(var(--font-size-display-sm) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "display-lg": {
+        "value": "calc(var(--font-size-display-md) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "display-xl": {
+        "value": "calc(var(--font-size-display-lg) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      },
+      "display-2xl": {
+        "value": "calc(var(--font-size-display-xl) * var(--font-ratio-active))",
+        "type": "fontSizes"
+      }
+    }
+  }
+}

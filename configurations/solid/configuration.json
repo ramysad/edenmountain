@@ -1,0 +1,40 @@
+{
+  "id": "studio",
+  "name": "Solid Design System configuration",
+  "profileVersion": 1,
+  "properties": {
+    "breakpoints": {},
+    "components": {},
+    "global": {}
+  },
+  "recipes": {},
+  "revision": 2,
+  "schemaVersion": 1,
+  "stories": {
+    "design-systems-solid-foundations--colors": {
+      "color_brand_collection": "{\"added\":[{\"id\":\"4ed5b153-8a2c-42c4-818e-d160af7fa502\",\"name\":\"Added ocean\",\"value\":\"#112233\"}],\"removed\":[\"color_brand_primary_brand\"]}",
+      "color_brand_primary_brand": "#3b82f6",
+      "color_brand_primary_brand_label": "Primary brand",
+      "color_brand_secondary_brand": "#8b5cf6",
+      "color_brand_secondary_brand_label": "Secondary brand",
+      "color_brand_third_brand": "#d946ef",
+      "color_brand_third_brand_label": "Third brand",
+      "color_opacity_scale": "[100,80,60,40,20,10]",
+      "color_system_danger": "#ef4444",
+      "color_system_danger_label": "Danger",
+      "color_system_focus": "#3b82f6",
+      "color_system_focus_label": "Focus",
+      "color_system_neutral": "#6b7280",
+      "color_system_neutral_label": "Neutral",
+      "color_system_slate": "#64748b",
+      "color_system_slate_label": "Slate",
+      "color_system_success": "#22c55e",
+      "color_system_success_label": "Success",
+      "color_system_warning": "#f59e0b",
+      "color_system_warning_label": "Warning"
+    }
+  },
+  "systemId": "solid",
+  "tokens": {},
+  "updatedAt": "2026-11-13T10:56:15.133Z"
+}

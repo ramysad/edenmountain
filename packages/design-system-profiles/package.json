@@ -1,0 +1,24 @@
+{
+  "name": "@uxms/design-system-profiles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Solid capability profile and adapters for UX/UI Master Studio.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "license": "ISC",
+  "dependencies": {
+    "@uxms/configuration-compiler": "0.1.0",
+    "@uxms/property-registry": "0.1.0",
+    "@uxms/token-resolver": "0.1.0",
+    "@uxms/validation-engine": "0.1.0",
+    "@uxms/token-registry": "0.1.0"
+  }
+}

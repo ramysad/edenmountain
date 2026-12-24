@@ -1,0 +1,31 @@
+{
+  "overlay": {
+    "solid": {
+      "scrim": {
+        "value": "color-mix(in srgb, var(--color-neutral-900) 60%, transparent)",
+        "type": "color"
+      },
+      "surface": {
+        "value": "color-mix(in srgb, var(--color-surface-base) 80%, transparent)",
+        "type": "color"
+      },
+
+      "context": {
+        "value": "color-mix(in srgb, var(--color-context-base) 50%, transparent)",
+        "type": "color"
+      }
+    },
+    "gradient": {
+      "context": {
+        "to-top": {
+          "value": "linear-gradient(to top, var(--color-context-base) 0%, transparent 100%)",
+          "type": "color"
+        },
+        "to-bottom": {
+          "value": "linear-gradient(to bottom, color-mix(in srgb, var(--color-context-base) 80%, transparent) 0%, transparent 100%)",
+          "type": "color"
+        }
+      }
+    }
+  }
+}

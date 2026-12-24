@@ -1,0 +1,15 @@
+{
+  "motion": {
+    "duration": {
+      "instant": { "value": "0ms", "type": "time" },
+      "fast": { "value": "120ms", "type": "time" },
+      "normal": { "value": "160ms", "type": "time" },
+      "slow": { "value": "240ms", "type": "time" }
+    },
+    "easing": {
+      "standard": { "value": "cubic-bezier(0.2, 0, 0, 1)", "type": "cubicBezier" },
+      "emphasized": { "value": "cubic-bezier(0.2, 0, 0, 1)", "type": "cubicBezier" },
+      "exit": { "value": "cubic-bezier(0.4, 0, 1, 1)", "type": "cubicBezier" }
+    }
+  }
+}

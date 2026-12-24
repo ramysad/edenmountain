@@ -1,0 +1,38 @@
+{
+  "hash": "272be290",
+  "id": "react-demo",
+  "name": "Lagoon product brand",
+  "properties": {
+    "breakpoints": {},
+    "components": {
+      "card": {
+        "elevation": "elevation.low"
+      }
+    },
+    "global": {
+      "iconPack": "tabler"
+    }
+  },
+  "recipes": {},
+  "revision": 1,
+  "schemaVersion": 1,
+  "systemId": "studio",
+  "tokens": {
+    "accent-palette": "palette.teal",
+    "control-shape": "shape.pill",
+    "neutral-palette": "neutral.slate",
+    "overlay-opacity": 50,
+    "surface-shape": "shape.lg"
+  },
+  "typography": {
+    "roles": {
+      "display": {
+        "latin": "manrope"
+      },
+      "heading": {
+        "latin": "manrope"
+      }
+    }
+  },
+  "updatedAt": "1970-01-01T00:00:00.000Z"
+}

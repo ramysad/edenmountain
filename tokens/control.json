@@ -1,0 +1,156 @@
+{
+  "control": {
+    "size": {
+      "small": {
+        "compact": {
+          "height": {
+            "value": "2rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "0.25rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "0.75rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "0.5rem",
+            "type": "dimension"
+          }
+        },
+        "comfortable": {
+          "height": {
+            "value": "2.5rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "0.5rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "1rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "0.75rem",
+            "type": "dimension"
+          }
+        },
+        "gap": {
+          "value": "0.25rem",
+          "type": "dimension"
+        },
+        "font": {
+          "value": "0.875rem",
+          "type": "dimension"
+        },
+        "icon-size": {
+          "value": "1rem",
+          "type": "dimension"
+        }
+      },
+      "medium": {
+        "compact": {
+          "height": {
+            "value": "2.5rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "0.25rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "1rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "0.75rem",
+            "type": "dimension"
+          }
+        },
+        "comfortable": {
+          "height": {
+            "value": "3rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "0.5rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "1.5rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "1rem",
+            "type": "dimension"
+          }
+        },
+        "gap": {
+          "value": "0.5rem",
+          "type": "dimension"
+        },
+        "font": {
+          "value": "1rem",
+          "type": "dimension"
+        },
+        "icon-size": {
+          "value": "1.25rem",
+          "type": "dimension"
+        }
+      },
+      "large": {
+        "compact": {
+          "height": {
+            "value": "3rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "0.5rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "1.5rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "1rem",
+            "type": "dimension"
+          }
+        },
+        "comfortable": {
+          "height": {
+            "value": "4rem",
+            "type": "dimension"
+          },
+          "block": {
+            "value": "1rem",
+            "type": "dimension"
+          },
+          "text": {
+            "value": "2rem",
+            "type": "dimension"
+          },
+          "icon": {
+            "value": "1.5rem",
+            "type": "dimension"
+          }
+        },
+        "gap": {
+          "value": "0.75rem",
+          "type": "dimension"
+        },
+        "font": {
+          "value": "1.125rem",
+          "type": "dimension"
+        },
+        "icon-size": {
+          "value": "1.5rem",
+          "type": "dimension"
+        }
+      }
+    }
+  }
+}

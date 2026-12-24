@@ -1,0 +1,22 @@
+{
+  "name": "@uxms/token-resolver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Layered alias resolution with provenance, missing-reference and cycle detection, CSS variable output.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@uxms/token-registry": "0.1.0"
+  }
+}

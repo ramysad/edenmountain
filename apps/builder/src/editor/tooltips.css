@@ -1,0 +1,81 @@
+/* Builder hover help (tooltips.tsx). Self-contained colors: it also renders in the canvas document, which has no
+   chrome variables and must not take the edited design system's tokens. */
+.ed-tip {
+  --ed-tip-bg: #1b2230;
+  --ed-tip-text: #ffffff;
+  --ed-tip-muted: #c5ccd5;
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  display: grid;
+  gap: 2px;
+  max-inline-size: min(280px, calc(100vw - 16px));
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--ed-tip-bg);
+  color: var(--ed-tip-text);
+  font: 500 12px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 0.24);
+  animation: ed-tip-in 120ms ease-out;
+}
+
+.ed-tip--doc {
+  gap: 4px;
+  max-inline-size: min(320px, calc(100vw - 16px));
+  padding: 10px 12px;
+}
+
+.ed-tip__title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ed-tip__meta,
+.ed-tip__hint {
+  color: var(--ed-tip-muted);
+  font-size: 11px;
+}
+
+.ed-tip__text {
+  white-space: pre-line;
+}
+
+.ed-tip--doc .ed-tip__text {
+  font-weight: 400;
+}
+
+.ed-tip__hint {
+  margin-block-start: 2px;
+  padding-block-start: 6px;
+  border-block-start: 1px solid rgb(255 255 255 / 0.16);
+}
+
+@keyframes ed-tip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-tip {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ed-tip {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+
+  .ed-tip__meta,
+  .ed-tip__hint {
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,190 @@
+/* primitives-layout: styles for this family. Every value comes from a --uxms-* custom property. */
+
+/* Shared: list elements used as layouts keep their semantics (role="list") but drop bullets and indents. */
+:is(.uxms-stack, .uxms-inline, .uxms-cluster, .uxms-grid):is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+:is(.uxms-stack, .uxms-inline, .uxms-cluster, .uxms-grid) > * {
+  min-inline-size: 0;
+}
+
+/* Stack ------------------------------------------------------------------- */
+.uxms-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--uxms-component-stack-gap);
+  min-inline-size: 0;
+}
+.uxms-stack[data-align="start"] { align-items: flex-start; }
+.uxms-stack[data-align="center"] { align-items: center; }
+.uxms-stack[data-align="end"] { align-items: flex-end; }
+
+/* Inline ------------------------------------------------------------------ */
+/* Flex rows follow the inline direction, so "start" is the right edge in RTL without extra rules. */
+.uxms-inline {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--uxms-component-inline-gap);
+  min-inline-size: 0;
+}
+.uxms-inline[data-wrap] { flex-wrap: wrap; }
+.uxms-inline[data-align="start"] { align-items: flex-start; }
+.uxms-inline[data-align="end"] { align-items: flex-end; }
+.uxms-inline[data-align="stretch"] { align-items: stretch; }
+.uxms-inline[data-justify="center"] { justify-content: center; }
+.uxms-inline[data-justify="end"] { justify-content: flex-end; }
+.uxms-inline[data-justify="between"] { justify-content: space-between; }
+
+/* Cluster ----------------------------------------------------------------- */
+.uxms-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--uxms-component-cluster-gap);
+  min-inline-size: 0;
+}
+.uxms-cluster > * { flex: 0 1 auto; max-inline-size: 100%; }
+.uxms-cluster[data-align="start"] { align-items: flex-start; }
+.uxms-cluster[data-align="end"] { align-items: flex-end; }
+.uxms-cluster[data-align="stretch"] { align-items: stretch; }
+.uxms-cluster[data-justify="center"] { justify-content: center; }
+.uxms-cluster[data-justify="end"] { justify-content: flex-end; }
+.uxms-cluster[data-justify="between"] { justify-content: space-between; }
+
+/* Grid -------------------------------------------------------------------- */
+.uxms-grid {
+  --_min: var(--uxms-component-grid-min-item-width-md);
+  display: grid;
+  gap: var(--uxms-component-grid-gap);
+  /* min(100%, …) lets a single column shrink below the minimum on very narrow screens instead of overflowing. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min)), 1fr));
+  min-inline-size: 0;
+}
+.uxms-grid[data-min-item-width="sm"] { --_min: var(--uxms-component-grid-min-item-width-sm); }
+.uxms-grid[data-min-item-width="lg"] { --_min: var(--uxms-component-grid-min-item-width-lg); }
+/* Fixed column counts apply from the md breakpoint (breakpoint.md = 768px) up. */
+@media (min-width: 768px) {
+  .uxms-grid[data-columns] {
+    grid-template-columns: repeat(var(--_columns), minmax(0, 1fr));
+  }
+}
+
+/* Container --------------------------------------------------------------- */
+.uxms-container {
+  --_max: var(--uxms-component-container-max-width-lg);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--_max);
+  margin-inline: auto;
+  padding-inline: var(--uxms-component-container-padding);
+  min-inline-size: 0;
+}
+.uxms-container[data-width="sm"] { --_max: var(--uxms-component-container-max-width-sm); }
+.uxms-container[data-width="md"] { --_max: var(--uxms-component-container-max-width-md); }
+.uxms-container[data-width="xl"] { --_max: var(--uxms-component-container-max-width-xl); }
+.uxms-container[data-width="full"] { --_max: none; }
+
+/* Divider ----------------------------------------------------------------- */
+/* Lines are borders (not backgrounds) so they stay visible in forced-colours mode. */
+.uxms-divider {
+  box-sizing: border-box;
+  flex: none;
+  align-self: stretch;
+  block-size: 0;
+  margin-block: var(--uxms-component-divider-spacing);
+  margin-inline: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: var(--uxms-component-divider-width) solid var(--uxms-component-divider-color);
+  color: var(--uxms-component-divider-label-color);
+}
+.uxms-divider[data-axis="vertical"] {
+  display: inline-block;
+  inline-size: 0;
+  block-size: auto;
+  min-block-size: 1.5em;
+  margin-block: 0;
+  margin-inline: var(--uxms-component-divider-spacing);
+  vertical-align: middle;
+  border-block-start: 0;
+  border-inline-start: var(--uxms-component-divider-width) solid var(--uxms-component-divider-color);
+}
+.uxms-divider[data-labelled] {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-component-divider-gap);
+  block-size: auto;
+  border: 0;
+  font-family: var(--uxms-component-divider-label-font-family);
+  font-size: var(--uxms-component-divider-label-font-size);
+  font-weight: var(--uxms-component-divider-label-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-tight);
+}
+.uxms-divider[data-labelled]::before,
+.uxms-divider[data-labelled]::after {
+  content: "";
+  flex: 1 1 0;
+  min-inline-size: var(--uxms-component-divider-gap);
+  border-block-start: var(--uxms-component-divider-width) solid var(--uxms-component-divider-color);
+}
+.uxms-divider[data-labelled][data-axis="vertical"] {
+  display: inline-flex;
+  flex-direction: column;
+  inline-size: auto;
+  min-block-size: 4em;
+  border: 0;
+}
+.uxms-divider[data-labelled][data-axis="vertical"]::before,
+.uxms-divider[data-labelled][data-axis="vertical"]::after {
+  min-inline-size: 0;
+  min-block-size: var(--uxms-component-divider-gap);
+  border-block-start: 0;
+  border-inline-start: var(--uxms-component-divider-width) solid var(--uxms-component-divider-color);
+}
+.uxms-divider__label {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Spacer ------------------------------------------------------------------ */
+.uxms-spacer {
+  flex: none;
+  display: block;
+  block-size: var(--uxms-component-spacer-size);
+  inline-size: auto;
+}
+.uxms-spacer[data-axis="horizontal"] {
+  display: inline-block;
+  block-size: 0;
+  inline-size: var(--uxms-component-spacer-size);
+}
+
+/* Visually hidden --------------------------------------------------------- */
+/* The base .uxms-visually-hidden utility (styles.css) hides; the focusable variant is revealed while focused. */
+.uxms-visually-hidden[data-focusable]:is(:focus, :focus-within) {
+  inset-block-start: var(--uxms-component-visually-hidden-padding);
+  inset-inline-start: var(--uxms-component-visually-hidden-padding);
+  z-index: var(--uxms-component-visually-hidden-layer);
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: calc(100% - 2 * var(--uxms-component-visually-hidden-padding));
+  margin: 0;
+  padding: var(--uxms-component-visually-hidden-padding);
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border: var(--uxms-component-visually-hidden-border-width) solid var(--uxms-component-visually-hidden-border-color);
+  border-radius: var(--uxms-component-visually-hidden-radius);
+  background: var(--uxms-component-visually-hidden-bg);
+  color: var(--uxms-component-visually-hidden-fg);
+  box-shadow: var(--uxms-component-visually-hidden-shadow);
+}

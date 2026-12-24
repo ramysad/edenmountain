@@ -1,0 +1,5 @@
+{
+  "note": "Accessibility findings accepted in source designs. scripts/verify-storybook.mjs reports them but does not fail on them; any finding not listed here fails. Remove an entry once its design is fixed. See docs/DESIGN-SYSTEM-ORGANIZATION.md.",
+  "checked": "2026-11-02 (Chromium: light 1440px, dark 1440px, light 390px) - none",
+  "findings": []
+}

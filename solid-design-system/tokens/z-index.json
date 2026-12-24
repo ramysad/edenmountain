@@ -1,0 +1,10 @@
+{
+  "z": {
+    "base": { "value": "0", "type": "number" },
+    "raised": { "value": "10", "type": "number" },
+    "sticky": { "value": "100", "type": "number" },
+    "overlay": { "value": "1000", "type": "number" },
+    "modal": { "value": "1100", "type": "number" },
+    "toast": { "value": "1200", "type": "number" }
+  }
+}

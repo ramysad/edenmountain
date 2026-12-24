@@ -1,0 +1,5 @@
+import { html } from "lit";
+import { createThemeVariables } from "../../utils/theme-tokens.js";
+export default { title: "Design System/Foundations", parameters: { layout: "padded" } };
+export const ColorRoles = { render: () => html`<div class="solid-grid">${Object.entries(createThemeVariables()).filter(([name,value]) => name.startsWith("--action-") && name.endsWith("-default") && value.startsWith("#")).map(([name,value]) => html`<div style="padding:1rem;border:1px solid var(--color-border-control)"><div style=${`height:3rem;background:${value}`}></div><code>${name}</code><p>${value}</p></div>`)}</div>` };
+export const LayoutAndFocus = { render: () => html`<div class="solid-container solid-stack"><h2>Layout utilities</h2><p>Stack, Inline, Cluster and Grid use logical axes and token gaps.</p><div class="solid-cluster"><button class="solid-focus-ring" type="button">Keyboard focus</button><span class="solid-visually-hidden">Additional screen reader text</span></div><hr class="solid-divider"><div class="solid-grid"><p>First column</p><p>Second column</p></div></div>` };

@@ -1,0 +1,19 @@
+{
+  "name": "@uxms/token-registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DTCG token documents, theme definitions, approved choice registries and schema validation.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC"
+}

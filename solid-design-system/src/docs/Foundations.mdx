@@ -1,0 +1,70 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Overview" />
+
+# Foundations
+
+Foundations are the shared design decisions that every component builds on.
+Explore each foundation in the sidebar to see its current values and how it
+appears in the interface.
+
+See the [foundation and component reference](../../../docs/studio/FOUNDATION-COMPONENT-GUIDE.md) for the token sources and component dependencies covered by each foundation.
+
+## What's included
+
+- **Typography** — English and Arabic font families, weights, and a responsive
+  type scale. The Typography story includes editable Storybook Controls for
+  font families, base size, scale ratio, and base line height.
+- **Colors** — brand and system color palettes, each with shades from 50 to
+  1000; basic black and white colors with alpha previews; and Storybook color
+  controls for each palette base.
+- **Spacing, radius, and borders** — consistent layout gaps, corner shapes, and
+  outlines.
+- **Shadows** — elevation treatments for interface surfaces.
+- **Overlays** — solid scrims and contextual gradients.
+
+## How tokens reach components
+
+Token source files live in `tokens/`. The CSS variables used by Storybook are
+generated from those files with `npm run build:tokens`; the shared theme and
+accessibility defaults are in `src/styles/theme.css`. Components should consume
+these shared variables or semantic aliases instead of introducing unrelated
+values.
+
+Use **Theme editor** to save CSS-variable overrides in this browser. Saved
+values apply across Storybook stories and remain after a refresh; reset restores
+the token defaults. Browser overrides do not modify the source files in
+`tokens/`, so update those files separately when changes should be shared
+through source control. The **Theme Configurator** sticker sheet is also
+available here to preview typography and color choices.
+
+## Context colors
+
+Set `data-context` on a component or an ancestor to provide inherited
+`--color-context-*` values to contextual components:
+
+```html
+<section data-context="success">
+  <solid-button>Saved</solid-button>
+</section>
+```
+
+Supported contexts include `brand`, `brand-1`, `brand-2`, `brand-3`, `system`,
+`slate`, `neutral`, `success`, `warning`, `danger`, and `focus`.
+
+## Typography and layout utilities
+
+`solid-typography` provides `display-*`, `h1`–`h6`, `p`, `body`, `small`,
+`tiny`, `caption`, `label`, and `code` styles. `solid-icon` is the shared icon
+primitive, with `sm`, `md`, and `lg` sizes and Phosphor weights.
+
+The global theme stylesheet provides `.sds-stack`, `.sds-inline`, `.sds-grid`,
+`.sds-cluster`, `.sds-container`, `.sds-divider`, and `.sds-spacer`. Set
+`--sds-space` to change a utility's gap; `.sds-grid` also accepts
+`--sds-min-column-width`, while `.sds-container` accepts
+`--sds-container-gutter` and `--sds-container-max`.
+
+Use `.sds-visually-hidden` for accessible text that should not be visually
+displayed, such as an icon-only control's name. Focus-visible outlines use the
+shared focus-ring tokens, forced-colors mode preserves a system outline, and
+reduced-motion preferences disable token-based transitions and reduce animation.

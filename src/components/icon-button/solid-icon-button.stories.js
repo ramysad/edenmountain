@@ -1,0 +1,4 @@
+import { html } from "lit";
+import "./solid-icon-button.js";
+export default { title: "Core Components/Icon Button", component: "solid-icon-button", tags: ["autodocs"], args: { label: "Add item", icon: "plus", variant: "ghost", size: "medium", disabled: false, loading: false }, argTypes: { label: { control: "text" }, icon: { control: "text" }, variant: { control: "select", options: ["primary", "secondary", "ghost", "destructive"] }, size: { control: "select", options: ["small", "medium", "large"] }, disabled: { control: "boolean" }, loading: { control: "boolean" } }, render: (args) => html`<solid-icon-button label=${args.label} title=${args.label} icon=${args.icon} variant=${args.variant} size=${args.size} ?disabled=${args.disabled} ?loading=${args.loading}></solid-icon-button>` };
+export const Default = {};

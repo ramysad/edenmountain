@@ -1,0 +1,764 @@
+/* composites-feedback: styles for this family. Every value comes from a --uxms-* custom property. */
+
+/* Shared: links that reuse the Button styling (FeedbackAction with href). */
+a.uxms-feedback-action {
+  text-decoration: none;
+}
+
+/* Alert -------------------------------------------------------------------- */
+.uxms-alert {
+  --_s-bg: var(--uxms-component-alert-info-bg);
+  --_s-fg: var(--uxms-component-alert-info-fg);
+  --_s-subtle: var(--uxms-component-alert-info-subtle);
+  --_s-text: var(--uxms-component-alert-info-text);
+  --_s-border: var(--uxms-component-alert-info-border);
+  --_surface: var(--_s-subtle);
+  --_ink: var(--uxms-component-alert-fg);
+  --_muted: var(--uxms-component-alert-fg);
+  --_icon: var(--_s-text);
+  --_edge: var(--_s-border);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uxms-component-alert-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--uxms-component-alert-padding);
+  border: var(--uxms-component-alert-border-width) solid var(--_edge);
+  border-inline-start-width: var(--uxms-component-alert-accent-width);
+  border-radius: var(--uxms-component-alert-corners);
+  clip-path: var(--uxms-component-alert-clip);
+  background: var(--_surface);
+  color: var(--_ink);
+  font-size: var(--uxms-component-alert-body-font-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  text-align: start;
+}
+.uxms-alert[data-status="success"] {
+  --_s-bg: var(--uxms-component-alert-success-bg);
+  --_s-fg: var(--uxms-component-alert-success-fg);
+  --_s-subtle: var(--uxms-component-alert-success-subtle);
+  --_s-text: var(--uxms-component-alert-success-text);
+  --_s-border: var(--uxms-component-alert-success-border);
+}
+.uxms-alert[data-status="warning"] {
+  --_s-bg: var(--uxms-component-alert-warning-bg);
+  --_s-fg: var(--uxms-component-alert-warning-fg);
+  --_s-subtle: var(--uxms-component-alert-warning-subtle);
+  --_s-text: var(--uxms-component-alert-warning-text);
+  --_s-border: var(--uxms-component-alert-warning-border);
+}
+.uxms-alert[data-status="error"] {
+  --_s-bg: var(--uxms-component-alert-error-bg);
+  --_s-fg: var(--uxms-component-alert-error-fg);
+  --_s-subtle: var(--uxms-component-alert-error-subtle);
+  --_s-text: var(--uxms-component-alert-error-text);
+  --_s-border: var(--uxms-component-alert-error-border);
+}
+.uxms-alert[data-variant="outline"] {
+  --_surface: var(--uxms-component-alert-bg);
+  --_muted: var(--uxms-component-alert-muted);
+}
+.uxms-alert[data-variant="solid"] {
+  --_surface: var(--_s-bg);
+  --_ink: var(--_s-fg);
+  --_muted: var(--_s-fg);
+  --_icon: var(--_s-fg);
+  --_edge: var(--_s-bg);
+}
+.uxms-alert__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: calc(var(--uxms-component-alert-title-font-size) * 1.5);
+  color: var(--_icon);
+  font-size: var(--uxms-component-alert-icon-size);
+}
+.uxms-alert__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: calc(var(--uxms-component-alert-gap) / 2);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-alert__title {
+  margin: 0;
+  font-family: var(--uxms-component-alert-title-font-family);
+  font-size: var(--uxms-component-alert-title-font-size);
+  font-weight: var(--uxms-component-alert-title-font-weight);
+  line-height: 1.5;
+}
+.uxms-alert__description,
+.uxms-alert__body {
+  margin: 0;
+  color: var(--_muted);
+}
+.uxms-alert__body > :first-child {
+  margin-block-start: 0;
+}
+.uxms-alert__body > :last-child {
+  margin-block-end: 0;
+}
+.uxms-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uxms-component-alert-gap);
+  margin-block-start: calc(var(--uxms-component-alert-gap) / 2);
+}
+.uxms-alert__dismiss {
+  margin-block: calc(var(--uxms-component-alert-gap) / -2);
+  margin-inline-end: calc(var(--uxms-component-alert-gap) / -2);
+}
+
+/* Banner ------------------------------------------------------------------- */
+.uxms-banner {
+  --_s-bg: var(--uxms-component-banner-info-bg);
+  --_s-fg: var(--uxms-component-banner-info-fg);
+  --_s-subtle: var(--uxms-component-banner-info-subtle);
+  --_s-text: var(--uxms-component-banner-info-text);
+  --_s-border: var(--uxms-component-banner-info-border);
+  --_surface: var(--_s-subtle);
+  --_ink: var(--uxms-component-banner-fg);
+  --_muted: var(--uxms-component-banner-fg);
+  --_icon: var(--_s-text);
+  --_edge: var(--_s-border);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border-block-end: var(--uxms-component-banner-border-width) solid var(--_edge);
+  background: var(--_surface);
+  color: var(--_ink);
+  font-size: var(--uxms-component-banner-body-font-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  text-align: start;
+}
+.uxms-banner[data-status="success"] {
+  --_s-bg: var(--uxms-component-banner-success-bg);
+  --_s-fg: var(--uxms-component-banner-success-fg);
+  --_s-subtle: var(--uxms-component-banner-success-subtle);
+  --_s-text: var(--uxms-component-banner-success-text);
+  --_s-border: var(--uxms-component-banner-success-border);
+}
+.uxms-banner[data-status="warning"] {
+  --_s-bg: var(--uxms-component-banner-warning-bg);
+  --_s-fg: var(--uxms-component-banner-warning-fg);
+  --_s-subtle: var(--uxms-component-banner-warning-subtle);
+  --_s-text: var(--uxms-component-banner-warning-text);
+  --_s-border: var(--uxms-component-banner-warning-border);
+}
+.uxms-banner[data-status="error"] {
+  --_s-bg: var(--uxms-component-banner-error-bg);
+  --_s-fg: var(--uxms-component-banner-error-fg);
+  --_s-subtle: var(--uxms-component-banner-error-subtle);
+  --_s-text: var(--uxms-component-banner-error-text);
+  --_s-border: var(--uxms-component-banner-error-border);
+}
+.uxms-banner[data-variant="outline"] {
+  --_surface: var(--uxms-component-banner-bg);
+  --_muted: var(--uxms-component-banner-muted);
+  border-block-start: var(--uxms-component-banner-border-width) solid var(--_edge);
+}
+.uxms-banner[data-variant="solid"] {
+  --_surface: var(--_s-bg);
+  --_ink: var(--_s-fg);
+  --_muted: var(--_s-fg);
+  --_icon: var(--_s-fg);
+  --_edge: var(--_s-bg);
+}
+.uxms-banner[data-sticky] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--uxms-component-banner-layer);
+  box-shadow: var(--uxms-component-banner-shadow);
+}
+.uxms-banner__inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uxms-component-banner-gap);
+  max-inline-size: var(--uxms-component-banner-content-max-width);
+  margin-inline: auto;
+  padding-block: var(--uxms-component-banner-padding-block);
+  padding-inline: var(--uxms-component-banner-padding-inline);
+}
+.uxms-banner__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-block-size: calc(var(--uxms-component-banner-title-font-size) * 1.5);
+  color: var(--_icon);
+  font-size: var(--uxms-component-banner-icon-size);
+}
+/* Text and action share a wrapping row, so the action drops below the text on narrow screens. */
+.uxms-banner__main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uxms-component-banner-gap) var(--uxms-component-banner-column-gap);
+  min-inline-size: 0;
+}
+.uxms-banner__content {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-banner__title {
+  margin: 0;
+  font-family: var(--uxms-component-banner-title-font-family);
+  font-size: var(--uxms-component-banner-title-font-size);
+  font-weight: var(--uxms-component-banner-title-font-weight);
+  line-height: 1.5;
+}
+.uxms-banner__description {
+  margin: 0;
+  color: var(--_muted);
+}
+.uxms-banner__action {
+  flex: none;
+  max-inline-size: 100%;
+}
+.uxms-banner__dismiss {
+  margin-block: calc(var(--uxms-component-banner-gap) / -2);
+}
+
+/* Links in alerts and banners take the message colour (still underlined) so they pass contrast on every tint. */
+.uxms-alert[data-status] .uxms-link,
+.uxms-banner[data-status] .uxms-link {
+  color: inherit;
+}
+/* Solid fills: outline and ghost controls switch to the message foreground, as on inverse cards. */
+:is(.uxms-alert, .uxms-banner)[data-variant="solid"] :is(.uxms-button, .uxms-icon-button):is([data-appearance="outline"], [data-appearance="ghost"]) {
+  --_fg: var(--_s-fg);
+  --_bg-hover: color-mix(in srgb, var(--_s-fg) 16%, transparent);
+  --_bg-active: color-mix(in srgb, var(--_s-fg) 24%, transparent);
+}
+:is(.uxms-alert, .uxms-banner)[data-variant="solid"] :is(.uxms-button, .uxms-icon-button)[data-appearance="outline"] {
+  --_border: var(--_s-fg);
+}
+:is(.uxms-alert, .uxms-banner)[data-variant="solid"] :is(.uxms-button, .uxms-icon-button, .uxms-link):focus-visible {
+  outline-color: var(--_s-fg);
+}
+
+/* Empty, error and success states ------------------------------------------ */
+.uxms-empty-state {
+  --_pad: var(--uxms-component-empty-state-padding-md);
+  --_icon-size: var(--uxms-component-empty-state-icon-size-md);
+  --_media-size: var(--uxms-component-empty-state-media-size-md);
+  --_title-size: var(--uxms-component-empty-state-title-font-size-md);
+  --_body-size: var(--uxms-component-empty-state-body-font-size-md);
+  --_gap: var(--uxms-component-empty-state-gap);
+  --_section-gap: var(--uxms-component-empty-state-section-gap);
+  --_max: var(--uxms-component-empty-state-max-width);
+  --_icon-color: var(--uxms-component-empty-state-icon-color);
+  --_icon-bg: var(--uxms-component-empty-state-icon-bg);
+  --_title-color: var(--uxms-component-empty-state-title-color);
+  --_title-family: var(--uxms-component-empty-state-title-font-family);
+  --_title-weight: var(--uxms-component-empty-state-title-font-weight);
+  --_title-line-height: var(--uxms-component-empty-state-title-line-height);
+  --_body-color: var(--uxms-component-empty-state-body-color);
+}
+.uxms-empty-state[data-size="sm"] {
+  --_pad: var(--uxms-component-empty-state-padding-sm);
+  --_icon-size: var(--uxms-component-empty-state-icon-size-sm);
+  --_media-size: var(--uxms-component-empty-state-media-size-sm);
+  --_title-size: var(--uxms-component-empty-state-title-font-size-sm);
+  --_body-size: var(--uxms-component-empty-state-body-font-size-sm);
+}
+.uxms-empty-state[data-size="lg"] {
+  --_pad: var(--uxms-component-empty-state-padding-lg);
+  --_icon-size: var(--uxms-component-empty-state-icon-size-lg);
+  --_media-size: var(--uxms-component-empty-state-media-size-lg);
+  --_title-size: var(--uxms-component-empty-state-title-font-size-lg);
+  --_body-size: var(--uxms-component-empty-state-body-font-size-lg);
+}
+.uxms-error-state {
+  --_pad: var(--uxms-component-error-state-padding-md);
+  --_icon-size: var(--uxms-component-error-state-icon-size-md);
+  --_media-size: var(--uxms-component-error-state-media-size-md);
+  --_title-size: var(--uxms-component-error-state-title-font-size-md);
+  --_body-size: var(--uxms-component-error-state-body-font-size-md);
+  --_gap: var(--uxms-component-error-state-gap);
+  --_section-gap: var(--uxms-component-error-state-section-gap);
+  --_max: var(--uxms-component-error-state-max-width);
+  --_icon-color: var(--uxms-component-error-state-icon-color);
+  --_icon-bg: var(--uxms-component-error-state-icon-bg);
+  --_title-color: var(--uxms-component-error-state-title-color);
+  --_title-family: var(--uxms-component-error-state-title-font-family);
+  --_title-weight: var(--uxms-component-error-state-title-font-weight);
+  --_title-line-height: var(--uxms-component-error-state-title-line-height);
+  --_body-color: var(--uxms-component-error-state-body-color);
+}
+.uxms-error-state[data-size="sm"] {
+  --_pad: var(--uxms-component-error-state-padding-sm);
+  --_icon-size: var(--uxms-component-error-state-icon-size-sm);
+  --_media-size: var(--uxms-component-error-state-media-size-sm);
+  --_title-size: var(--uxms-component-error-state-title-font-size-sm);
+  --_body-size: var(--uxms-component-error-state-body-font-size-sm);
+}
+.uxms-error-state[data-size="lg"] {
+  --_pad: var(--uxms-component-error-state-padding-lg);
+  --_icon-size: var(--uxms-component-error-state-icon-size-lg);
+  --_media-size: var(--uxms-component-error-state-media-size-lg);
+  --_title-size: var(--uxms-component-error-state-title-font-size-lg);
+  --_body-size: var(--uxms-component-error-state-body-font-size-lg);
+}
+.uxms-success-confirmation {
+  --_pad: var(--uxms-component-success-confirmation-padding-md);
+  --_icon-size: var(--uxms-component-success-confirmation-icon-size-md);
+  --_media-size: var(--uxms-component-success-confirmation-media-size-md);
+  --_title-size: var(--uxms-component-success-confirmation-title-font-size-md);
+  --_body-size: var(--uxms-component-success-confirmation-body-font-size-md);
+  --_gap: var(--uxms-component-success-confirmation-gap);
+  --_section-gap: var(--uxms-component-success-confirmation-section-gap);
+  --_max: var(--uxms-component-success-confirmation-max-width);
+  --_icon-color: var(--uxms-component-success-confirmation-icon-color);
+  --_icon-bg: var(--uxms-component-success-confirmation-icon-bg);
+  --_title-color: var(--uxms-component-success-confirmation-title-color);
+  --_title-family: var(--uxms-component-success-confirmation-title-font-family);
+  --_title-weight: var(--uxms-component-success-confirmation-title-font-weight);
+  --_title-line-height: var(--uxms-component-success-confirmation-title-line-height);
+  --_body-color: var(--uxms-component-success-confirmation-body-color);
+}
+.uxms-success-confirmation[data-size="sm"] {
+  --_pad: var(--uxms-component-success-confirmation-padding-sm);
+  --_icon-size: var(--uxms-component-success-confirmation-icon-size-sm);
+  --_media-size: var(--uxms-component-success-confirmation-media-size-sm);
+  --_title-size: var(--uxms-component-success-confirmation-title-font-size-sm);
+  --_body-size: var(--uxms-component-success-confirmation-body-font-size-sm);
+}
+.uxms-success-confirmation[data-size="lg"] {
+  --_pad: var(--uxms-component-success-confirmation-padding-lg);
+  --_icon-size: var(--uxms-component-success-confirmation-icon-size-lg);
+  --_media-size: var(--uxms-component-success-confirmation-media-size-lg);
+  --_title-size: var(--uxms-component-success-confirmation-title-font-size-lg);
+  --_body-size: var(--uxms-component-success-confirmation-body-font-size-lg);
+}
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--_section-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: var(--_pad);
+  font-size: var(--_body-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation):is([data-align="start"], [data-align="stretch"]) {
+  align-items: flex-start;
+  text-align: start;
+}
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation)[data-align="end"] {
+  align-items: flex-end;
+  text-align: end;
+}
+:is(.uxms-empty-state__media, .uxms-error-state__media, .uxms-success-confirmation__media) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--_icon-color);
+  font-size: var(--_icon-size);
+  line-height: 0;
+}
+:is(.uxms-empty-state__media, .uxms-error-state__media, .uxms-success-confirmation__media)[data-kind="framed"] {
+  inline-size: var(--_media-size);
+  block-size: var(--_media-size);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--_icon-bg);
+}
+:is(.uxms-empty-state__media, .uxms-error-state__media, .uxms-success-confirmation__media)[data-kind="illustration"] {
+  max-inline-size: min(100%, calc(var(--_media-size) * 2.5));
+}
+:is(.uxms-empty-state__media, .uxms-error-state__media, .uxms-success-confirmation__media)[data-kind="illustration"] > :is(img, svg) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+:is(.uxms-empty-state__body, .uxms-error-state__body, .uxms-success-confirmation__body) {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--_gap);
+  max-inline-size: min(100%, var(--_max));
+  min-inline-size: 0;
+}
+:is(.uxms-empty-state__title, .uxms-error-state__title, .uxms-success-confirmation__title) {
+  margin: 0;
+  color: var(--_title-color);
+  font-family: var(--_title-family);
+  font-size: var(--_title-size);
+  font-weight: var(--_title-weight);
+  line-height: var(--_title-line-height);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+}
+:is(.uxms-empty-state__description, .uxms-error-state__description, .uxms-success-confirmation__description) {
+  margin: 0;
+  color: var(--_body-color);
+}
+:is(.uxms-empty-state__actions, .uxms-error-state__actions, .uxms-success-confirmation__actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  max-inline-size: 100%;
+}
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation)[data-align="start"] > :is(.uxms-empty-state__actions, .uxms-error-state__actions, .uxms-success-confirmation__actions) {
+  justify-content: flex-start;
+}
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation)[data-align="end"] > :is(.uxms-empty-state__actions, .uxms-error-state__actions, .uxms-success-confirmation__actions) {
+  justify-content: flex-end;
+}
+/* Stretch: full-width actions, handy in narrow panels and on phones. */
+:is(.uxms-empty-state, .uxms-error-state, .uxms-success-confirmation)[data-align="stretch"] > :is(.uxms-empty-state__actions, .uxms-error-state__actions, .uxms-success-confirmation__actions) {
+  flex-direction: column;
+  align-items: stretch;
+  inline-size: 100%;
+}
+
+/* Error state: technical details in the Disclosure primitive. The trigger follows the state's alignment; the log spans the text measure. */
+.uxms-error-state__details.uxms-disclosure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: min(100%, var(--_max));
+  text-align: start;
+}
+.uxms-error-state:not([data-align="start"], [data-align="stretch"]) > .uxms-error-state__details > .uxms-disclosure__trigger {
+  /* Centered: the Disclosure's leading pull-out would shift the trigger off centre. */
+  margin-inline: 0;
+}
+.uxms-error-state:is([data-align="start"], [data-align="stretch"]) > .uxms-error-state__details {
+  align-items: flex-start;
+}
+.uxms-error-state__details > .uxms-disclosure__content {
+  align-self: stretch;
+  min-inline-size: 0;
+}
+
+/* Success confirmation: summary list and the focusable heading. */
+.uxms-success-confirmation__summary {
+  box-sizing: border-box;
+  inline-size: min(100%, var(--_max));
+  margin: 0;
+  text-align: start;
+}
+.uxms-success-confirmation__title:focus {
+  outline: none;
+}
+.uxms-success-confirmation__title:focus-visible {
+  outline: var(--uxms-component-success-confirmation-focus-ring-width) solid var(--uxms-component-success-confirmation-focus-ring-color);
+  outline-offset: var(--uxms-component-success-confirmation-focus-offset);
+}
+
+/* Stat --------------------------------------------------------------------- */
+.uxms-stat {
+  --_value-size: var(--uxms-component-stat-value-font-size-md);
+  --_delta: var(--uxms-component-stat-delta-flat);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-stat-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-stat-padding);
+  border: var(--uxms-component-stat-border-width) solid var(--uxms-component-stat-border-color);
+  border-radius: var(--uxms-component-stat-corners);
+  clip-path: var(--uxms-component-stat-clip);
+  background: var(--uxms-component-stat-bg);
+  color: var(--uxms-component-stat-value-color);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.uxms-stat[data-size="sm"] {
+  --_value-size: var(--uxms-component-stat-value-font-size-sm);
+}
+.uxms-stat[data-size="lg"] {
+  --_value-size: var(--uxms-component-stat-value-font-size-lg);
+}
+.uxms-stat[data-sentiment="good"] {
+  --_delta: var(--uxms-component-stat-delta-good);
+}
+.uxms-stat[data-sentiment="bad"] {
+  --_delta: var(--uxms-component-stat-delta-bad);
+}
+.uxms-stat__label {
+  margin: 0;
+  color: var(--uxms-component-stat-label-color);
+  font-family: var(--uxms-component-stat-label-font-family);
+  font-size: var(--uxms-component-stat-label-font-size);
+  font-weight: var(--uxms-component-stat-label-font-weight);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+}
+.uxms-stat__value {
+  margin: 0;
+  color: var(--uxms-component-stat-value-color);
+  font-family: var(--uxms-component-stat-value-font-family);
+  font-size: var(--_value-size);
+  font-weight: var(--uxms-component-stat-value-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-tight);
+  font-variant-numeric: tabular-nums;
+}
+.uxms-stat__unit {
+  color: var(--uxms-component-stat-unit-color);
+  font-size: 0.55em;
+  font-weight: var(--uxms-semantic-font-weight-medium);
+}
+.uxms-stat__meta {
+  margin: 0;
+  color: var(--uxms-component-stat-meta-color);
+  font-size: var(--uxms-component-stat-meta-font-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+}
+.uxms-stat__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--_delta);
+  font-weight: var(--uxms-component-stat-delta-font-weight);
+  font-variant-numeric: tabular-nums;
+}
+.uxms-stat__sparkline {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--uxms-component-stat-sparkline-height);
+  overflow: visible;
+}
+/* Time runs in the reading direction, so the sparkline mirrors in RTL (newest value at the inline end). */
+[dir="rtl"] .uxms-stat__sparkline {
+  transform: scaleX(-1);
+}
+.uxms-stat__sparkline-line {
+  fill: none;
+  stroke: var(--uxms-component-stat-tone-text);
+  stroke-width: var(--uxms-component-stat-sparkline-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.uxms-stat__sparkline-area {
+  fill: var(--uxms-component-stat-tone-subtle);
+  stroke: none;
+}
+.uxms-stat__skeleton {
+  inline-size: 100%;
+}
+
+/* Avatar group ------------------------------------------------------------- */
+.uxms-avatar-group {
+  --_size: var(--uxms-component-avatar-group-size-md);
+  --_overlap: var(--uxms-component-avatar-group-overlap-md);
+  --_fs: var(--uxms-component-avatar-group-font-size-md);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--uxms-component-avatar-group-list-gap);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  vertical-align: middle;
+}
+.uxms-avatar-group[data-size="sm"] {
+  --_size: var(--uxms-component-avatar-group-size-sm);
+  --_overlap: var(--uxms-component-avatar-group-overlap-sm);
+  --_fs: var(--uxms-component-avatar-group-font-size-sm);
+}
+.uxms-avatar-group[data-size="lg"] {
+  --_size: var(--uxms-component-avatar-group-size-lg);
+  --_overlap: var(--uxms-component-avatar-group-overlap-lg);
+  --_fs: var(--uxms-component-avatar-group-font-size-lg);
+}
+.uxms-avatar-group__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--uxms-component-avatar-group-list-gap);
+  max-inline-size: 100%;
+  margin: 0;
+  /* Offsets the first item's negative margin so wrapped rows stay inside the group. */
+  padding: 0;
+  padding-inline-start: var(--_overlap);
+  list-style: none;
+}
+.uxms-avatar-group__item {
+  /* Positioned so each ring paints over the previous (positioned) avatar; otherwise overlapping avatars merge. */
+  position: relative;
+  display: flex;
+  margin-inline-start: calc(-1 * var(--_overlap));
+  border-radius: var(--uxms-component-avatar-group-corners);
+  box-shadow: 0 0 0 var(--uxms-component-avatar-group-ring-width) var(--uxms-component-avatar-group-ring-color);
+}
+.uxms-avatar-group__overflow {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  margin: 0;
+  padding: 0;
+  border: var(--uxms-semantic-border-width-default) solid var(--uxms-component-avatar-group-overflow-border);
+  border-radius: var(--uxms-component-avatar-group-corners);
+  clip-path: var(--uxms-component-avatar-group-clip);
+  background: var(--uxms-component-avatar-group-overflow-bg);
+  color: var(--uxms-component-avatar-group-overflow-fg);
+  font-family: var(--uxms-component-avatar-group-font-family);
+  font-size: var(--_fs);
+  font-weight: var(--uxms-component-avatar-group-font-weight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color var(--uxms-component-avatar-group-duration) ease,
+    color var(--uxms-component-avatar-group-duration) ease;
+}
+.uxms-avatar-group__overflow:hover,
+.uxms-avatar-group__overflow[aria-expanded="true"] {
+  background: var(--uxms-component-avatar-group-overflow-bg-hover);
+  color: var(--uxms-component-avatar-group-overflow-fg-hover);
+}
+.uxms-avatar-group__overflow:focus-visible {
+  outline: var(--uxms-component-avatar-group-focus-ring-width) solid var(--uxms-component-avatar-group-focus-ring-color);
+  outline-offset: var(--uxms-component-avatar-group-focus-offset);
+}
+.uxms-avatar-group__more {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--uxms-component-avatar-group-list-gap) / 2);
+  max-inline-size: min(var(--uxms-component-avatar-group-list-max-width), 100%);
+  margin: 0;
+  padding: var(--uxms-component-avatar-group-list-padding);
+  border: var(--uxms-semantic-border-width-default) solid var(--uxms-component-avatar-group-list-border);
+  border-radius: var(--uxms-component-avatar-group-list-radius);
+  background: var(--uxms-component-avatar-group-list-bg);
+  color: var(--uxms-component-avatar-group-list-fg);
+  font-size: var(--uxms-component-avatar-group-list-font-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.uxms-avatar-group__more[hidden] {
+  display: none;
+}
+
+/* Empty table state -------------------------------------------------------- */
+.uxms-empty-table-state[data-layout="panel"] {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: var(--uxms-component-empty-table-state-border-width) solid var(--uxms-component-empty-table-state-border-color);
+  border-radius: var(--uxms-component-empty-table-state-radius);
+  background: var(--uxms-component-empty-table-state-bg);
+}
+.uxms-empty-table-state > .uxms-empty-table-state__cell {
+  padding-block: var(--uxms-component-empty-table-state-padding-block);
+  padding-inline: var(--uxms-component-empty-table-state-padding-inline);
+  text-align: center;
+  white-space: normal;
+}
+.uxms-empty-table-state__content {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--uxms-component-empty-table-state-gap);
+  max-inline-size: var(--uxms-component-empty-table-state-max-width);
+  margin-inline: auto;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.uxms-empty-table-state[data-layout="panel"] .uxms-empty-table-state__content {
+  padding-block: var(--uxms-component-empty-table-state-padding-block);
+  padding-inline: var(--uxms-component-empty-table-state-padding-inline);
+}
+.uxms-empty-table-state__icon {
+  color: var(--uxms-component-empty-table-state-icon-color);
+  font-size: var(--uxms-component-empty-table-state-icon-size);
+}
+.uxms-empty-table-state[data-reason="error"] .uxms-empty-table-state__icon {
+  color: var(--uxms-component-empty-table-state-error-icon-color);
+}
+.uxms-empty-table-state__message {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--uxms-component-empty-table-state-gap) / 2);
+}
+.uxms-empty-table-state__title {
+  margin: 0;
+  color: var(--uxms-component-empty-table-state-title-color);
+  font-size: var(--uxms-component-empty-table-state-title-font-size);
+  font-weight: var(--uxms-component-empty-table-state-title-font-weight);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+}
+.uxms-empty-table-state__description {
+  margin: 0;
+  color: var(--uxms-component-empty-table-state-body-color);
+  font-size: var(--uxms-component-empty-table-state-body-font-size);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+}
+.uxms-empty-table-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--uxms-component-empty-table-state-gap);
+}
+/* Zero specificity: inside a styled table the table's own cell padding wins, so skeletons line up with the headers. */
+:where(.uxms-empty-table-state[data-skeleton]) > :where(.uxms-empty-table-state__skeleton-cell) {
+  padding: var(--uxms-component-empty-table-state-skeleton-padding);
+}
+.uxms-empty-table-state__skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-empty-table-state-gap);
+  padding: var(--uxms-component-empty-table-state-skeleton-padding);
+}
+
+/* Reduced motion and forced colours ---------------------------------------- */
+[data-uxms-motion="reduce"] .uxms-avatar-group__overflow {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-uxms-motion="system"] .uxms-avatar-group__overflow {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .uxms-alert,
+  .uxms-banner,
+  .uxms-stat,
+  .uxms-empty-table-state[data-layout="panel"],
+  .uxms-avatar-group__more {
+    border-color: CanvasText;
+  }
+  .uxms-alert__icon,
+  .uxms-banner__icon,
+  .uxms-stat__delta {
+    color: CanvasText;
+  }
+  .uxms-stat__sparkline {
+    forced-color-adjust: none;
+  }
+  .uxms-stat__sparkline-line {
+    stroke: CanvasText;
+  }
+  .uxms-stat__sparkline-area {
+    fill: none;
+  }
+  .uxms-avatar-group__overflow {
+    border-color: ButtonText;
+  }
+  .uxms-avatar-group__overflow[aria-expanded="true"] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .uxms-avatar-group__item {
+    box-shadow: 0 0 0 var(--uxms-component-avatar-group-ring-width) Canvas;
+  }
+}

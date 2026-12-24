@@ -1,0 +1,30 @@
+{
+  "name": "@uxms/builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UXMS Builder: build components, sections and pages from a design system's primitives, then publish them back into it.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@uxms/builder-runtime": "0.1.0",
+    "@uxms/component-registry": "0.1.0",
+    "@uxms/components-react": "0.1.0",
+    "@uxms/composition-engine": "0.1.0",
+    "@uxms/configuration-compiler": "0.1.0",
+    "@uxms/design-system-profiles": "0.1.0",
+    "@uxms/icon-engine": "0.1.0",
+    "@uxms/property-registry": "0.1.0",
+    "@uxms/recipe-engine": "0.1.0",
+    "@uxms/storybook-addon-studio": "0.1.0",
+    "@uxms/token-registry": "0.1.0",
+    "@uxms/token-resolver": "0.1.0",
+    "@uxms/validation-engine": "0.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

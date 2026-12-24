@@ -1,0 +1,9 @@
+{
+  "motion": { "duration": { "fast": { "value": "160ms", "type": "duration" }, "loading": { "value": "800ms", "type": "duration" } }, "easing": { "standard": { "value": "ease-out", "type": "string" } } },
+  "focus": { "width": { "value": "2px", "type": "dimension" }, "offset": { "value": "2px", "type": "dimension" } },
+  "control": { "font": { "weight": { "value": 600, "type": "number" }, "line-height": { "value": 1.4, "type": "number" } }, "target": { "touch": { "value": "44px", "type": "dimension" } } },
+  "icon": { "size": { "sm": { "value": "16px", "type": "dimension" }, "md": { "value": "20px", "type": "dimension" }, "lg": { "value": "24px", "type": "dimension" } } },
+  "opacity": { "disabled": { "value": 1, "type": "number" }, "scrim": { "value": 0.6, "type": "number" } },
+  "layer": { "base": { "value": 0, "type": "number" }, "sticky": { "value": 10, "type": "number" }, "overlay": { "value": 20, "type": "number" }, "dialog": { "value": 30, "type": "number" }, "toast": { "value": 40, "type": "number" } },
+  "breakpoint": { "sm": { "value": "640px", "type": "dimension" }, "md": { "value": "768px", "type": "dimension" }, "lg": { "value": "1024px", "type": "dimension" } }
+}

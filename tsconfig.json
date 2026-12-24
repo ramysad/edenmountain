@@ -1,0 +1,50 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/token-registry"
+    },
+    {
+      "path": "packages/token-resolver"
+    },
+    {
+      "path": "packages/property-registry"
+    },
+    {
+      "path": "packages/component-registry"
+    },
+    {
+      "path": "packages/recipe-engine"
+    },
+    {
+      "path": "packages/composition-engine"
+    },
+    {
+      "path": "packages/typography-engine"
+    },
+    {
+      "path": "packages/icon-engine"
+    },
+    {
+      "path": "packages/validation-engine"
+    },
+    {
+      "path": "packages/configuration-compiler"
+    },
+    {
+      "path": "packages/components-react"
+    },
+    {
+      "path": "packages/builder-runtime"
+    },
+    {
+      "path": "packages/storybook-addon-studio"
+    },
+    {
+      "path": "packages/design-system-profiles"
+    },
+    {
+      "path": "packages/config-server"
+    }
+  ]
+}

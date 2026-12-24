@@ -1,0 +1,149 @@
+{
+  "id": "eden-mountain",
+  "label": "Eden Mountain",
+  "description": "Provisional theme from the supplied rebranding deck. Palette colors were sampled from slide 11; TT Hoves and Raleway are named on slide 13. Unspecified primitive foundations remain the Studio defaults.",
+  "tokens": {
+    "base": {
+      "color": {
+        "eden-brand": {
+          "$type": "color",
+          "$description": "Approximate swatches sampled from slide 11 of the supplied rebranding deck, pending authoritative color specifications.",
+          "pine": { "$value": "#003E39" },
+          "sage": { "$value": "#A1D2C5" },
+          "charcoal": { "$value": "#272D29" },
+          "mist": { "$value": "#E3E9E5" }
+        },
+        "eden-pine": {
+          "$type": "color",
+          "$description": "Provisional pine palette generated from the #003E39 swatch sampled from Canva rebranding slide 11.",
+          "50": { "$value": "#edf9f7" },
+          "100": { "$value": "#dcf0ed" },
+          "200": { "$value": "#c1e0dc" },
+          "300": { "$value": "#9dc7c1" },
+          "400": { "$value": "#75a7a0" },
+          "500": { "$value": "#568a84" },
+          "600": { "$value": "#417670" },
+          "700": { "$value": "#2d5d57" },
+          "800": { "$value": "#003e39" },
+          "900": { "$value": "#143430" },
+          "950": { "$value": "#0e2523" }
+        },
+        "eden-sage": {
+          "$type": "color",
+          "$description": "Provisional sage palette generated from the #A1D2C5 swatch sampled from Canva rebranding slide 11.",
+          "50": { "$value": "#eef9f5" },
+          "100": { "$value": "#def0eb" },
+          "200": { "$value": "#c4e0d8" },
+          "300": { "$value": "#a1d2c5" },
+          "400": { "$value": "#7aa69b" },
+          "500": { "$value": "#5b8a7e" },
+          "600": { "$value": "#47756a" },
+          "700": { "$value": "#335c52" },
+          "800": { "$value": "#23453d" },
+          "900": { "$value": "#18332d" },
+          "950": { "$value": "#112520" }
+        },
+        "eden-charcoal": {
+          "$type": "color",
+          "$description": "Provisional neutral palette generated from the #272D29 swatch sampled from Canva rebranding slide 11.",
+          "50": { "$value": "#f5f7f5" },
+          "100": { "$value": "#eaedeb" },
+          "200": { "$value": "#d6dbd8" },
+          "300": { "$value": "#bac0bc" },
+          "400": { "$value": "#989f9a" },
+          "500": { "$value": "#7c837e" },
+          "600": { "$value": "#686e6a" },
+          "700": { "$value": "#505652" },
+          "800": { "$value": "#3b403d" },
+          "900": { "$value": "#272d29" },
+          "950": { "$value": "#1f2220" }
+        },
+        "eden-mist": {
+          "$type": "color",
+          "$value": "#E3E9E5",
+          "$description": "Provisional light-neutral swatch sampled from Canva rebranding slide 11; no semantic role is assigned because the guide does not specify its use."
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "accent": {
+          "$type": "color",
+          "50": { "$value": "{color.eden-pine.50}" },
+          "100": { "$value": "{color.eden-pine.100}" },
+          "200": { "$value": "{color.eden-pine.200}" },
+          "300": { "$value": "{color.eden-pine.300}" },
+          "400": { "$value": "{color.eden-pine.400}" },
+          "500": { "$value": "{color.eden-pine.500}" },
+          "600": { "$value": "{color.eden-pine.600}" },
+          "700": { "$value": "{color.eden-pine.700}" },
+          "800": { "$value": "{color.eden-pine.800}" },
+          "900": { "$value": "{color.eden-pine.900}" },
+          "950": { "$value": "{color.eden-pine.950}" }
+        },
+        "neutral": {
+          "$type": "color",
+          "50": { "$value": "{color.eden-charcoal.50}" },
+          "100": { "$value": "{color.eden-charcoal.100}" },
+          "200": { "$value": "{color.eden-charcoal.200}" },
+          "300": { "$value": "{color.eden-charcoal.300}" },
+          "400": { "$value": "{color.eden-charcoal.400}" },
+          "500": { "$value": "{color.eden-charcoal.500}" },
+          "600": { "$value": "{color.eden-charcoal.600}" },
+          "700": { "$value": "{color.eden-charcoal.700}" },
+          "800": { "$value": "{color.eden-charcoal.800}" },
+          "900": { "$value": "{color.eden-charcoal.900}" },
+          "950": { "$value": "{color.eden-charcoal.950}" }
+        }
+      },
+      "semantic": {
+        "color": {
+          "$type": "color",
+          "gradient": {
+            "fg": { "$value": "{brand.neutral.900}" },
+            "muted": { "$value": "{brand.neutral.700}" }
+          }
+        }
+      }
+    }
+  },
+  "palettes": [
+    { "id": "palette.eden-pine", "family": "eden-pine", "label": "EdenMountain pine (sampled)", "neutral": false },
+    { "id": "palette.eden-sage", "family": "eden-sage", "label": "EdenMountain sage (sampled)", "neutral": false },
+    { "id": "neutral.eden-charcoal", "family": "eden-charcoal", "label": "EdenMountain charcoal (sampled)", "neutral": true }
+  ],
+  "typography": {
+    "scale": { "base": 16, "ratio": 1.2 },
+    "roles": {
+      "display": { "latin": "eden-raleway", "arabic": "cairo", "weight": 700 },
+      "heading": { "latin": "eden-raleway", "arabic": "cairo", "weight": 650 },
+      "body": { "latin": "eden-tt-hoves", "arabic": "cairo", "weight": 400 },
+      "label": { "latin": "eden-tt-hoves", "arabic": "cairo", "weight": 600 },
+      "mono": { "latin": "system-mono", "arabic": "system-mono", "weight": 400 }
+    }
+  },
+  "fonts": [
+    {
+      "id": "eden-raleway",
+      "label": "Raleway",
+      "family": "Raleway",
+      "category": "sans",
+      "scripts": ["latin"],
+      "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "fallback": ["Arial", "sans-serif"],
+      "source": { "kind": "self-hosted", "files": [{ "weight": [100, 900], "style": "normal", "url": "./fonts/eden/Raleway-VariableFont_wght.ttf" }, { "weight": [100, 900], "style": "italic", "url": "./fonts/eden/Raleway-Italic-VariableFont_wght.ttf" }] },
+      "license": { "spdx": "OFL-1.1", "note": "See src/fonts/Raleway/OFL.txt." }
+    },
+    {
+      "id": "eden-tt-hoves",
+      "label": "TT Hoves Pro Trial",
+      "family": "TT Hoves Pro Trial",
+      "category": "sans",
+      "scripts": ["latin"],
+      "weights": [100, 200, 300, 400, 500, 600, 700, 800, 900],
+      "fallback": ["Arial", "sans-serif"],
+      "source": { "kind": "system", "note": "Uses the locally installed trial font for internal evaluation only; files are not served or bundled." },
+      "license": { "spdx": "LicenseRef-TypeType-Trial", "note": "Internal testing and evaluation only; see src/fonts/tt_hoves_pro/TypeType Trial License.pdf. Public webpages require prior written consent." }
+    }
+  ],
+  "propertyDefaults": {}
+}

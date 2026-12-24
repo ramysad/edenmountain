@@ -1,0 +1,29 @@
+{
+  "name": "@uxms/configuration-compiler",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compiles themes and configurations to CSS custom properties, exports and versioned persistence.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@uxms/token-registry": "0.1.0",
+    "@uxms/token-resolver": "0.1.0",
+    "@uxms/property-registry": "0.1.0",
+    "@uxms/component-registry": "0.1.0",
+    "@uxms/recipe-engine": "0.1.0",
+    "@uxms/typography-engine": "0.1.0",
+    "@uxms/validation-engine": "0.1.0",
+    "@uxms/icon-engine": "0.1.0"
+  }
+}

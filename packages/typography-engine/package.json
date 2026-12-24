@@ -1,0 +1,23 @@
+{
+  "name": "@uxms/typography-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Font registry, Latin/Arabic font stacks, type roles and modular scale.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "fonts"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@uxms/token-registry": "0.1.0"
+  }
+}

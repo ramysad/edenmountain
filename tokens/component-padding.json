@@ -1,0 +1,16 @@
+{
+  "component": {
+    "padding": {
+      "text": {
+        "sm": { "value": "{space.2x}", "type": "spacing" },
+        "md": { "value": "{space.3x}", "type": "spacing" },
+        "lg": { "value": "{space.4x}", "type": "spacing" }
+      },
+      "icon": {
+        "sm": { "value": "{space.1-5x}", "type": "spacing" },
+        "md": { "value": "{space.2x}", "type": "spacing" },
+        "lg": { "value": "{space.3x}", "type": "spacing" }
+      }
+    }
+  }
+}

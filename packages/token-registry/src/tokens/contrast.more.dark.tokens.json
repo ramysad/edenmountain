@@ -1,0 +1,65 @@
+{
+  "semantic": {
+    "color": {
+      "text": {
+        "$type": "color",
+        "secondary": {
+          "$value": "{brand.neutral.100}"
+        },
+        "muted": {
+          "$value": "{brand.neutral.200}"
+        },
+        "placeholder": {
+          "$value": "{brand.neutral.200}"
+        },
+        "accent": {
+          "$value": "{brand.accent.200}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{brand.neutral.400}"
+        },
+        "strong": {
+          "$value": "{brand.neutral.200}"
+        },
+        "input": {
+          "$value": "{brand.neutral.200}"
+        },
+        "field": {
+          "$value": "{brand.neutral.200}"
+        },
+        "field-hover": {
+          "$value": "{brand.neutral.200}"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "ring": {
+          "$value": "{brand.accent.200}"
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "text": {
+          "$value": "{brand.accent.200}"
+        }
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "default": {
+          "$value": "{border.width.medium}"
+        }
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{border.width.thick}"
+      }
+    }
+  }
+}

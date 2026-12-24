@@ -1,0 +1,287 @@
+/* File: src/styles/theme.css */
+
+/* =========================================
+   1. GLOBAL COMPONENT CONTRACT
+   ========================================= */
+
+:root {
+  color-scheme: light;
+
+  --color-surface-base: var(--neutral-surface-primary, var(--neutral-50, #f9fafb));
+  --color-surface-raised: var(--neutral-surface-primary, var(--neutral-50, #ffffff));
+  --color-surface-subtle: var(--neutral-surface-secondary, var(--neutral-100, #f3f4f6));
+  --color-surface-disabled: var(--neutral-surface-disabled, var(--neutral-100, #f3f4f6));
+
+  --color-text-base: var(--neutral-text-primary, var(--neutral-900, #111827));
+  --color-text-secondary: var(--neutral-text-secondary, var(--neutral-700, #374151));
+  --color-text-tertiary: var(--neutral-text-tertiary, var(--neutral-500, #6b7280));
+  --color-text-disabled: var(--neutral-text-disabled, var(--neutral-400, #9ca3af));
+  --color-text-on-interactive: var(--alpha-white-base, #ffffff);
+
+  --color-border-base: var(--neutral-border-primary, var(--neutral-300, #d1d5db));
+  --color-border-strong: var(--neutral-border-secondary, var(--neutral-400, #9ca3af));
+
+  --color-intent-success: var(--success-background-primary, var(--success-500, #22c55e));
+  --color-intent-danger: var(--danger-background-primary, var(--danger-500, #ef4444));
+  --color-intent-warning: var(--warning-background-primary, var(--warning-500, #f59e0b));
+  --color-intent-focus: var(--focus-background-primary, var(--focus-500, #3b82f6));
+
+  --color-context-base: var(--brand-1-500, #3b82f6);
+  --color-context-on-base: var(--color-text-on-interactive);
+  --color-context-hover: color-mix(in srgb, var(--color-context-base) 88%, black);
+  --color-context-active: color-mix(in srgb, var(--color-context-base) 76%, black);
+  --color-context-subtle: color-mix(in srgb, var(--color-context-base) 10%, transparent);
+  --color-context-muted: color-mix(in srgb, var(--color-context-base) 18%, transparent);
+  --color-context-border: var(--color-context-base);
+
+  --focus-ring-width: var(--border-width-thick, 2px);
+  --focus-ring-offset: var(--space-half, 4px);
+  --focus-ring-color: var(--color-intent-focus);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface-base: var(--neutral-surface-primary, var(--neutral-900, #111827));
+  --color-surface-raised: var(--neutral-surface-secondary, var(--neutral-800, #1f2937));
+  --color-surface-subtle: var(--neutral-surface-secondary, var(--neutral-800, #1f2937));
+  --color-surface-disabled: var(--neutral-surface-disabled, var(--neutral-800, #1f2937));
+
+  --color-text-base: var(--neutral-text-primary, var(--neutral-50, #f9fafb));
+  --color-text-secondary: var(--neutral-text-secondary, var(--neutral-300, #d1d5db));
+  --color-text-tertiary: var(--neutral-text-tertiary, var(--neutral-400, #9ca3af));
+  --color-text-disabled: var(--neutral-text-disabled, var(--neutral-500, #6b7280));
+  --color-text-on-interactive: var(--alpha-white-base, #ffffff);
+
+  --color-border-base: var(--neutral-border-primary, var(--neutral-700, #374151));
+  --color-border-strong: var(--neutral-border-secondary, var(--neutral-600, #4b5563));
+}
+
+html[data-theme="high-contrast"] {
+  color-scheme: dark;
+
+  --color-surface-base: #000000;
+  --color-surface-raised: #000000;
+  --color-surface-subtle: #000000;
+  --color-surface-disabled: #000000;
+
+  --color-text-base: #ffff00;
+  --color-text-secondary: #ffff00;
+  --color-text-tertiary: #ffffff;
+  --color-text-disabled: #ffffff;
+  --color-text-on-interactive: #ffff00;
+
+  --color-border-base: #ffff00;
+  --color-border-strong: #ffff00;
+
+  --color-context-base: #ffff00;
+  --color-context-on-base: #000000;
+  --color-context-hover: #ffffff;
+  --color-context-active: #ffff00;
+  --color-context-subtle: #000000;
+  --color-context-muted: #000000;
+  --color-context-border: #ffff00;
+  --focus-ring-color: #ffff00;
+}
+
+/* =========================================
+   2. CONTEXT BRIDGE
+   ========================================= */
+
+[data-context="brand"],
+[data-context="brand-1"] {
+  --color-context-base: var(--brand-1-500, #3b82f6);
+  --color-context-on-base: var(--alpha-white-base, #ffffff);
+}
+
+[data-context="brand-2"] {
+  --color-context-base: var(--brand-2-500, #8b5cf6);
+  --color-context-on-base: var(--alpha-white-base, #ffffff);
+}
+
+[data-context="brand-3"] {
+  --color-context-base: var(--brand-3-500, #d946ef);
+  --color-context-on-base: var(--alpha-white-base, #ffffff);
+}
+
+[data-context="system"],
+[data-context="slate"] {
+  --color-context-base: var(--slate-500, #64748b);
+  --color-context-on-base: var(--alpha-white-base, #ffffff);
+}
+
+[data-context="neutral"] {
+  --color-context-base: var(--neutral-500, #6b7280);
+  --color-context-on-base: var(--alpha-white-base, #ffffff);
+}
+
+[data-context="success"] {
+  --color-context-base: var(--success-background-primary, var(--success-500, #22c55e));
+  --color-context-on-base: var(--success-text-on-background, var(--alpha-white-base, #ffffff));
+}
+
+[data-context="warning"] {
+  --color-context-base: var(--warning-background-primary, var(--warning-500, #f59e0b));
+  --color-context-on-base: var(--warning-text-on-background, var(--alpha-black-base, #000000));
+}
+
+[data-context="danger"] {
+  --color-context-base: var(--danger-background-primary, var(--danger-500, #ef4444));
+  --color-context-on-base: var(--danger-text-on-background, var(--alpha-white-base, #ffffff));
+}
+
+[data-context="focus"] {
+  --color-context-base: var(--focus-background-primary, var(--focus-500, #3b82f6));
+  --color-context-on-base: var(--focus-text-on-background, var(--alpha-white-base, #ffffff));
+}
+
+[data-context] {
+  --color-context-border: var(--color-context-base);
+}
+
+/* =========================================
+   3. RESPONSIVE TYPOGRAPHY
+   ========================================= */
+
+:root {
+  --font-size-base: 16px;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-size-base: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-base: 14px;
+  }
+}
+
+/* =========================================
+   4. LOCALIZATION
+   ========================================= */
+
+html[lang="ar"] {
+  --font-family-informative: var(--font-family-ar-informative, "Cairo", sans-serif);
+  --font-family-expressive: var(--font-family-ar-expressive, "Amiri", serif);
+  direction: rtl;
+}
+
+/* =========================================
+   5. GLOBAL CANVAS
+   ========================================= */
+
+body {
+  font-family: var(--font-family-informative, system-ui, sans-serif);
+  line-height: var(--font-line-height-body, 1.5);
+  background-color: var(--color-surface-base);
+  color: var(--color-text-base);
+  transition:
+    background-color var(--motion-duration-slow, 240ms) var(--motion-easing-standard, ease),
+    color var(--motion-duration-slow, 240ms) var(--motion-easing-standard, ease);
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* =========================================
+   6. ACCESSIBILITY AND LAYOUT UTILITIES
+   ========================================= */
+
+:where(:focus-visible) {
+  outline: var(--focus-ring-width, 2px) solid
+    var(--focus-ring-color, var(--color-context-base, #3b82f6));
+  outline-offset: var(--focus-ring-offset, 4px);
+}
+
+.sds-visually-hidden:not(:focus, :active) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sds-space, var(--space-4, 16px));
+}
+
+.sds-inline,
+.sds-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sds-space, var(--space-4, 16px));
+}
+
+.sds-inline {
+  flex-direction: row;
+}
+
+.sds-cluster {
+  justify-content: flex-start;
+}
+
+.sds-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, var(--sds-min-column-width, 16rem)), 1fr)
+  );
+  gap: var(--sds-space, var(--space-4, 16px));
+}
+
+.sds-container {
+  box-sizing: border-box;
+  width: min(
+    calc(100% - 2 * var(--sds-container-gutter, var(--space-4, 16px))),
+    var(--sds-container-max, 72rem)
+  );
+  margin-inline: auto;
+}
+
+.sds-divider {
+  box-sizing: border-box;
+  width: 100%;
+  height: 0;
+  margin-block: var(--sds-space, var(--space-4, 16px));
+  border: 0;
+  border-block-start: var(--border-width-thin, 1px) solid
+    var(--color-border-base, #cbd5e1);
+}
+
+.sds-spacer {
+  display: block;
+  block-size: var(--sds-space, var(--space-4, 16px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0ms;
+    --motion-duration-fast: 0ms;
+    --motion-duration-normal: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(:focus-visible) {
+    outline-color: Highlight;
+  }
+}

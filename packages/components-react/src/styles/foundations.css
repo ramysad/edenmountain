@@ -1,0 +1,18 @@
+/* Logo (Foundations › Logo) ----------------------------------------------- */
+.uxms-logo {
+  display: inline-block;
+  flex: none;
+  max-inline-size: 100%;
+  overflow: visible;
+  vertical-align: middle;
+}
+@media (forced-colors: active) {
+  .uxms-logo .uxms-logo__mark,
+  .uxms-logo .uxms-logo__wordmark {
+    stroke: CanvasText !important;
+  }
+  .uxms-logo .uxms-logo__wordmark,
+  .uxms-logo .uxms-logo__dot {
+    fill: CanvasText !important;
+  }
+}

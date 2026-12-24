@@ -1,0 +1,226 @@
+/*
+ * Canvas document. Page content is styled only by the design system (the StudioProvider scope);
+ * the edc-* editor chrome below uses fixed editor colors so token edits never restyle it.
+ */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.edc-root {
+  min-height: 100vh;
+}
+
+.edc-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: var(--uxms-semantic-color-surface-page);
+  color: var(--uxms-semantic-color-text-primary);
+  font-family: var(--uxms-semantic-font-family-body);
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-semantic-spacing-md);
+}
+
+.edc-page > * {
+  min-inline-size: 0;
+}
+
+.edc-loading {
+  font: 14px/1.4 system-ui, sans-serif;
+  color: #5b616b;
+  padding: 24px;
+}
+
+html[data-mode="edit"] .edc-page {
+  cursor: default;
+}
+
+/* Inline text editing ----------------------------------------------------------------------- */
+[data-editing] {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  cursor: text;
+}
+
+/* Drop placeholders -------------------------------------------------------------------------- */
+.edc-placeholder {
+  box-sizing: border-box;
+  min-block-size: 72px;
+  min-inline-size: 120px;
+  inline-size: 100%;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 1.5px dashed #9aa3af;
+  border-radius: 8px;
+  background: repeating-linear-gradient(135deg, rgb(148 163 184 / 0.08) 0 8px, transparent 8px 16px);
+  color: #4b5563;
+  font: 500 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+.edc-placeholder[data-active] {
+  border-color: #2563eb;
+  background: rgb(37 99 235 / 0.08);
+  color: #1d4ed8;
+}
+
+.edc-node-error,
+.ubr-node-error {
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  background: #fef2f2;
+  color: #991b1b;
+  font: 500 12px/1.4 system-ui, sans-serif;
+}
+
+/* Overlay ------------------------------------------------------------------------------------ */
+.edc-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  font: 500 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.edc-outline {
+  position: fixed;
+  box-sizing: border-box;
+  border-radius: 2px;
+}
+
+.edc-outline--hover {
+  outline: 1px solid #60a5fa;
+}
+
+.edc-outline--selected {
+  outline: 2px solid #2563eb;
+  outline-offset: 0;
+}
+
+.edc-outline__label {
+  position: absolute;
+  inset-block-start: -18px;
+  inset-inline-start: -1px;
+  padding: 2px 6px;
+  border-radius: 3px 3px 0 0;
+  background: #60a5fa;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.edc-toolbar {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-inline-size: calc(100vw - 8px);
+  padding: 3px;
+  border-radius: 6px;
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.25);
+  pointer-events: auto;
+  overflow-x: auto;
+}
+
+.edc-toolbar__label {
+  padding: 0 6px;
+  white-space: nowrap;
+  max-inline-size: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edc-tool {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.edc-tool:hover:not(:disabled),
+.edc-tool:focus-visible {
+  background: rgb(255 255 255 / 0.2);
+}
+
+.edc-tool:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+
+.edc-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.edc-tool--handle {
+  cursor: grab;
+}
+
+.edc-drop {
+  position: fixed;
+  box-sizing: border-box;
+}
+
+.edc-drop--line {
+  background: #2563eb;
+  box-shadow: 0 0 0 1px #fff;
+  border-radius: 2px;
+}
+
+.edc-drop--region {
+  border: 2px solid #2563eb;
+  background: rgb(37 99 235 / 0.08);
+  border-radius: 6px;
+}
+
+.edc-refused {
+  position: fixed;
+  inset-block-end: 12px;
+  inset-inline: 12px;
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: calc(100vw - 24px);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #7f1d1d;
+  color: #fff;
+  font-size: 12px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .edc-outline,
+  .edc-drop {
+    transition: top 80ms ease-out, left 80ms ease-out, width 80ms ease-out, height 80ms ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .edc-outline--selected,
+  .edc-outline--hover,
+  .edc-drop--region {
+    outline-color: Highlight;
+    border-color: Highlight;
+  }
+  .edc-drop--line,
+  .edc-toolbar {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

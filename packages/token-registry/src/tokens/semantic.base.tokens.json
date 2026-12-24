@@ -1,0 +1,358 @@
+{
+  "semantic": {
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.md}"
+      },
+      "surface": {
+        "$value": "{radius.lg}"
+      }
+    },
+    "space": {
+      "$type": "dimension",
+      "inset": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{space.3}"
+        },
+        "md": {
+          "$value": "{space.5}"
+        },
+        "lg": {
+          "$value": "{space.8}"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{space.2}"
+        },
+        "md": {
+          "$value": "{space.4}"
+        }
+      }
+    },
+    "size": {
+      "control": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{size.control.32}"
+        },
+        "md": {
+          "$value": "{size.control.40}"
+        },
+        "lg": {
+          "$value": "{size.control.48}"
+        }
+      },
+      "touch-target-min": {
+        "$type": "dimension",
+        "$description": "Minimum interactive height below the 768px breakpoint. 0 unless Global UI Density is Compact, where the compiler sets 48px.",
+        "$value": "{space.0}"
+      }
+    },
+    "border": {
+      "width": {
+        "$type": "dimension",
+        "default": {
+          "$value": "{border.width.thin}"
+        },
+        "strong": {
+          "$value": "{border.width.medium}"
+        },
+        "hairline": {
+          "$value": "{border.width.thin}",
+          "$description": "1px. The default for 95% of components."
+        },
+        "thin": {
+          "$value": "{border.width.medium}",
+          "$description": "2px. Emphasis and selected boundaries."
+        },
+        "thick": {
+          "$value": "{border.width.thick}",
+          "$description": "4px. Reserved for high-contrast focus rings and active states."
+        }
+      }
+    },
+    "focus": {
+      "$type": "dimension",
+      "width": {
+        "$value": "{border.width.medium}"
+      },
+      "offset": {
+        "$value": "{border.width.medium}"
+      },
+      "inset": {
+        "$value": {
+          "value": -4,
+          "unit": "px"
+        }
+      }
+    },
+    "opacity": {
+      "$type": "number",
+      "overlay": {
+        "$value": "{opacity.40}"
+      },
+      "disabled": {
+        "$value": "{opacity.100}",
+        "$description": "Disabled states never fade semantic colours; they remap to semantic.color.disabled.*."
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "fast": {
+          "$value": "{duration.fast}"
+        },
+        "base": {
+          "$value": "{duration.base}"
+        },
+        "slow": {
+          "$value": "{duration.slow}"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.out}",
+        "$description": "Ease-out: decelerates entering items."
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        }
+      },
+      "easing-exit": {
+        "$type": "cubicBezier",
+        "$value": "{easing.in}",
+        "$description": "Ease-in: accelerates exiting items."
+      },
+      "easing-linear": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}",
+        "$description": "Linear: loaders and spinners only."
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "raised": {
+        "$value": "{shadow.low}"
+      },
+      "overlay": {
+        "$value": "{shadow.high}"
+      },
+      "glow": {
+        "$value": [
+          {
+            "color": "{brand.accent.400}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 0,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 24,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          },
+          {
+            "color": "{color.alpha.ink-24}",
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 2,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 6,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    },
+    "gradient": {
+      "$type": "gradient",
+      "brand": {
+        "$value": "{gradient.dusk}"
+      }
+    },
+    "corners": {
+      "$type": "cornerRadius",
+      "control": {
+        "$value": "{semantic.radius.control}"
+      },
+      "surface": {
+        "$value": "{semantic.radius.surface}"
+      }
+    },
+    "clip": {
+      "$type": "clipPath",
+      "control": {
+        "$value": "{geometry.clip.none}"
+      },
+      "surface": {
+        "$value": "{geometry.clip.none}"
+      }
+    },
+    "focus-offset": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{semantic.focus.offset}"
+      },
+      "surface": {
+        "$value": "{semantic.focus.offset}"
+      }
+    },
+    "layer": {
+      "$type": "number",
+      "$description": "Named tiers only: canvas Z-0, surface Z-100, navigation Z-200, overlays Z-300, toasts Z-400. Raw z-index values are not accepted.",
+      "content": {
+        "$value": "{z-index.base}"
+      },
+      "raised": {
+        "$value": "{z-index.raised}"
+      },
+      "sticky": {
+        "$value": "{z-index.sticky}"
+      },
+      "dropdown": {
+        "$value": "{z-index.dropdown}"
+      },
+      "overlay": {
+        "$value": "{z-index.overlay}"
+      },
+      "modal": {
+        "$value": "{z-index.modal}"
+      },
+      "toast": {
+        "$value": "{z-index.toast}"
+      },
+      "tooltip": {
+        "$value": "{z-index.tooltip}"
+      },
+      "canvas": {
+        "$value": "{z-index.base}"
+      },
+      "surface": {
+        "$value": "{z-index.raised}"
+      },
+      "navigation": {
+        "$value": "{z-index.sticky}"
+      },
+      "overlays": {
+        "$value": "{z-index.overlay}"
+      },
+      "toasts": {
+        "$value": "{z-index.toast}"
+      }
+    },
+    "spacing": {
+      "$type": "dimension",
+      "$description": "T-shirt spacing scale. Every step is a multiple of grid.space-unit.",
+      "3xs": {
+        "$value": "{space.1}"
+      },
+      "2xs": {
+        "$value": "{space.2}"
+      },
+      "xs": {
+        "$value": "{space.3}"
+      },
+      "sm": {
+        "$value": "{space.4}"
+      },
+      "md": {
+        "$value": "{space.6}"
+      },
+      "lg": {
+        "$value": "{space.8}"
+      },
+      "xl": {
+        "$value": "{space.10}"
+      },
+      "2xl": {
+        "$value": "{space.12}"
+      },
+      "3xl": {
+        "$value": "{space.16}"
+      },
+      "4xl": {
+        "$value": "{space.24}"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "$description": "Five elevation levels; dark mode replaces the shadow with surface lightness.",
+      "level-1": {
+        "$value": "{shadow.level-1}"
+      },
+      "level-2": {
+        "$value": "{shadow.level-2}"
+      },
+      "level-3": {
+        "$value": "{shadow.level-3}"
+      },
+      "level-4": {
+        "$value": "{shadow.level-4}"
+      },
+      "level-5": {
+        "$value": "{shadow.level-5}"
+      }
+    },
+    "logo": {
+      "$description": "Placeholder logo (Foundations › Logo). Swap the Logo component for the client's logo; these roles keep its colors and sizes on the foundations.",
+      "mark": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.bg}",
+        "$description": "Symbol color: the solid accent fill, at least 3:1 against page surfaces."
+      },
+      "wordmark": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}",
+        "$description": "Wordmark color: primary text."
+      },
+      "size": {
+        "$type": "dimension",
+        "sm": {
+          "$value": "{size.control.28}",
+          "$description": "Compact bars and side navigation."
+        },
+        "md": {
+          "$value": "{size.control.32}",
+          "$description": "Default header height."
+        },
+        "lg": {
+          "$value": "{size.control.48}",
+          "$description": "Hero, splash and sign-in screens."
+        }
+      },
+      "min-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.lg}",
+        "$description": "Smallest legible mark height; below it use no logo."
+      },
+      "clear-space": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Minimum free space around the logo."
+      }
+    }
+  }
+}

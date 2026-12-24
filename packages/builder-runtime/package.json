@@ -1,0 +1,30 @@
+{
+  "name": "@uxms/builder-runtime",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Builder documents (components, sections and pages composed from a design system) and the React renderer every app uses to show them.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@uxms/component-registry": "0.1.0",
+    "@uxms/components-react": "0.1.0",
+    "@uxms/configuration-compiler": "0.1.0",
+    "@uxms/property-registry": "0.1.0",
+    "@uxms/token-registry": "0.1.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  }
+}

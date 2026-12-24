@@ -1,0 +1,12 @@
+{
+  "border": {
+    "width": {
+      "thin": { "value": "1px", "type": "borderWidth" },
+      "thick": { "value": "2px", "type": "borderWidth" }
+    },
+    "style": {
+      "solid": { "value": "solid", "type": "string" },
+      "dashed": { "value": "dashed", "type": "string" }
+    }
+  }
+}

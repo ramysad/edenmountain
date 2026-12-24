@@ -1,0 +1,336 @@
+.eden-digital-landscape {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-block-size: 145vh;
+  min-block-size: 145svh;
+  margin-block-start: -6.875rem;
+}
+
+.eden-digital-landscape__stage {
+  --eden-landscape-shadow-tint: #355f5f;
+  --eden-landscape-glow-tint: #90c4b2;
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  block-size: 100svh;
+  min-block-size: 32rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 48% 60%, color-mix(in srgb, var(--eden-landscape-shadow-tint) 35%, transparent), transparent 65%),
+    linear-gradient(180deg, color-mix(in srgb, var(--eden-landscape-shadow-tint) 48%, #0b1916), color-mix(in srgb, var(--eden-landscape-shadow-tint) 18%, #0b1916));
+}
+
+.eden-digital-landscape canvas,
+.eden-digital-landscape__aurora,
+.eden-digital-landscape__cities {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  transform: translateY(calc(var(--eden-landscape-scroll, 0) * -10%));
+}
+
+.eden-digital-landscape__aurora {
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.eden-digital-landscape[data-landscape-ready] .eden-digital-landscape__aurora {
+  visibility: visible;
+}
+
+.eden-digital-landscape__aurora::before,
+.eden-digital-landscape__aurora::after {
+  position: absolute;
+  inset: -50% 50% 50% -50%;
+  translate: var(--eden-summit);
+  content: "";
+  animation: eden-landscape-aurora 18s ease-in-out infinite alternate;
+  animation-play-state: var(--eden-city-play-state, paused);
+}
+
+.eden-digital-landscape__aurora::before {
+  background: radial-gradient(ellipse 42% 39%,
+    color-mix(in srgb, var(--eden-landscape-glow-tint) 27%, transparent), transparent);
+}
+
+.eden-digital-landscape__aurora::after {
+  background: radial-gradient(ellipse 24% 43%,
+    color-mix(in srgb, var(--eden-landscape-glow-tint) 16%, transparent), transparent);
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+
+.eden-digital-landscape[data-animating] .eden-digital-landscape__aurora {
+  --eden-city-play-state: running;
+}
+
+@keyframes eden-landscape-aurora {
+  from { opacity: 0.65; transform: translate(-2%, 1%) rotate(-7deg) scale(0.95, 1.05); }
+  to { opacity: 1; transform: translate(2%, -1%) rotate(7deg) scale(1.05, 0.95); }
+}
+
+@media (min-width: 601px) {
+  .eden-digital-landscape canvas {
+    mask-image: radial-gradient(ellipse 40% 36% at 14% 50%, rgb(0 0 0 / 20%) 46%, #000);
+  }
+}
+
+.eden-digital-landscape__cities {
+  --eden-city-cycle: 10s;
+  pointer-events: none;
+}
+
+.eden-digital-landscape__city {
+  position: absolute;
+  inset: 0 auto auto 0;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #e2f6d8;
+  white-space: nowrap;
+}
+
+.eden-digital-landscape[data-animating] .eden-digital-landscape__cities {
+  --eden-city-play-state: running;
+}
+
+.eden-digital-landscape__city > span {
+  animation: var(--eden-city-animation) var(--eden-city-cycle) ease-in-out
+    calc(var(--eden-city-cycle) * var(--eden-city-offset)) infinite both;
+  animation-play-state: var(--eden-city-play-state, paused);
+}
+
+.eden-digital-landscape__city-name {
+  --eden-city-animation: eden-landscape-name;
+  position: relative;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  background:
+    linear-gradient(150deg, rgb(237 249 247 / 10%), transparent 65%),
+    rgb(15 48 43 / 32%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
+  font-size: clamp(0.625rem, 0.8vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.eden-digital-landscape__city-name::before {
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  content: "";
+  background: linear-gradient(120deg, rgb(161 210 197 / 14%), rgb(237 249 247 / 42%) 35%,
+    rgb(237 249 247 / 8%) 60%, rgb(161 210 197 / 28%)) 0% 50% / 200% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: eden-cta-glint 7.2s ease-in-out infinite alternate;
+  animation-play-state: var(--eden-city-play-state, paused);
+}
+
+.eden-digital-landscape__city-stem {
+  --eden-city-animation: eden-landscape-stem;
+  transform-origin: bottom;
+  inline-size: 1px;
+  block-size: clamp(3.75rem, 6vw, 6rem);
+  background: linear-gradient(#d7f0dc, rgb(215 240 220 / 25%));
+}
+
+.eden-digital-landscape__city-dot {
+  --eden-city-animation: eden-landscape-dot;
+  margin-block-end: -0.2rem;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: #e2f6d8;
+  box-shadow: 0 0 0.75rem #c1e9c9;
+}
+
+@keyframes eden-landscape-dot {
+  0%, 45%, 100% { opacity: 0; transform: scale(0.75); }
+  3%, 41% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes eden-landscape-stem {
+  0%, 3%, 43%, 100% { opacity: 0; transform: scaleY(0); }
+  9%, 37% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes eden-landscape-name {
+  0%, 9%, 37%, 100% { opacity: 0; }
+  15%, 31% { opacity: 1; }
+}
+
+.eden-digital-landscape[data-canvas-unavailable] .eden-digital-landscape__cities {
+  display: none;
+}
+
+.eden-digital-landscape__stage::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(11 25 22 / 24%), transparent 35%, transparent 80%, rgb(11 25 22 / 30%));
+}
+
+.eden-digital-landscape__content {
+  position: absolute;
+  z-index: 1;
+  inset: 50% auto auto clamp(2rem, 7vw, 8rem);
+  max-inline-size: min(45rem, calc(100% - 4rem));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  color: #f5f8f2;
+  text-align: left;
+  transform: translateY(-50%);
+}
+
+.eden-digital-landscape__eyebrow,
+.eden-digital-landscape__content h1,
+.eden-digital-landscape__subtitle,
+.eden-digital-landscape__actions {
+  margin: 0;
+  transform: translateY(calc(var(--eden-landscape-scroll, 0) * -90px));
+}
+
+.eden-digital-landscape__eyebrow {
+  color: var(--uxms-brand-accent-100);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eden-digital-landscape__content h1 {
+  font-size: clamp(2.8rem, 5.4vw, 5.75rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+
+.eden-digital-landscape__subtitle {
+  max-inline-size: 23rem;
+  color: #d3ded5;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.5;
+}
+
+.eden-digital-landscape__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem;
+}
+
+.eden-digital-landscape__actions a {
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.eden-digital-landscape__actions a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+#eden-digital-landscape .eden-digital-landscape__register {
+  --eden-cta-fill: #d82f21;
+  --eden-cta-glow: rgb(255 164 129 / 5%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: calc(var(--uxms-semantic-radius-control) - 0.25rem);
+  color: white;
+  font-size: var(--uxms-semantic-font-size-md);
+}
+
+#eden-digital-landscape .eden-digital-landscape__register:active {
+  --eden-cta-fill: #cd291d;
+}
+
+.eden-digital-landscape__link {
+  padding: 0.5rem 0;
+}
+
+.eden-digital-landscape__link .uxms-icon {
+  margin-inline-start: 0.5rem;
+  vertical-align: -0.15em;
+}
+
+.eden-digital-landscape__fallback {
+  display: none;
+}
+
+.eden-digital-landscape[data-canvas-unavailable] .eden-digital-landscape__fallback {
+  position: absolute;
+  inset: auto 2rem 10%;
+  display: block;
+  color: var(--uxms-brand-accent-100);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .eden-digital-landscape canvas,
+  .eden-digital-landscape__aurora,
+  .eden-digital-landscape__cities { display: none; }
+  .eden-digital-landscape__stage::after { display: none; }
+  .eden-digital-landscape .eden-digital-landscape__fallback {
+    position: absolute;
+    inset: auto 2rem 4%;
+    display: block;
+    color: CanvasText;
+  }
+}
+
+@media (max-width: 600px) {
+  .eden-digital-landscape__content { inset-inline: 1.5rem; max-inline-size: none; }
+  .eden-digital-landscape__content h1 { font-size: clamp(2.6rem, 10vw, 4rem); }
+  .eden-digital-landscape__city:nth-child(odd) { display: none; }
+}
+
+@media (max-width: 600px) and (max-height: 650px) {
+  .eden-digital-landscape__city-stem { block-size: 2.25rem; }
+  .eden-digital-landscape__content { gap: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eden-digital-landscape canvas,
+  .eden-digital-landscape__aurora,
+  .eden-digital-landscape__cities,
+  .eden-digital-landscape__eyebrow,
+  .eden-digital-landscape__content h1,
+  .eden-digital-landscape__subtitle,
+  .eden-digital-landscape__actions { transform: none; }
+
+  .eden-digital-landscape__city > span,
+  .eden-digital-landscape__city-name::before { animation: none; }
+  .eden-digital-landscape__aurora::before,
+  .eden-digital-landscape__aurora::after { animation: none; }
+
+  .eden-digital-landscape__city:not(:nth-child(2)):not(:nth-child(4)):not(:nth-child(6)) {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  #eden-digital-landscape .eden-digital-landscape__register {
+    color: ButtonText;
+  }
+}

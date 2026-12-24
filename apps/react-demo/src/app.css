@@ -1,0 +1,62 @@
+/* Page layout only; every colour, font, radius and spacing value comes from the exported tokens. */
+body {
+  margin: 0;
+}
+.demo {
+  min-block-size: 100vh;
+}
+.demo__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--uxms-semantic-space-gap-md);
+  padding: var(--uxms-semantic-space-inset-md) var(--uxms-semantic-space-inset-lg);
+  border-block-end: 1px solid var(--uxms-semantic-color-border-default);
+  background: var(--uxms-semantic-color-surface-raised);
+}
+.demo__brand {
+  margin: 0;
+  font-family: var(--uxms-semantic-font-family-display);
+  font-size: var(--uxms-semantic-font-size-lg);
+  font-weight: var(--uxms-semantic-font-role-display-weight);
+  color: var(--uxms-semantic-color-text-accent);
+}
+.demo__switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-semantic-space-gap-md);
+}
+.demo__main {
+  display: grid;
+  gap: calc(var(--uxms-semantic-space-inset-lg) * 2);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--uxms-semantic-space-inset-lg);
+}
+.demo__hero h1 {
+  margin: 0 0 var(--uxms-semantic-space-gap-md);
+  font-family: var(--uxms-semantic-font-family-display);
+  font-size: var(--uxms-semantic-font-size-3xl);
+  font-weight: var(--uxms-semantic-font-role-display-weight);
+  line-height: var(--uxms-semantic-font-line-height-tight);
+}
+.demo__hero p {
+  max-inline-size: 48rem;
+  color: var(--uxms-semantic-color-text-secondary);
+}
+.demo__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-semantic-space-gap-sm);
+}
+.demo__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--uxms-semantic-space-gap-md);
+}
+.demo__form {
+  display: grid;
+  gap: var(--uxms-semantic-space-gap-md);
+  max-inline-size: 30rem;
+}

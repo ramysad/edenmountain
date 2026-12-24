@@ -1,0 +1,2737 @@
+{
+  "schemaVersion": 1,
+  "source": "User-supplied 105-item backlog; imported 2026-10-26",
+  "components": [
+    {
+      "id": "color-tokens",
+      "name": "Color tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "typography-tokens",
+      "name": "Typography tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "spacing-tokens",
+      "name": "Spacing tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "radius-tokens",
+      "name": "Radius tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "border-tokens",
+      "name": "Border tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "shadow-and-elevation-tokens",
+      "name": "Shadow and elevation tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "motion-tokens",
+      "name": "Motion tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "opacity-tokens",
+      "name": "Opacity tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "z-index-tokens",
+      "name": "Z-index tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "dimension-and-breakpoint-tokens",
+      "name": "Dimension and breakpoint tokens",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "context-bridge",
+      "name": "Context Bridge",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "solid-icon-system",
+      "name": "Solid icon system",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "text-styles",
+      "name": "Text styles",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "stack-layout",
+      "name": "Stack layout",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "inline-layout",
+      "name": "Inline layout",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "grid-layout",
+      "name": "Grid layout",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "cluster-layout",
+      "name": "Cluster layout",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "container-layout",
+      "name": "Container layout",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "divider-and-spacer",
+      "name": "Divider and spacer",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "visually-hidden",
+      "name": "Visually hidden",
+      "tier": "foundations",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "focus-ring",
+      "name": "Focus ring",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "reduced-motion-helper",
+      "name": "Reduced motion helper",
+      "tier": "foundations",
+      "atomic_level": "foundation",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "not-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "button",
+      "name": "Button",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "in-development",
+      "dependencies": [
+        "context-bridge",
+        "typography-tokens",
+        "spacing-tokens",
+        "radius-tokens",
+        "focus-ring"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "destructive",
+        "ghost",
+        "link"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "loading",
+        "success-if-async",
+        "error-if-async"
+      ],
+      "accessibility": "native button; accessible name; Space/Enter; focus visible; loading must prevent duplicate submits",
+      "owner": null,
+      "implementation": {
+        "source": "src/components/button/solid-button.js",
+        "stories": "src/components/button/solid-button.stories.js",
+        "evidence": "docs/ux-ui/repair-report.md"
+      }
+    },
+    {
+      "id": "icon-button",
+      "name": "Icon button",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "in-development",
+      "dependencies": [
+        "button",
+        "solid-icon-system"
+      ],
+      "variants": [
+        "primary",
+        "secondary",
+        "ghost",
+        "destructive"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "loading",
+        "success-if-async",
+        "error-if-async"
+      ],
+      "accessibility": "nonempty accessible name; icon alone not sufficient; minimum target/spacing",
+      "owner": null,
+      "implementation": {
+        "source": "src/components/icon-button/solid-icon-button.js",
+        "stories": "src/components/icon-button/solid-icon-button.stories.js",
+        "evidence": "docs/ux-ui/repair-report.md"
+      }
+    },
+    {
+      "id": "button-group",
+      "name": "Button group",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "in-development",
+      "dependencies": [
+        "button"
+      ],
+      "variants": [
+        "horizontal",
+        "vertical"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "loading",
+        "success-if-async",
+        "error-if-async"
+      ],
+      "accessibility": "individual accessible names and grouping; avoid misuse of toolbar roles",
+      "owner": null,
+      "implementation": {
+        "source": "src/components/button-group/solid-button-group.js",
+        "stories": "src/components/button-group/solid-button-group.stories.js",
+        "evidence": "docs/ux-ui/repair-report.md"
+      }
+    },
+    {
+      "id": "segmented-control",
+      "name": "Segmented control",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "form-field"
+      ],
+      "variants": [
+        "single-select",
+        "multi-select-if-supported"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "loading",
+        "success-if-async",
+        "error-if-async"
+      ],
+      "accessibility": "choose radio-group or tabs semantics according to content; arrows per pattern",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles",
+        "focus-ring"
+      ],
+      "variants": [
+        "default",
+        "subtle",
+        "external"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "text-input",
+      "name": "Text input",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "in-development",
+      "dependencies": [
+        "form-field",
+        "label",
+        "helper-text",
+        "validation-message",
+        "focus-ring"
+      ],
+      "variants": [
+        "text",
+        "email",
+        "password",
+        "search"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "persistent label, autocomplete, aria-describedby for help/error; errors announced",
+      "owner": null,
+      "implementation": {
+        "source": "src/components/solid-input/solid-input.js",
+        "stories": "src/components/solid-input/solid-input.stories.js",
+        "evidence": "docs/ux-ui/repair-report.md"
+      }
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "text-input"
+      ],
+      "variants": [
+        "default",
+        "resizable",
+        "fixed"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "form-field",
+        "label"
+      ],
+      "variants": [
+        "single",
+        "native",
+        "custom-if-required"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "prefer native select; custom only with APG semantics and keyboard support",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "text-input",
+        "focus-ring"
+      ],
+      "variants": [
+        "editable",
+        "select-only"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results"
+      ],
+      "accessibility": "APG combobox; aria-expanded/controls; active-descendant; Escape/Enter/arrow behavior",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "autocomplete",
+      "name": "Autocomplete",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "combobox"
+      ],
+      "variants": [
+        "manual",
+        "automatic",
+        "inline-if-supported"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "label",
+        "focus-ring"
+      ],
+      "variants": [
+        "unchecked",
+        "checked",
+        "mixed"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "checked-or-selected"
+      ],
+      "accessibility": "native checkbox or semantically correct tri-state; fieldset/legend for group",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "label",
+        "focus-ring"
+      ],
+      "variants": [
+        "unselected",
+        "selected"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "checked-or-selected"
+      ],
+      "accessibility": "fieldset/legend with keyboard group behavior",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "label",
+        "focus-ring"
+      ],
+      "variants": [
+        "off",
+        "on"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "checked-or-selected"
+      ],
+      "accessibility": "switch role if appropriate; Space toggles; visible on/off labels",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "form-field"
+      ],
+      "variants": [
+        "single-thumb",
+        "range-if-supported"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "checked-or-selected"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "number-input",
+      "name": "Number input",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "text-input",
+        "button"
+      ],
+      "variants": [
+        "with-steppers",
+        "without-steppers"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "search-input",
+      "name": "Search input",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "text-input",
+        "icon-button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "file-upload",
+      "name": "File upload",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "form-field"
+      ],
+      "variants": [
+        "single",
+        "multiple",
+        "drag-drop-if-supported"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results"
+      ],
+      "accessibility": "usable native input; file validation; clear feedback and retry",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "form-field",
+      "name": "Form field",
+      "tier": "core-inputs-actions",
+      "atomic_level": "molecule",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "label",
+        "helper-text",
+        "validation-message"
+      ],
+      "variants": [
+        "optional",
+        "required"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid"
+      ],
+      "accessibility": "label-for association; help and error ids; requiredness as text and programmatic",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "label",
+      "name": "Label",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "error-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "helper-text",
+      "name": "Helper text",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "error-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "validation-message",
+      "name": "Validation message",
+      "tier": "core-inputs-actions",
+      "atomic_level": "atom",
+      "priority": "P0",
+      "build_wave": "0-foundations+1-core",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "error-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "tier": "feedback-status",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "context-bridge",
+        "solid-icon-system"
+      ],
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "alert"
+      ],
+      "variants": [
+        "info",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "appropriate live region; do not hide critical errors in transient messages",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "banner",
+      "name": "Banner",
+      "tier": "feedback-status",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "alert"
+      ],
+      "variants": [
+        "info",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "context-bridge"
+      ],
+      "variants": [
+        "neutral",
+        "brand",
+        "success",
+        "warning",
+        "danger"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "tag-chip",
+      "name": "Tag / chip",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "badge"
+      ],
+      "variants": [
+        "static",
+        "dismissible",
+        "selectable"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "progress-bar",
+      "name": "Progress bar",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "context-bridge"
+      ],
+      "variants": [
+        "determinate",
+        "indeterminate"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "name; value text; indeterminate semantics and announcements",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "spinner",
+      "name": "Spinner",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "motion-tokens"
+      ],
+      "variants": [
+        "inline",
+        "block"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "do not announce perpetual loading; status text when meaningful",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "tier": "feedback-status",
+      "atomic_level": "atom",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "motion-tokens"
+      ],
+      "variants": [
+        "text",
+        "rectangle",
+        "avatar"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "empty-state",
+      "name": "Empty state",
+      "tier": "feedback-status",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles",
+        "button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "error-state",
+      "name": "Error state",
+      "tier": "feedback-status",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "alert",
+        "button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "success-confirmation",
+      "name": "Success confirmation",
+      "tier": "feedback-status",
+      "atomic_level": "molecule",
+      "priority": "P1",
+      "build_wave": "2-forms+3-feedback",
+      "status": "backlog",
+      "dependencies": [
+        "alert"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-applicable",
+        "dismissed-if-allowed"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "focus-ring"
+      ],
+      "variants": [
+        "automatic-activation",
+        "manual-activation"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "tablist/tab/tabpanel relationship; arrow navigation; focus and selection model",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "link"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "icon-button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "focus-ring"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "menu roles only for application-style action menus, not basic site navigation",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "dropdown-menu",
+      "name": "Dropdown menu",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "menu",
+        "button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "menu button pattern when actions; selection widgets use select/combobox",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "navigation-item",
+      "name": "Navigation item",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "link"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "side-navigation",
+      "name": "Side navigation",
+      "tier": "navigation",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "navigation-item"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "top-bar-header",
+      "name": "Top bar / header",
+      "tier": "navigation",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "navigation-item",
+        "icon-button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "app-shell",
+      "name": "App shell",
+      "tier": "navigation",
+      "atomic_level": "template",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "side-navigation",
+        "top-bar-header"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "progress-stepper",
+      "name": "Progress stepper",
+      "tier": "navigation",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "modal-dialog",
+      "name": "Modal / dialog",
+      "tier": "overlays-disclosure",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button",
+        "focus-ring"
+      ],
+      "variants": [
+        "modal",
+        "nonmodal"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "accessible name; focus containment when modal; Escape, restore focus",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "drawer-sheet",
+      "name": "Drawer / sheet",
+      "tier": "overlays-disclosure",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "modal-dialog"
+      ],
+      "variants": [
+        "modal",
+        "nonmodal"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "use dialog semantics for modal sheet; restore focus",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "tier": "overlays-disclosure",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "focus-ring"
+      ],
+      "variants": [
+        "noninteractive",
+        "interactive"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "return focus as appropriate; no keyboard trap unless dialog semantics",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "tier": "overlays-disclosure",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "noninteractive only; dismissible; visible on hover and keyboard focus",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "tier": "overlays-disclosure",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button"
+      ],
+      "variants": [
+        "single-open",
+        "multiple-open"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "tier": "overlays-disclosure",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "context-menu",
+      "name": "Context menu",
+      "tier": "overlays-disclosure",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "menu"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "tier": "overlays-disclosure",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "modal-dialog",
+        "search-input",
+        "list"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "pressed",
+        "focus-visible",
+        "disabled",
+        "expanded-or-open",
+        "selected-if-applicable"
+      ],
+      "accessibility": "dialog keyboard behavior, accessible results, Escape/restore focus",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "list-item",
+      "name": "List item",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "list"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "solid-icon-system"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "avatar-group",
+      "name": "Avatar group",
+      "tier": "data-display",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "avatar"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "static"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "data-table",
+      "name": "Data table",
+      "tier": "data-display",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "table",
+        "sort-control",
+        "checkbox"
+      ],
+      "variants": [
+        "sortable",
+        "filterable",
+        "selectable",
+        "paginated"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "header associations; accessible sorting; pagination/filter status; virtualized rows require special audit",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "empty-table-state",
+      "name": "Empty table state",
+      "tier": "data-display",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "empty-state",
+        "table"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "key-value-row",
+      "name": "Key-value row",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "description-list",
+      "name": "Description list",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "key-value-row"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "tier": "data-display",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "list"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "activity-feed",
+      "name": "Activity feed",
+      "tier": "data-display",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "timeline"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "stat-metric",
+      "name": "Stat / metric",
+      "tier": "data-display",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "code-block",
+      "name": "Code block",
+      "tier": "data-display",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading-if-data-driven",
+        "empty",
+        "error-if-data-driven",
+        "selected-if-applicable"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "filter-bar",
+      "name": "Filter bar",
+      "tier": "selection-filtering",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "select",
+        "search-input"
+      ],
+      "variants": [
+        "simple",
+        "advanced"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "keyboard-operable filters, active filter summary, clear-all available",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "date-picker",
+      "name": "Date picker",
+      "tier": "selection-filtering",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "form-field",
+        "focus-ring"
+      ],
+      "variants": [
+        "single-date",
+        "month-year"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "keyboard-operable calendar; localized date format; accessible field fallback",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "date-range-picker",
+      "name": "Date range picker",
+      "tier": "selection-filtering",
+      "atomic_level": "organism",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "date-picker"
+      ],
+      "variants": [
+        "single-range",
+        "preset-ranges"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "keyboard; calendar focus; clear start/end error semantics",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "multi-select",
+      "name": "Multi-select",
+      "tier": "selection-filtering",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "combobox",
+        "tag-chip"
+      ],
+      "variants": [
+        "checkbox-list",
+        "autocomplete"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "tag-input",
+      "name": "Tag input",
+      "tier": "selection-filtering",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "text-input",
+        "tag-chip"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "sort-control",
+      "name": "Sort control",
+      "tier": "selection-filtering",
+      "atomic_level": "atom",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "select"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "saved-view-selector",
+      "name": "Saved view selector",
+      "tier": "selection-filtering",
+      "atomic_level": "molecule",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "select"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "bulk-action-bar",
+      "name": "Bulk action bar",
+      "tier": "selection-filtering",
+      "atomic_level": "molecule",
+      "priority": "P2",
+      "build_wave": "4-navigation+5-overlays+6-display",
+      "status": "backlog",
+      "dependencies": [
+        "button-group",
+        "checkbox"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "disabled",
+        "read-only",
+        "invalid",
+        "valid",
+        "loading",
+        "empty-results",
+        "error"
+      ],
+      "accessibility": "selection count announced, actions keyboard accessible",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "form-layout",
+      "name": "Form layout",
+      "tier": "product-patterns",
+      "atomic_level": "template",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "form-field"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "settings-section",
+      "name": "Settings section",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "form-layout",
+        "switch"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "page-header",
+      "name": "Page header",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "text-styles",
+        "button"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "button-group"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "action-panel",
+      "name": "Action panel",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "card",
+        "button-group"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "confirmation-flow",
+      "name": "Confirmation flow",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "modal-dialog",
+        "alert"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "create-edit-form",
+      "name": "Create/edit form",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "form-layout",
+        "alert"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "detail-page",
+      "name": "Detail page",
+      "tier": "product-patterns",
+      "atomic_level": "template",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "page-header",
+        "key-value-row"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "dashboard-layout",
+      "name": "Dashboard layout",
+      "tier": "product-patterns",
+      "atomic_level": "template",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "app-shell",
+        "stat-metric"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "table-with-filters",
+      "name": "Table with filters",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "data-table",
+        "filter-bar",
+        "bulk-action-bar"
+      ],
+      "variants": [
+        "default"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    },
+    {
+      "id": "wizard",
+      "name": "Wizard / multi-step flow",
+      "tier": "product-patterns",
+      "atomic_level": "organism",
+      "priority": "P3",
+      "build_wave": "7-advanced-patterns",
+      "status": "backlog",
+      "dependencies": [
+        "progress-stepper",
+        "form-layout",
+        "button-group"
+      ],
+      "variants": [
+        "linear",
+        "nonlinear-if-supported"
+      ],
+      "states": [
+        "default",
+        "loading",
+        "empty",
+        "error",
+        "success",
+        "permission-denied"
+      ],
+      "accessibility": "Use semantic HTML or verified APG semantics; document keyboard, focus, labels and announcements as applicable.",
+      "owner": null,
+      "implementation": null
+    }
+  ]
+}

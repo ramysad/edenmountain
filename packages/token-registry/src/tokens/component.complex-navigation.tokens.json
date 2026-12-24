@@ -1,0 +1,1265 @@
+{
+  "component": {
+    "side-navigation": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "corners": {
+        "$type": "cornerRadius",
+        "$value": "{semantic.corners.surface}"
+      },
+      "clip": {
+        "$type": "clipPath",
+        "$value": "{semantic.clip.surface}"
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{semantic.focus-offset.surface}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.none}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "rem"
+        }
+      },
+      "rail-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "rem"
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "item-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "section-title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.xs}"
+      },
+      "section-title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.label.weight}"
+      },
+      "brand-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.md}"
+      },
+      "brand-mark-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.bg}"
+      },
+      "brand-mark-size": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.sm}"
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.heading.weight}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.base}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "top-bar": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.none}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.sticky}"
+      },
+      "menu-layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.dropdown}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.48}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.md}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "link-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "link-hover-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.neutral.subtle}"
+      },
+      "link-current-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.text}"
+      },
+      "link-current-indicator": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.bg}"
+      },
+      "indicator-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        }
+      },
+      "brand-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.lg}"
+      },
+      "brand-mark-size": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.sm}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.medium}"
+      },
+      "search-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      },
+      "menu-shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.overlay}"
+      },
+      "menu-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.heading.weight}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.fast}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "main-navigation": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.none}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.sticky}"
+      },
+      "menu-layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.dropdown}"
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.control.56}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.md}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "link-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "link-hover-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.neutral.subtle}"
+      },
+      "link-current-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.text}"
+      },
+      "link-current-indicator": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.bg}"
+      },
+      "indicator-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        }
+      },
+      "utility-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.sm}",
+        "$description": "Minimum height of the utility bar above the main row."
+      },
+      "utility-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "caps-letter-spacing": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.04,
+          "unit": "em"
+        },
+        "$description": "Letter spacing of the top-level links in All caps (the typography Wide step)."
+      },
+      "logo-height": {
+        "$type": "dimension",
+        "$value": "{semantic.logo.size.md}",
+        "$description": "Height of the Foundations logo in the bar (the mark alone on narrow widths)."
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.medium}"
+      },
+      "panel-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "panel-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "panel-border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "panel-shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.raised}"
+      },
+      "panel-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "panel-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      },
+      "mega-column-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "rem"
+        },
+        "$description": "Minimum width of a mega menu column; columns wrap below it."
+      },
+      "mega-featured-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 18,
+          "unit": "rem"
+        }
+      },
+      "section-title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.semibold}"
+      },
+      "search-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 14,
+          "unit": "rem"
+        }
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.fast}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "page-header": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.page}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "tone": {
+        "$type": "color",
+        "bg": {
+          "$value": "{semantic.color.accent.bg}"
+        },
+        "bg-hover": {
+          "$value": "{semantic.color.accent.bg-hover}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.accent.bg-active}"
+        },
+        "fg": {
+          "$value": "{semantic.color.accent.fg}"
+        },
+        "subtle": {
+          "$value": "{semantic.color.accent.subtle}"
+        },
+        "text": {
+          "$value": "{semantic.color.accent.text}"
+        },
+        "border": {
+          "$value": "{semantic.color.accent.border}"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "row-gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.sm}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.sm}"
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.2xl}"
+      },
+      "title-line-height": {
+        "$type": "number",
+        "$value": "{semantic.font.role.heading.line-height}"
+      },
+      "description-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.md}"
+      },
+      "meta-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "meta-label-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.semibold}"
+      },
+      "content-max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "rem"
+        }
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.heading.weight}"
+      }
+    },
+    "toolbar": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "corners": {
+        "$type": "cornerRadius",
+        "$value": "{semantic.corners.control}"
+      },
+      "clip": {
+        "$type": "clipPath",
+        "$value": "{semantic.clip.control}"
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{semantic.focus-offset.control}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "separator-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "separator-inset": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "glyph-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "glyph-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.bold}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      }
+    },
+    "drawer": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.overlay}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{semantic.color.overlay.scrim}"
+      },
+      "scrim-opacity": {
+        "$type": "number",
+        "$value": "{semantic.opacity.overlay}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.modal}"
+      },
+      "width": {
+        "$type": "dimension",
+        "sm": {
+          "$value": {
+            "value": 20,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 28,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 40,
+            "unit": "rem"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "sm": {
+          "$value": {
+            "value": 16,
+            "unit": "rem"
+          }
+        },
+        "md": {
+          "$value": {
+            "value": 28,
+            "unit": "rem"
+          }
+        },
+        "lg": {
+          "$value": {
+            "value": 40,
+            "unit": "rem"
+          }
+        }
+      },
+      "viewport-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.md}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.lg}"
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.heading.weight}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.base}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "command-palette": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "corners": {
+        "$type": "cornerRadius",
+        "$value": "{semantic.corners.surface}"
+      },
+      "clip": {
+        "$type": "clipPath",
+        "$value": "{semantic.clip.surface}"
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{semantic.focus-offset.surface}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{semantic.shadow.overlay}"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{semantic.color.overlay.scrim}"
+      },
+      "scrim-opacity": {
+        "$type": "number",
+        "$value": "{semantic.opacity.overlay}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.modal}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "rem"
+        }
+      },
+      "offset-top": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "rem"
+        }
+      },
+      "list-max-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "rem"
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.sm}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.sm}"
+      },
+      "input-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.lg}"
+      },
+      "input-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.md}"
+      },
+      "option-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.md}"
+      },
+      "option-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "option-active-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.subtle}"
+      },
+      "option-active-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.accent.text}"
+      },
+      "group-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.xs}"
+      },
+      "kbd-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.sunken}"
+      },
+      "kbd-border": {
+        "$type": "color",
+        "$value": "{semantic.color.border.strong}"
+      },
+      "kbd-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.mono}"
+      },
+      "kbd-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.xs}"
+      },
+      "trigger-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.md}"
+      },
+      "trigger-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "trigger-border": {
+        "$type": "color",
+        "$value": "{semantic.color.border.field}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.fast}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "action-panel": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.surface}"
+      },
+      "corners": {
+        "$type": "cornerRadius",
+        "$value": "{semantic.corners.surface}"
+      },
+      "clip": {
+        "$type": "clipPath",
+        "$value": "{semantic.clip.surface}"
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{semantic.focus-offset.surface}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.raised}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.none}"
+      },
+      "layer": {
+        "$type": "number",
+        "$value": "{semantic.layer.sticky}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "rem"
+        }
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{semantic.space.inset.md}"
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.lg}"
+      },
+      "section-title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.xs}"
+      },
+      "action-height": {
+        "$type": "dimension",
+        "$value": "{semantic.size.control.md}"
+      },
+      "action-radius": {
+        "$type": "dimension",
+        "$value": "{semantic.radius.control}"
+      },
+      "action-hover-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.neutral.subtle}"
+      },
+      "action-icon-color": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "danger-fg": {
+        "$type": "color",
+        "$value": "{semantic.color.danger.text}"
+      },
+      "danger-hover-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.danger.subtle}"
+      },
+      "disabled-opacity": {
+        "$type": "number",
+        "$value": "{semantic.opacity.disabled}"
+      },
+      "sticky-offset": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.heading}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.role.heading.weight}"
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{semantic.motion.duration.fast}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{semantic.motion.easing}"
+      }
+    },
+    "confirm-dialog": {
+      "tone": {
+        "$type": "color",
+        "bg": {
+          "$value": "{semantic.color.danger.bg}"
+        },
+        "bg-hover": {
+          "$value": "{semantic.color.danger.bg-hover}"
+        },
+        "bg-active": {
+          "$value": "{semantic.color.danger.bg-active}"
+        },
+        "fg": {
+          "$value": "{semantic.color.danger.fg}"
+        },
+        "subtle": {
+          "$value": "{semantic.color.danger.subtle}"
+        },
+        "text": {
+          "$value": "{semantic.color.danger.text}"
+        },
+        "border": {
+          "$value": "{semantic.color.danger.border}"
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{semantic.space.gap.md}"
+      },
+      "confirm-text-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.mono}"
+      },
+      "accent-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.strong}"
+      }
+    },
+    "footer": {
+      "bg": {
+        "$type": "color",
+        "$value": "{semantic.color.surface.sunken}"
+      },
+      "dark-bg": {
+        "$type": "color",
+        "$value": "{semantic.color.popup.surface}"
+      },
+      "accent-bg": {
+        "$type": "color",
+        "$description": "Brand intent background: the deep shade of the accent family.",
+        "$value": "{semantic.color.overlay.tint}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{semantic.color.text.primary}"
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{semantic.color.text.secondary}"
+      },
+      "border-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.default}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.default}"
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "padding-block-compact": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "padding-block-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 80,
+          "unit": "rem"
+        }
+      },
+      "column-gap": {
+        "$type": "dimension",
+        "$value": "{space.10}"
+      },
+      "column-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "column-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "row-gap": {
+        "$type": "dimension",
+        "$value": "{space.10}"
+      },
+      "row-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "row-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "group-gap": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "group-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "group-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "brand-gap": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "brand-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "brand-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "brand-max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 22,
+          "unit": "rem"
+        }
+      },
+      "newsletter-max-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "rem"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "tagline-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.md}"
+      },
+      "heading-gap": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "heading-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "heading-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.5}"
+      },
+      "link-gap": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "link-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.0}"
+      },
+      "link-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "contact-gap": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "contact-gap-compact": {
+        "$type": "dimension",
+        "$value": "{space.1}"
+      },
+      "contact-gap-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "title-font-family": {
+        "$type": "fontFamily",
+        "$value": "{semantic.font.family.label}"
+      },
+      "title-font-size": {
+        "$type": "dimension",
+        "$value": "{semantic.font.size.sm}"
+      },
+      "title-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{semantic.font.weight.semibold}"
+      },
+      "caps-letter-spacing": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.08,
+          "unit": "em"
+        }
+      },
+      "rule-color": {
+        "$type": "color",
+        "$value": "{semantic.color.border.strong}"
+      },
+      "rule-width": {
+        "$type": "dimension",
+        "$value": "{semantic.border.width.strong}"
+      },
+      "rule-length": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "rule-gap": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "bottom-padding-block": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "bottom-padding-block-compact": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "bottom-padding-block-relaxed": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "bottom-gap": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "legal-gap": {
+        "$type": "dimension",
+        "$value": "{space.3}"
+      },
+      "group-min-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "rem"
+        }
+      },
+      "focus-ring-color": {
+        "$type": "color",
+        "$value": "{semantic.color.focus.ring}"
+      },
+      "focus-ring-width": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.width}"
+      },
+      "focus-offset": {
+        "$type": "dimension",
+        "$value": "{semantic.focus.offset}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.xs}"
+      }
+    }
+  }
+}

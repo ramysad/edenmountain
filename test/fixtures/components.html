@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solid component verification</title>
+<link rel="stylesheet" href="/src/styles/theme.css">
+<style>body{padding:1rem}main{display:grid;gap:1.5rem;max-width:64rem}section{padding:1rem;background:var(--bg-default);color:var(--text-main);min-width:0}h1,h2{margin:0 0 1rem}form{display:grid;gap:1rem}#matrix{display:flex;flex-wrap:wrap;gap:1rem}.row{display:flex;flex-wrap:wrap;gap:.5rem}</style>
+<script type="module">
+import '/src/components/button/solid-button.js';
+import '/src/components/storybook-hub/storybook-hub.js';
+import '/src/components/icon-button/solid-icon-button.js';
+import '/src/components/button-group/solid-button-group.js';
+import '/src/components/solid-input/solid-input.js';
+import '/src/components/typpography/solid-typography.js';
+import {createThemeVariables} from '/src/utils/theme-tokens.js';
+window.applyTheme=(theme='light',canvas='default')=>{for(const [k,v]of Object.entries(createThemeVariables({theme,canvas})))document.documentElement.style.setProperty(k,v);document.documentElement.dataset.theme=theme;};
+window.applyTheme();
+window.ready=true;
+</script></head><body><main><h1>Component verification</h1>
+<section aria-label="Actions"><h2>Actions</h2><div id="matrix"></div>
+<solid-button id="action">Save changes</solid-button><solid-icon-button id="icon" label="Add item" icon="plus"></solid-icon-button>
+<solid-button-group label="Document actions"><solid-button>Save</solid-button><solid-button variant="secondary">Cancel</solid-button></solid-button-group>
+<p id="status" role="status"></p></section>
+<section aria-label="Forms"><h2>Forms</h2><form id="form"><solid-input id="email" label="Email address" type="email" name="email" required helper-text="Use a work address"></solid-input>
+<solid-button id="submit" type="submit" name="intent" value="save">Submit form</solid-button>
+<solid-button id="reset" type="reset">Reset form</solid-button>
+<solid-button id="plain">Plain action</solid-button>
+</form><form id="external"></form><solid-button id="external-submit" form="external" type="submit" name="intent" value="external">External submit</solid-button></section>
+</main></body></html>

@@ -1,0 +1,118 @@
+{
+  "brand": {
+    "$type": "color",
+    "accent": {
+      "50": {
+        "$value": "{color.gold.50}"
+      },
+      "100": {
+        "$value": "{color.gold.100}"
+      },
+      "200": {
+        "$value": "{color.gold.200}"
+      },
+      "300": {
+        "$value": "{color.gold.300}"
+      },
+      "400": {
+        "$value": "{color.gold.400}"
+      },
+      "500": {
+        "$value": "{color.gold.500}"
+      },
+      "600": {
+        "$value": "{color.gold.600}"
+      },
+      "700": {
+        "$value": "{color.gold.700}"
+      },
+      "800": {
+        "$value": "{color.gold.800}"
+      },
+      "900": {
+        "$value": "{color.gold.900}"
+      },
+      "950": {
+        "$value": "{color.gold.950}"
+      }
+    },
+    "neutral": {
+      "50": {
+        "$value": "{color.stone.50}"
+      },
+      "100": {
+        "$value": "{color.stone.100}"
+      },
+      "200": {
+        "$value": "{color.stone.200}"
+      },
+      "300": {
+        "$value": "{color.stone.300}"
+      },
+      "400": {
+        "$value": "{color.stone.400}"
+      },
+      "500": {
+        "$value": "{color.stone.500}"
+      },
+      "600": {
+        "$value": "{color.stone.600}"
+      },
+      "700": {
+        "$value": "{color.stone.700}"
+      },
+      "800": {
+        "$value": "{color.stone.800}"
+      },
+      "900": {
+        "$value": "{color.stone.900}"
+      },
+      "950": {
+        "$value": "{color.stone.950}"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "gradient": {
+        "fg": {
+          "$value": "{color.white}"
+        },
+        "muted": {
+          "$value": "{color.stone.50}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.none}"
+      },
+      "surface": {
+        "$value": "{radius.xs}"
+      }
+    },
+    "gradient": {
+      "$type": "gradient",
+      "brand": {
+        "$value": "{gradient.gilded}"
+      }
+    },
+    "motion": {
+      "duration": {
+        "$type": "duration",
+        "fast": {
+          "$value": "{duration.base}"
+        },
+        "base": {
+          "$value": "{duration.slow}"
+        }
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "studio",
+  "name": "UX/UI Master Studio configuration",
+  "profileVersion": 1,
+  "properties": {
+    "breakpoints": {},
+    "components": {},
+    "global": {}
+  },
+  "recipes": {},
+  "revision": 2,
+  "schemaVersion": 1,
+  "stories": {
+    "studio-2-primitives-switch--playground": {
+      "description": "A summary of mentions and replies, once a day.",
+      "disabled": false,
+      "label": "Email notifications",
+      "scenario": "playground",
+      "selected": false
+    }
+  },
+  "systemId": "studio",
+  "tokens": {},
+  "updatedAt": "2026-11-13T11:05:35.152Z"
+}

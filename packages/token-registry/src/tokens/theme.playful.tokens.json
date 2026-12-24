@@ -1,0 +1,115 @@
+{
+  "brand": {
+    "$type": "color",
+    "accent": {
+      "50": {
+        "$value": "{color.violet.50}"
+      },
+      "100": {
+        "$value": "{color.violet.100}"
+      },
+      "200": {
+        "$value": "{color.violet.200}"
+      },
+      "300": {
+        "$value": "{color.violet.300}"
+      },
+      "400": {
+        "$value": "{color.violet.400}"
+      },
+      "500": {
+        "$value": "{color.violet.500}"
+      },
+      "600": {
+        "$value": "{color.violet.600}"
+      },
+      "700": {
+        "$value": "{color.violet.700}"
+      },
+      "800": {
+        "$value": "{color.violet.800}"
+      },
+      "900": {
+        "$value": "{color.violet.900}"
+      },
+      "950": {
+        "$value": "{color.violet.950}"
+      }
+    },
+    "neutral": {
+      "50": {
+        "$value": "{color.slate.50}"
+      },
+      "100": {
+        "$value": "{color.slate.100}"
+      },
+      "200": {
+        "$value": "{color.slate.200}"
+      },
+      "300": {
+        "$value": "{color.slate.300}"
+      },
+      "400": {
+        "$value": "{color.slate.400}"
+      },
+      "500": {
+        "$value": "{color.slate.500}"
+      },
+      "600": {
+        "$value": "{color.slate.600}"
+      },
+      "700": {
+        "$value": "{color.slate.700}"
+      },
+      "800": {
+        "$value": "{color.slate.800}"
+      },
+      "900": {
+        "$value": "{color.slate.900}"
+      },
+      "950": {
+        "$value": "{color.slate.950}"
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "gradient": {
+        "fg": {
+          "$value": "{color.white}"
+        },
+        "muted": {
+          "$value": "{color.violet.50}"
+        }
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.pill}"
+      },
+      "surface": {
+        "$value": "{radius.xl}"
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "raised": {
+        "$value": "{shadow.medium}"
+      }
+    },
+    "gradient": {
+      "$type": "gradient",
+      "brand": {
+        "$value": "{gradient.dusk}"
+      }
+    },
+    "motion": {
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.out}"
+      }
+    }
+  }
+}

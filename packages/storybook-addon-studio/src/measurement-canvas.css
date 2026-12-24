@@ -1,0 +1,434 @@
+.uxms-canvas:has(> .uxms-measurement-canvas[data-active="true"]) {
+  min-block-size: 0;
+  padding: 0;
+}
+
+.uxms-measurement-canvas[data-active="true"] {
+  --uxms-measurement-ruler-size: 28px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--uxms-measurement-ruler-size) minmax(0, 1fr);
+  grid-template-rows: var(--uxms-measurement-ruler-size) minmax(0, 1fr);
+  inline-size: 100%;
+  block-size: 100dvh;
+  direction: ltr;
+  --uxms-measurement-minor-dot: color-mix(in srgb, var(--uxms-semantic-color-text-secondary) 18%, transparent);
+  --uxms-measurement-major-dot: color-mix(in srgb, var(--uxms-semantic-color-text-secondary) 36%, transparent);
+  /* Pink, pulled toward the text colour so it stays readable on light and dark surfaces. */
+  --uxms-measurement-gap: color-mix(in srgb, #ec4899 72%, var(--uxms-semantic-color-text-primary));
+}
+
+.uxms-measurement-canvas[data-active="true"][data-grid="off"] {
+  --uxms-measurement-ruler-size: 0px;
+}
+
+.uxms-measurement-annotations,
+.uxms-measurement-guides {
+  position: absolute;
+  z-index: 1;
+  top: var(--uxms-measurement-ruler-size);
+  left: var(--uxms-measurement-ruler-size);
+  width: calc(100% - var(--uxms-measurement-ruler-size));
+  height: calc(100% - var(--uxms-measurement-ruler-size));
+  pointer-events: none;
+  font-family: var(--uxms-semantic-font-family-mono);
+  font-size: var(--uxms-semantic-font-size-xs);
+}
+
+.uxms-measurement-guides {
+  fill: none;
+  stroke: var(--uxms-semantic-color-accent-text);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.uxms-measurement-guides[data-kind="padding"] {
+  stroke: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-guides[data-kind="margin"] {
+  stroke: var(--uxms-semantic-color-warning-text);
+}
+
+.uxms-measurement-guides[data-kind="gap"] {
+  stroke: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-annotations .uxms-measurement-padding-range,
+.uxms-measurement-annotations .uxms-measurement-margin-range,
+.uxms-measurement-annotations .uxms-measurement-gap-range {
+  fill-opacity: 0.5;
+  stroke: none;
+}
+
+.uxms-measurement-annotations .uxms-measurement-gap-range {
+  fill: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-gap-value {
+  fill: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-annotations [data-annotation-dimension][data-kind="gap"] {
+  color: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-annotations .uxms-measurement-padding-range {
+  fill: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-annotations .uxms-measurement-margin-range {
+  fill: var(--uxms-semantic-color-warning-text);
+}
+
+/* Declared parts sit on light surfaces, so they use the ruler highlights: translucent green, pink and blue. */
+.uxms-measurement-annotations [data-part] {
+  fill-opacity: 1;
+}
+
+.uxms-measurement-annotations .uxms-measurement-padding-range[data-part] {
+  fill: color-mix(in srgb, var(--uxms-semantic-color-success-text) 24%, transparent);
+}
+
+.uxms-measurement-annotations .uxms-measurement-gap-range[data-part] {
+  fill: color-mix(in srgb, var(--uxms-measurement-gap) 28%, transparent);
+}
+
+.uxms-measurement-content-range {
+  fill: color-mix(in srgb, var(--uxms-semantic-color-accent-text) 16%, transparent);
+  stroke: none;
+}
+
+.uxms-measurement-padding-value {
+  fill: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-annotations [data-annotation-dimension] {
+  color: var(--uxms-semantic-color-accent-text);
+}
+
+.uxms-measurement-annotations [data-annotation-dimension][data-kind="padding"] {
+  color: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-dimension-line,
+.uxms-measurement-extension-line {
+  fill: none;
+  stroke: currentColor;
+}
+
+.uxms-measurement-extension-line {
+  stroke-dasharray: 2 3;
+  stroke-opacity: 0.55;
+}
+
+.uxms-measurement-annotation-label,
+.uxms-measurement-padding-value,
+.uxms-measurement-gap-value {
+  paint-order: stroke;
+  stroke: var(--uxms-semantic-color-surface-page);
+  stroke-width: 3px;
+}
+
+.uxms-measurement-annotation-label {
+  fill: var(--uxms-semantic-color-accent-text);
+}
+
+/* Typography callouts are grey so they never read as spacing (green, pink) or size (blue). */
+.uxms-measurement-type {
+  color: var(--uxms-semantic-color-text-muted);
+}
+
+.uxms-measurement-type-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.uxms-measurement-type-dot {
+  fill: currentColor;
+}
+
+.uxms-measurement-type-marker {
+  fill: var(--uxms-semantic-color-surface-page);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.uxms-measurement-type-number {
+  fill: currentColor;
+  font-size: 9px;
+}
+
+.uxms-measurement-legend .uxms-measurement-type-legend {
+  color: var(--uxms-semantic-color-text-muted);
+}
+
+.uxms-measurement-type-label {
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--uxms-semantic-color-surface-page);
+  stroke-width: 3px;
+}
+
+.uxms-measurement-legend {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  right: 12px;
+  box-sizing: border-box;
+  max-width: calc(100% - 52px);
+  padding: 8px 10px;
+  border: 1px solid var(--uxms-semantic-color-border-default);
+  border-radius: 6px;
+  background: var(--uxms-semantic-color-surface-page);
+  font-family: var(--uxms-semantic-font-family-mono);
+  font-size: var(--uxms-semantic-font-size-xs);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.uxms-measurement-canvas[data-active="true"] > .uxms-measurement-plot[data-grid="off"] {
+  background-image: none;
+}
+
+.uxms-measurement-canvas[data-active="true"] > .uxms-measurement-plot {
+  grid-column: 2;
+  grid-row: 2;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  background-image:
+    radial-gradient(circle, var(--uxms-measurement-major-dot) 0.9px, transparent 1px),
+    radial-gradient(circle, var(--uxms-measurement-minor-dot) 0.9px, transparent 1px);
+  background-size: 64px 64px, 8px 8px;
+  background-position:
+    calc(var(--uxms-measurement-origin-x) - 32px) calc(var(--uxms-measurement-origin-y) - 32px),
+    calc(var(--uxms-measurement-origin-x) - 4px) calc(var(--uxms-measurement-origin-y) - 4px);
+}
+
+.uxms-measurement-canvas[data-active="true"] .uxms-measurement-content {
+  box-sizing: border-box;
+  display: grid;
+  align-items: safe center;
+  justify-items: stretch;
+  min-block-size: 100%;
+  min-inline-size: 0;
+  padding: 24px;
+}
+
+/* Normal flow, as on a page: block components fill their row (container queries keep their real width); inline
+   components such as Button are centred on their line. A grid here would shrink-wrap and collapse block components. */
+.uxms-measurement-canvas[data-active="true"] .uxms-motion-frame {
+  display: block;
+  /* Hosts (Docs) centre a grid frame with place-items; block layout now honours justify-items, which would shrink-wrap. */
+  place-items: normal;
+  text-align: center;
+}
+
+/* Zero specificity: a component that sets its own alignment (centred Empty state) keeps it. */
+:where(.uxms-measurement-canvas[data-active="true"] .uxms-motion-frame) > * {
+  text-align: start;
+}
+
+/* Centre a story's plain sizing wrapper; component roots keep their own (measured) margins. */
+.uxms-measurement-canvas[data-active="true"] .uxms-motion-frame > div:not([class]) {
+  margin-inline: auto;
+}
+
+.uxms-measurement-ruler,
+.uxms-measurement-corner {
+  box-sizing: border-box;
+  background: var(--uxms-semantic-color-surface-sunken);
+  color: var(--uxms-semantic-color-text-secondary);
+  font-family: var(--uxms-semantic-font-family-mono);
+  font-size: var(--uxms-semantic-font-size-xs);
+  pointer-events: none;
+  user-select: none;
+}
+
+.uxms-measurement-corner {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.uxms-measurement-ruler--x {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: 28px;
+  min-width: 0;
+  border-bottom: 1px solid var(--uxms-semantic-color-border-default);
+}
+
+.uxms-measurement-ruler--y {
+  grid-column: 1;
+  grid-row: 2;
+  width: 28px;
+  height: 100%;
+  min-height: 0;
+  border-right: 1px solid var(--uxms-semantic-color-border-default);
+}
+
+.uxms-measurement-ruler text {
+  fill: var(--uxms-semantic-color-text-muted);
+  pointer-events: none;
+}
+
+.uxms-measurement-ruler [data-inspect-range] {
+  pointer-events: all;
+}
+
+.uxms-measurement-ruler .uxms-measurement-size-label {
+  fill: var(--uxms-semantic-color-accent-text);
+}
+
+.uxms-measurement-padding-range {
+  fill: color-mix(in srgb, var(--uxms-semantic-color-success-text) 24%, var(--uxms-semantic-color-success-subtle));
+}
+
+.uxms-measurement-margin-range {
+  fill: color-mix(in srgb, var(--uxms-semantic-color-warning-text) 24%, transparent);
+}
+
+.uxms-measurement-gap-range {
+  fill: color-mix(in srgb, var(--uxms-measurement-gap) 28%, transparent);
+}
+
+.uxms-measurement-ruler .uxms-measurement-gap-label {
+  fill: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-legend .uxms-measurement-gap-label {
+  color: var(--uxms-measurement-gap);
+}
+
+.uxms-measurement-ruler .uxms-measurement-padding-label {
+  fill: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-ruler .uxms-measurement-margin-label {
+  fill: var(--uxms-semantic-color-warning-text);
+}
+
+.uxms-measurement-legend .uxms-measurement-padding-label {
+  color: var(--uxms-semantic-color-success-text);
+}
+
+.uxms-measurement-legend .uxms-measurement-margin-label {
+  color: var(--uxms-semantic-color-warning-text);
+}
+
+.uxms-measurement-tick {
+  stroke: color-mix(in srgb, var(--uxms-semantic-color-text-secondary) 20%, transparent);
+  stroke-width: 1;
+}
+
+.uxms-measurement-tick--major {
+  stroke: color-mix(in srgb, var(--uxms-semantic-color-text-secondary) 32%, transparent);
+}
+
+.uxms-measurement-range {
+  fill: color-mix(in srgb, var(--uxms-semantic-color-accent-text) 24%, transparent);
+}
+
+.uxms-measurement-origin {
+  stroke: var(--uxms-semantic-color-accent-text);
+  stroke-width: 2;
+}
+
+.uxms-measurement-description {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .uxms-measurement-canvas[data-active="true"] > .uxms-measurement-plot {
+    background-image: none;
+  }
+  .uxms-measurement-ruler,
+  .uxms-measurement-corner {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+  .uxms-measurement-tick,
+  .uxms-measurement-origin {
+    stroke: CanvasText;
+  }
+  .uxms-measurement-range {
+    fill: Highlight;
+    forced-color-adjust: none;
+  }
+  .uxms-measurement-ruler text,
+  .uxms-measurement-ruler .uxms-measurement-size-label,
+  .uxms-measurement-ruler .uxms-measurement-padding-label,
+  .uxms-measurement-ruler .uxms-measurement-margin-label,
+  .uxms-measurement-ruler .uxms-measurement-gap-label,
+  .uxms-measurement-annotation-label {
+    fill: CanvasText;
+  }
+  .uxms-measurement-padding-range,
+  .uxms-measurement-margin-range,
+  .uxms-measurement-gap-range {
+    fill: Highlight;
+    fill-opacity: 0.3;
+    forced-color-adjust: none;
+  }
+  .uxms-measurement-annotations .uxms-measurement-padding-range,
+  .uxms-measurement-annotations .uxms-measurement-margin-range,
+  .uxms-measurement-annotations .uxms-measurement-gap-range {
+    fill: Highlight;
+    fill-opacity: 0.5;
+  }
+  .uxms-measurement-content-range {
+    fill: Highlight;
+    fill-opacity: 0.2;
+    forced-color-adjust: none;
+  }
+  .uxms-measurement-dimension-line,
+  .uxms-measurement-extension-line {
+    stroke: CanvasText;
+  }
+  .uxms-measurement-annotation-label,
+  .uxms-measurement-padding-value,
+  .uxms-measurement-gap-value {
+    stroke: Canvas;
+  }
+  .uxms-measurement-guides {
+    stroke: CanvasText;
+  }
+  .uxms-measurement-type {
+    color: CanvasText;
+  }
+  .uxms-measurement-type-label,
+  .uxms-measurement-type-marker {
+    stroke: Canvas;
+  }
+  .uxms-measurement-type-marker {
+    stroke: CanvasText;
+    fill: Canvas;
+  }
+  .uxms-measurement-legend .uxms-measurement-type-legend {
+    color: CanvasText;
+  }
+  .uxms-measurement-padding-value,
+  .uxms-measurement-gap-value {
+    fill: CanvasText;
+  }
+  .uxms-measurement-legend {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+  .uxms-measurement-legend .uxms-measurement-padding-label,
+  .uxms-measurement-legend .uxms-measurement-margin-label,
+  .uxms-measurement-legend .uxms-measurement-gap-label {
+    color: CanvasText;
+  }
+}

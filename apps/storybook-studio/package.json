@@ -1,0 +1,22 @@
+{
+  "name": "@uxms/storybook-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Storybook Studio: the visual authoring interface for the UX/UI Master Studio design system.",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix ../.. run studio",
+    "build": "npm --prefix ../.. run studio:build"
+  },
+  "dependencies": {
+    "@uxms/builder-runtime": "0.1.0",
+    "@uxms/component-registry": "0.1.0",
+    "@uxms/components-react": "0.1.0",
+    "@uxms/composition-engine": "0.1.0",
+    "@uxms/configuration-compiler": "0.1.0",
+    "@uxms/design-system-profiles": "0.1.0",
+    "@uxms/property-registry": "0.1.0",
+    "@uxms/storybook-addon-studio": "0.1.0",
+    "@uxms/token-resolver": "0.1.0"
+  }
+}

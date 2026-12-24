@@ -1,0 +1,456 @@
+/* complex-data: styles for this family. Every value comes from a --uxms-* custom property. */
+
+/* Data table upgrade (core id "table"): density, selection, row actions, empty state, footer ------------ */
+.uxms-table-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-table-footer-gap);
+  min-inline-size: 0;
+}
+.uxms-table[data-density="compact"] :is(th, td),
+.uxms-table[data-density="compact"] .uxms-table__caption {
+  padding: var(--uxms-component-table-cell-padding-y-compact) var(--uxms-component-table-cell-padding-x-compact);
+}
+.uxms-table :is(th, td):is(.uxms-table__select, .uxms-table__actions) {
+  inline-size: 1%;
+  white-space: nowrap;
+}
+/* Controls are centred on the first text line of their row. */
+.uxms-table__checkbox .uxms-checkbox {
+  min-block-size: calc(1em * var(--uxms-semantic-font-role-body-line-height));
+}
+.uxms-table__checkbox .uxms-checkbox__row {
+  gap: 0;
+}
+.uxms-table__menu {
+  vertical-align: top;
+  margin-block: calc((1em * var(--uxms-semantic-font-role-body-line-height) - var(--uxms-semantic-size-control-sm)) / 2);
+}
+/* The row name stays the checkbox's accessible name ("Select Checkout redesign") without repeating the row header. */
+.uxms-table__checkbox .uxms-checkbox__label,
+.uxms-table__menu .uxms-dropdown-menu__trigger .uxms-button__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.uxms-table[data-selectable] tbody tr[aria-selected="true"] > * {
+  background: var(--uxms-component-table-selected-bg);
+  color: var(--uxms-component-table-selected-fg);
+}
+.uxms-table[data-selectable] tbody tr[aria-selected="true"] > :first-child {
+  box-shadow: inset var(--uxms-component-table-selected-indicator-width) 0 0 0 var(--uxms-component-table-selected-indicator-color);
+}
+[dir="rtl"] .uxms-table[data-selectable] tbody tr[aria-selected="true"] > :first-child {
+  box-shadow: inset calc(-1 * var(--uxms-component-table-selected-indicator-width)) 0 0 0 var(--uxms-component-table-selected-indicator-color);
+}
+.uxms-table__menu .uxms-dropdown-menu__trigger {
+  inline-size: var(--uxms-semantic-size-control-sm);
+  padding-inline: 0;
+  justify-content: center;
+}
+.uxms-table__menu .uxms-dropdown-menu__trigger > svg:last-child:not(:first-child) {
+  display: none;
+}
+/* Always open downwards: the scroll region can scroll down to an open menu, but never above its top. */
+.uxms-table__menu .uxms-dropdown-menu__panel,
+.uxms-table__menu .uxms-dropdown-menu__panel[data-side="top"] {
+  inset-block: calc(100% + var(--uxms-component-table-menu-offset)) auto;
+  text-align: start;
+  white-space: normal;
+}
+.uxms-table__table {
+  margin-block-end: var(--_menu-room, 0px);
+}
+.uxms-table__empty[data-custom] {
+  color: inherit;
+  text-align: start;
+  white-space: normal;
+}
+.uxms-table__empty > .uxms-empty-table-state[data-layout="panel"] {
+  border: 0;
+  background: transparent;
+}
+.uxms-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uxms-component-table-footer-gap);
+  min-inline-size: 0;
+}
+.uxms-table__range {
+  margin: 0;
+  color: var(--uxms-component-table-range-color);
+  font-size: var(--uxms-component-table-range-font-size);
+  font-variant-numeric: tabular-nums;
+}
+/* Shares the row with the summary, and wraps below it before the compact pagination would overflow. */
+.uxms-table__footer > .uxms-table__pagination {
+  flex: 1 1 var(--uxms-component-table-pagination-min-width);
+  inline-size: auto;
+}
+.uxms-table__pagination .uxms-pagination__list {
+  justify-content: flex-end;
+}
+
+/* Filter bar ---------------------------------------------------------------------------------------- */
+/* No clip-path: it would cut off the open filter menus (clipped shapes keep their radius only). */
+.uxms-filter-bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-filter-bar-row-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-filter-bar-padding);
+  border: var(--uxms-component-filter-bar-border-width) solid var(--uxms-component-filter-bar-border-color);
+  border-radius: var(--uxms-component-filter-bar-corners);
+  background: var(--uxms-component-filter-bar-bg);
+  color: var(--uxms-component-filter-bar-fg);
+}
+.uxms-filter-bar__row,
+.uxms-filter-bar__controls,
+.uxms-filter-bar__extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--uxms-component-filter-bar-gap);
+  min-inline-size: 0;
+}
+.uxms-filter-bar__search {
+  flex: 2 1 var(--uxms-component-filter-bar-search-min-width);
+  min-inline-size: 0;
+}
+.uxms-filter-bar__controls {
+  flex: 3 1 auto;
+}
+.uxms-filter-bar__controls[hidden] {
+  display: none;
+}
+.uxms-filter-bar__control {
+  flex: 1 1 var(--uxms-component-filter-bar-control-min-width);
+  min-inline-size: 0;
+  max-inline-size: var(--uxms-component-filter-bar-control-max-width);
+}
+.uxms-filter-bar[data-narrow] :is(.uxms-filter-bar__row, .uxms-filter-bar__controls, .uxms-filter-bar__extra) {
+  flex-direction: column;
+  align-items: stretch;
+}
+.uxms-filter-bar[data-narrow] :is(.uxms-filter-bar__search, .uxms-filter-bar__controls, .uxms-filter-bar__control) {
+  flex: none;
+  max-inline-size: none;
+}
+.uxms-filter-bar[data-narrow] .uxms-filter-bar__toggle {
+  align-self: flex-start;
+}
+.uxms-filter-bar__count {
+  margin: 0;
+  color: var(--uxms-component-filter-bar-count-color);
+  font-size: var(--uxms-component-filter-bar-count-font-size);
+  font-variant-numeric: tabular-nums;
+}
+.uxms-filter-bar__active,
+.uxms-filter-bar__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uxms-component-filter-bar-gap);
+  min-inline-size: 0;
+}
+.uxms-filter-bar__tags {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uxms-filter-bar__tags > li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+/* Table with filters -------------------------------------------------------------------------------- */
+.uxms-table-with-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-table-with-filters-gap);
+  min-inline-size: 0;
+}
+.uxms-table-with-filters__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--uxms-component-table-with-filters-toolbar-gap);
+  min-inline-size: 0;
+}
+.uxms-table-with-filters__views {
+  flex: 0 1 var(--uxms-component-table-with-filters-views-min-width);
+  min-inline-size: 0;
+}
+.uxms-table-with-filters__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-space-1);
+}
+
+/* Timeline ------------------------------------------------------------------------------------------ */
+.uxms-timeline {
+  --_marker: var(--uxms-component-timeline-marker-size);
+  --_icon: var(--uxms-component-timeline-marker-icon-size);
+  --_gap: var(--uxms-component-timeline-event-gap);
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-timeline-gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uxms-timeline[data-compact] {
+  --_marker: var(--uxms-component-timeline-marker-size-compact);
+  --_icon: var(--uxms-component-timeline-marker-icon-size-compact);
+  --_gap: var(--uxms-component-timeline-event-gap-compact);
+}
+.uxms-timeline__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  min-inline-size: 0;
+}
+.uxms-timeline__day-heading {
+  margin: 0;
+  color: var(--uxms-component-timeline-heading-color);
+  font-family: var(--uxms-semantic-font-family-heading);
+  font-size: var(--uxms-component-timeline-heading-font-size);
+  font-weight: var(--uxms-component-timeline-heading-font-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+  overflow-wrap: anywhere;
+}
+.uxms-timeline__events {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uxms-timeline__event {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--_marker) minmax(0, 1fr);
+  column-gap: var(--uxms-component-timeline-column-gap);
+  padding-block-end: var(--_gap);
+}
+.uxms-timeline__event:last-child {
+  padding-block-end: 0;
+}
+/* The connector runs from below this marker to the next event's marker. */
+.uxms-timeline__event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--_marker) 0;
+  inset-inline-start: calc((var(--_marker) - var(--uxms-component-timeline-line-width)) / 2);
+  border-inline-start: var(--uxms-component-timeline-line-width) solid var(--uxms-component-timeline-line-color);
+}
+.uxms-timeline__marker {
+  --_m-bg: var(--uxms-component-timeline-marker-default-bg);
+  --_m-fg: var(--uxms-component-timeline-marker-default-fg);
+  --_m-border: var(--uxms-component-timeline-marker-default-border);
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--_marker);
+  block-size: var(--_marker);
+  border: var(--uxms-component-timeline-marker-border-width) solid var(--_m-border);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--_m-bg);
+  color: var(--_m-fg);
+  font-size: var(--_icon);
+}
+.uxms-timeline__event[data-status="success"] .uxms-timeline__marker {
+  --_m-bg: var(--uxms-component-timeline-marker-success-bg);
+  --_m-fg: var(--uxms-component-timeline-marker-success-fg);
+  --_m-border: var(--uxms-component-timeline-marker-success-border);
+}
+.uxms-timeline__event[data-status="warning"] .uxms-timeline__marker {
+  --_m-bg: var(--uxms-component-timeline-marker-warning-bg);
+  --_m-fg: var(--uxms-component-timeline-marker-warning-fg);
+  --_m-border: var(--uxms-component-timeline-marker-warning-border);
+}
+.uxms-timeline__event[data-status="danger"] .uxms-timeline__marker {
+  --_m-bg: var(--uxms-component-timeline-marker-danger-bg);
+  --_m-fg: var(--uxms-component-timeline-marker-danger-fg);
+  --_m-border: var(--uxms-component-timeline-marker-danger-border);
+}
+.uxms-timeline__content {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+.uxms-timeline__title {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--_marker);
+  margin: 0;
+  color: var(--uxms-component-timeline-title-color);
+  font-size: var(--uxms-component-timeline-title-font-size);
+  font-weight: var(--uxms-component-timeline-title-font-weight);
+  overflow-wrap: anywhere;
+}
+.uxms-timeline__time {
+  color: var(--uxms-component-timeline-time-color);
+  font-size: var(--uxms-component-timeline-time-font-size);
+  font-variant-numeric: tabular-nums;
+}
+.uxms-timeline__description {
+  color: var(--uxms-component-timeline-body-color);
+  font-size: var(--uxms-component-timeline-body-font-size);
+  overflow-wrap: anywhere;
+}
+.uxms-timeline__description > :first-child { margin-block-start: 0; }
+.uxms-timeline__description > :last-child { margin-block-end: 0; }
+.uxms-timeline[data-compact] .uxms-timeline__content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--uxms-component-timeline-column-gap);
+}
+.uxms-timeline[data-compact] .uxms-timeline__description {
+  flex-basis: 100%;
+}
+
+/* Activity feed ------------------------------------------------------------------------------------- */
+.uxms-activity-feed,
+.uxms-activity-feed__feed,
+.uxms-activity-feed__skeletons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-activity-feed-gap);
+  min-inline-size: 0;
+}
+.uxms-activity-feed {
+  color: var(--uxms-component-activity-feed-fg);
+  font-size: var(--uxms-component-activity-feed-font-size);
+}
+.uxms-activity-feed__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--uxms-component-activity-feed-item-gap);
+  padding: var(--uxms-component-activity-feed-item-padding);
+  border: var(--uxms-component-activity-feed-border-width) solid var(--uxms-component-activity-feed-border-color);
+  border-radius: var(--uxms-component-activity-feed-corners);
+  clip-path: var(--uxms-component-activity-feed-clip);
+  background: var(--uxms-component-activity-feed-bg);
+}
+.uxms-activity-feed__item:focus-visible {
+  outline: var(--uxms-component-activity-feed-focus-ring-width) solid var(--uxms-component-activity-feed-focus-ring-color);
+  outline-offset: var(--uxms-component-activity-feed-focus-offset);
+}
+.uxms-activity-feed__item[data-unread] {
+  background: var(--uxms-component-activity-feed-unread-bg);
+}
+.uxms-activity-feed__body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--uxms-component-activity-feed-item-gap) / 2);
+  min-inline-size: 0;
+}
+.uxms-activity-feed__summary {
+  margin: 0;
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  overflow-wrap: anywhere;
+}
+.uxms-activity-feed__actor {
+  font-weight: var(--uxms-component-activity-feed-actor-font-weight);
+}
+.uxms-activity-feed__meta {
+  margin: 0;
+  color: var(--uxms-component-activity-feed-muted);
+  font-size: var(--uxms-component-activity-feed-meta-font-size);
+}
+.uxms-activity-feed__comment {
+  margin: 0;
+  padding: var(--uxms-component-activity-feed-item-gap) var(--uxms-component-activity-feed-item-padding);
+  border-inline-start: var(--uxms-component-activity-feed-comment-border-width) solid var(--uxms-component-activity-feed-comment-border-color);
+  background: var(--uxms-component-activity-feed-comment-bg);
+  color: var(--uxms-component-activity-feed-comment-fg);
+}
+.uxms-activity-feed__comment > p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-activity-feed__attachment {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--uxms-space-1);
+  max-inline-size: 100%;
+  min-block-size: var(--uxms-semantic-size-control-sm);
+  padding-inline: var(--uxms-space-2);
+  border: var(--uxms-component-activity-feed-border-width) solid var(--uxms-component-activity-feed-attachment-border-color);
+  border-radius: var(--uxms-component-activity-feed-attachment-radius);
+  background: var(--uxms-component-activity-feed-attachment-bg);
+  color: var(--uxms-component-activity-feed-attachment-fg);
+  font-size: var(--uxms-component-activity-feed-meta-font-size);
+  text-decoration: none;
+}
+a.uxms-activity-feed__attachment:hover .uxms-activity-feed__attachment-name {
+  text-decoration: underline;
+}
+a.uxms-activity-feed__attachment:focus-visible {
+  outline: var(--uxms-component-activity-feed-focus-ring-width) solid var(--uxms-component-activity-feed-focus-ring-color);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+.uxms-activity-feed__attachment-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-activity-feed__attachment-size {
+  color: var(--uxms-component-activity-feed-muted);
+  white-space: nowrap;
+}
+.uxms-activity-feed__dot {
+  inline-size: var(--uxms-component-activity-feed-unread-indicator-size);
+  block-size: var(--uxms-component-activity-feed-unread-indicator-size);
+  margin-block-start: var(--uxms-space-2);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--uxms-component-activity-feed-unread-indicator-color);
+}
+.uxms-activity-feed__empty {
+  margin: 0;
+  color: var(--uxms-component-activity-feed-muted);
+}
+.uxms-activity-feed__more {
+  display: flex;
+  justify-content: center;
+}
+
+/* Forced colours ------------------------------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .uxms-table[data-selectable] tbody tr[aria-selected="true"] > :first-child {
+    border-inline-start: var(--uxms-component-table-selected-indicator-width) solid Highlight;
+  }
+  .uxms-timeline__marker {
+    border-color: CanvasText;
+  }
+  .uxms-timeline__event:not(:last-child)::before {
+    border-color: GrayText;
+  }
+  .uxms-activity-feed__item[data-unread] {
+    border-inline-start-width: var(--uxms-semantic-border-width-strong);
+  }
+  .uxms-activity-feed__dot {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .uxms-activity-feed__attachment,
+  .uxms-activity-feed__comment {
+    border-color: CanvasText;
+  }
+}

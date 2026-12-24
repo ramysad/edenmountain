@@ -1,0 +1,400 @@
+{
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "surface": {
+        "$type": "color",
+        "page": {
+          "$value": "{brand.neutral.950}"
+        },
+        "raised": {
+          "$value": "{brand.neutral.900}"
+        },
+        "sunken": {
+          "$value": "{color.black}"
+        },
+        "sunken-hover": {
+          "$value": "{brand.neutral.900}",
+          "$description": "Hovered sunken fill, such as a hovered form field: one step from sunken."
+        },
+        "inverse": {
+          "$value": "{brand.neutral.50}"
+        },
+        "accent-subtle": {
+          "$value": "{brand.accent.900}"
+        },
+        "glass": {
+          "$value": "#0f172acc"
+        },
+        "level-1": {
+          "$value": "{brand.neutral.900}"
+        },
+        "level-2": {
+          "$value": "{brand.neutral.900}"
+        },
+        "level-3": {
+          "$value": "{brand.neutral.800}"
+        },
+        "level-4": {
+          "$value": "{brand.neutral.800}"
+        },
+        "level-5": {
+          "$value": "{brand.neutral.800}"
+        }
+      },
+      "popup": {
+        "$type": "color",
+        "$description": "Popups (tooltips, popovers, menus) stay dark in every colour mode: 90% of these fills over a blurred page. Intent fills are one step deeper than the intent's solid fill so white text stays at AA when 10% of a white page shows through.",
+        "surface": {
+          "$value": "{brand.neutral.900}"
+        },
+        "text": {
+          "$value": "{color.white}"
+        },
+        "border": {
+          "$value": "{brand.neutral.700}"
+        },
+        "danger": {
+          "$value": "{color.red.700}"
+        },
+        "success": {
+          "$value": "{color.green.800}"
+        },
+        "warning": {
+          "$value": "{color.amber.800}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "primary": {
+          "$value": "{brand.neutral.50}"
+        },
+        "secondary": {
+          "$value": "{brand.neutral.200}"
+        },
+        "muted": {
+          "$value": "{brand.neutral.300}"
+        },
+        "placeholder": {
+          "$value": "{brand.neutral.300}",
+          "$description": "Field placeholder text: the lightest neutral step that keeps 4.5:1 on every field fill, at rest and on hover, including Status fills."
+        },
+        "inverse": {
+          "$value": "{brand.neutral.900}"
+        },
+        "on-media": {
+          "$value": "{color.white}",
+          "$description": "Primary text over media under its dark overlay; light in every mode."
+        },
+        "on-media-secondary": {
+          "$value": "{color.slate.200}",
+          "$description": "Secondary text over media under its dark overlay; light in every mode."
+        },
+        "accent": {
+          "$value": "{brand.accent.300}"
+        }
+      },
+      "border": {
+        "$type": "color",
+        "default": {
+          "$value": "{brand.neutral.700}"
+        },
+        "strong": {
+          "$value": "{brand.neutral.500}"
+        },
+        "input": {
+          "$value": "{brand.neutral.400}"
+        },
+        "field": {
+          "$value": "{brand.neutral.700}",
+          "$description": "Resting border of text-entry fields: a subtle neutral step (owner decision); hover, focus and status strengthen it, and High contrast restores 3:1."
+        },
+        "field-hover": {
+          "$value": "{brand.neutral.400}",
+          "$description": "Hovered border of text-entry fields, one step stronger than the resting field border."
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "ring": {
+          "$value": "{brand.accent.300}"
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "bg": {
+          "$value": "{brand.accent.300}"
+        },
+        "bg-hover": {
+          "$value": "{brand.accent.200}"
+        },
+        "bg-active": {
+          "$value": "{brand.accent.100}"
+        },
+        "fg": {
+          "$value": "{brand.neutral.950}"
+        },
+        "subtle": {
+          "$value": "{brand.accent.900}"
+        },
+        "subtle-hover": {
+          "$value": "{brand.accent.800}",
+          "$description": "Hovered subtle fill: one palette step from subtle, toward the text color."
+        },
+        "surface-default": {
+          "$value": "{brand.accent.800}"
+        },
+        "surface-strong": {
+          "$value": "{brand.accent.700}"
+        },
+        "text": {
+          "$value": "{brand.accent.200}"
+        },
+        "border": {
+          "$value": "{brand.accent.300}"
+        },
+        "border-subtle": {
+          "$value": "{brand.accent.700}",
+          "$description": "Decorative edge one step past subtle-hover: a quiet outline on subtle fills. Not a 3:1 boundary; use border for edges that must be seen."
+        },
+        "graphic": {
+          "$value": "{brand.accent.700}",
+          "$description": "Decorative graphics such as placeholder illustrations: step 300 (700 in dark; 600 for Neutral)."
+        },
+        "border-strong": {
+          "$value": "{brand.accent.100}"
+        }
+      },
+      "neutral": {
+        "$type": "color",
+        "bg": {
+          "$value": "{brand.neutral.300}"
+        },
+        "bg-hover": {
+          "$value": "{brand.neutral.200}"
+        },
+        "bg-active": {
+          "$value": "{brand.neutral.100}"
+        },
+        "fg": {
+          "$value": "{brand.neutral.900}"
+        },
+        "subtle": {
+          "$value": "{brand.neutral.800}"
+        },
+        "subtle-hover": {
+          "$value": "{brand.neutral.700}",
+          "$description": "Hovered subtle fill: one palette step from subtle, toward the text color."
+        },
+        "surface-default": {
+          "$value": "{brand.neutral.700}"
+        },
+        "surface-strong": {
+          "$value": "{brand.neutral.600}"
+        },
+        "text": {
+          "$value": "{brand.neutral.100}"
+        },
+        "border": {
+          "$value": "{brand.neutral.400}"
+        },
+        "border-subtle": {
+          "$value": "{brand.neutral.600}",
+          "$description": "Decorative edge one step past subtle-hover: a quiet outline on subtle fills. Not a 3:1 boundary; use border for edges that must be seen."
+        },
+        "graphic": {
+          "$value": "{brand.neutral.600}",
+          "$description": "Decorative graphics such as placeholder illustrations: step 300 (700 in dark; 600 for Neutral)."
+        },
+        "border-strong": {
+          "$value": "{brand.neutral.200}"
+        }
+      },
+      "danger": {
+        "$type": "color",
+        "bg": {
+          "$value": "{color.red.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.red.200}"
+        },
+        "bg-active": {
+          "$value": "{color.red.100}"
+        },
+        "fg": {
+          "$value": "{color.slate.950}"
+        },
+        "subtle": {
+          "$value": "{color.red.900}"
+        },
+        "subtle-hover": {
+          "$value": "{color.red.800}",
+          "$description": "Hovered subtle fill: one palette step from subtle, toward the text color."
+        },
+        "surface-default": {
+          "$value": "{color.red.800}"
+        },
+        "surface-strong": {
+          "$value": "{color.red.700}"
+        },
+        "text": {
+          "$value": "{color.red.200}"
+        },
+        "border": {
+          "$value": "{color.red.300}"
+        },
+        "border-subtle": {
+          "$value": "{color.red.700}",
+          "$description": "Decorative edge one step past subtle-hover: a quiet outline on subtle fills. Not a 3:1 boundary; use border for edges that must be seen."
+        },
+        "graphic": {
+          "$value": "{color.red.700}",
+          "$description": "Decorative graphics such as placeholder illustrations: step 300 (700 in dark; 600 for Neutral)."
+        },
+        "border-strong": {
+          "$value": "{color.red.100}"
+        }
+      },
+      "success": {
+        "$type": "color",
+        "bg": {
+          "$value": "{color.green.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.green.200}"
+        },
+        "bg-active": {
+          "$value": "{color.green.100}"
+        },
+        "fg": {
+          "$value": "{color.slate.950}"
+        },
+        "subtle": {
+          "$value": "{color.green.900}"
+        },
+        "subtle-hover": {
+          "$value": "{color.green.800}",
+          "$description": "Hovered subtle fill: one palette step from subtle, toward the text color."
+        },
+        "surface-default": {
+          "$value": "{color.green.800}"
+        },
+        "surface-strong": {
+          "$value": "{color.green.700}"
+        },
+        "text": {
+          "$value": "{color.green.200}"
+        },
+        "border": {
+          "$value": "{color.green.300}"
+        },
+        "border-subtle": {
+          "$value": "{color.green.700}",
+          "$description": "Decorative edge one step past subtle-hover: a quiet outline on subtle fills. Not a 3:1 boundary; use border for edges that must be seen."
+        },
+        "graphic": {
+          "$value": "{color.green.700}",
+          "$description": "Decorative graphics such as placeholder illustrations: step 300 (700 in dark; 600 for Neutral)."
+        },
+        "border-strong": {
+          "$value": "{color.green.100}"
+        }
+      },
+      "warning": {
+        "$type": "color",
+        "bg": {
+          "$value": "{color.amber.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.amber.200}"
+        },
+        "bg-active": {
+          "$value": "{color.amber.100}"
+        },
+        "fg": {
+          "$value": "{color.slate.950}"
+        },
+        "subtle": {
+          "$value": "{color.amber.900}"
+        },
+        "subtle-hover": {
+          "$value": "{color.amber.800}",
+          "$description": "Hovered subtle fill: one palette step from subtle, toward the text color."
+        },
+        "surface-default": {
+          "$value": "{color.amber.800}"
+        },
+        "surface-strong": {
+          "$value": "{color.amber.700}"
+        },
+        "text": {
+          "$value": "{color.amber.200}"
+        },
+        "border": {
+          "$value": "{color.amber.300}"
+        },
+        "border-subtle": {
+          "$value": "{color.amber.700}",
+          "$description": "Decorative edge one step past subtle-hover: a quiet outline on subtle fills. Not a 3:1 boundary; use border for edges that must be seen."
+        },
+        "graphic": {
+          "$value": "{color.amber.700}",
+          "$description": "Decorative graphics such as placeholder illustrations: step 300 (700 in dark; 600 for Neutral)."
+        },
+        "border-strong": {
+          "$value": "{color.amber.100}"
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "scrim": {
+          "$value": "{color.black}"
+        },
+        "tint": {
+          "$value": "{brand.accent.950}"
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$description": "Disabled components remap base, text and border to the Neutral scale instead of fading.",
+        "bg": {
+          "$value": "{brand.neutral.800}"
+        },
+        "fg": {
+          "$value": "{brand.neutral.400}"
+        },
+        "border": {
+          "$value": "{brand.neutral.700}"
+        }
+      }
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$description": "Dark mode: elevation is surface lightness, not shadow.",
+      "raised": {
+        "$value": "{shadow.none}"
+      },
+      "overlay": {
+        "$value": "{shadow.none}"
+      }
+    },
+    "elevation": {
+      "$type": "shadow",
+      "level-1": {
+        "$value": "{shadow.none}"
+      },
+      "level-2": {
+        "$value": "{shadow.none}"
+      },
+      "level-3": {
+        "$value": "{shadow.none}"
+      },
+      "level-4": {
+        "$value": "{shadow.none}"
+      },
+      "level-5": {
+        "$value": "{shadow.none}"
+      }
+    }
+  }
+}

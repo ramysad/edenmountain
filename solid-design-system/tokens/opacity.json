@@ -1,0 +1,7 @@
+{
+  "opacity": {
+    "disabled": { "value": "0.56", "type": "opacity" },
+    "subtle": { "value": "0.72", "type": "opacity" },
+    "overlay": { "value": "0.64", "type": "opacity" }
+  }
+}

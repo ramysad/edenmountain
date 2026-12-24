@@ -1,0 +1,365 @@
+.eden-home {
+  position: relative;
+  isolation: isolate;
+}
+
+.eden-home__hero {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  min-block-size: 240vh;
+  min-block-size: 240svh;
+  margin-block-start: -6.875rem;
+  background: var(--uxms-brand-accent-900);
+}
+
+.eden-home__stage {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+  background: var(--uxms-brand-accent-900);
+}
+
+.eden-home__scene {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.eden-home__scene img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.eden-home__sky {
+  z-index: 0;
+  opacity: clamp(0, calc(1 - var(--eden-hero-progress, 0) * 1.5), 1);
+}
+
+.eden-home__cloud-layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: clamp(0, calc(1 - var(--eden-hero-progress, 0) * 1.5), 1);
+}
+
+.eden-home__clouds {
+  animation: eden-home-clouds 40s linear infinite;
+}
+
+.eden-home__clouds--alternate {
+  animation-delay: -20s;
+}
+
+.eden-home__mountain {
+  z-index: 2;
+  transform: translateY(calc(var(--eden-hero-progress, 0) * 112%)) scale(calc(1 + var(--eden-hero-progress, 0) * 2.4));
+  filter: blur(calc(var(--eden-hero-progress, 0) * 6px));
+}
+
+.eden-home__mountain-front {
+  z-index: 3;
+  transform: translateY(calc(var(--eden-hero-progress, 0) * 82%)) scale(calc(1 + var(--eden-hero-progress, 0) * 3.2));
+  filter: blur(calc(var(--eden-hero-progress, 0) * 9px));
+}
+
+.eden-home__world {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: #e8f4e8;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgb(91 148 120 / 30%), transparent 58%),
+    linear-gradient(180deg, #102d2c 0%, #183f3b 58%, #0c2626 100%);
+}
+
+.eden-home__world-motion {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc((1 - var(--eden-hero-progress, 0)) * 110%)) scale(calc(0.78 + var(--eden-hero-progress, 0) * 0.22));
+  filter: blur(calc((1 - var(--eden-hero-progress, 0)) * 10px));
+}
+
+.eden-home__world-plane {
+  position: absolute;
+  inset-block-start: 51%;
+  inset-inline-start: 50%;
+  inline-size: min(115vw, 110rem);
+  aspect-ratio: 2;
+  transform: translate(-50%, -40%) perspective(1000px) rotateX(56deg);
+  transform-style: preserve-3d;
+}
+
+.eden-home__world-land {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0.7;
+  filter: drop-shadow(0 1px 5px rgb(143 205 177 / 30%));
+}
+
+:is(.eden-home__world--dotted, .eden-home__world--contour) .eden-home__world-plane {
+  inset-block-start: 52%;
+  transform: translate(-50%, -50%);
+}
+
+:is(.eden-home__world--dotted, .eden-home__world--contour) .eden-home__city {
+  transform: translate(-50%, -100%);
+}
+
+.eden-home__dotted-map,
+.eden-home__dotted-land,
+.eden-home__dotted-base,
+.eden-home__dotted-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.eden-home__dotted-map[data-dots-ready] .eden-home__dotted-land {
+  visibility: hidden;
+}
+
+.eden-home__dotted-canvas {
+  display: none;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.eden-home__dotted-map[data-dots-ready] .eden-home__dotted-canvas {
+  display: block;
+}
+
+.eden-home__dotted-land {
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.eden-home__dotted-base {
+  background-size: 7px 7px;
+  background-image: radial-gradient(circle, rgb(164 200 183 / 75%) 0 1.2px, transparent 1.5px);
+}
+
+.eden-home__contour-map,
+.eden-home__contour-fallback,
+.eden-home__contour-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.eden-home__contour-fallback {
+  opacity: 0.25;
+  filter: brightness(0);
+}
+
+.eden-home__contour-canvas {
+  display: none;
+}
+
+.eden-home__contour-map[data-contours-ready] .eden-home__contour-fallback {
+  visibility: hidden;
+}
+
+.eden-home__contour-map[data-contours-ready] .eden-home__contour-canvas {
+  display: block;
+}
+
+.eden-home__city {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  transform: translate(-50%, -100%) rotateX(-56deg);
+  transform-origin: center bottom;
+  white-space: nowrap;
+}
+
+.eden-home__city-name {
+  opacity: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgb(208 239 221 / 35%);
+  border-radius: 0.375rem;
+  background: rgb(15 48 43 / 90%);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 20%);
+  font-size: clamp(0.625rem, 0.8vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.eden-home__city-stem {
+  inline-size: 1px;
+  block-size: clamp(1.25rem, 3vw, 2.75rem);
+  background: linear-gradient(#d7f0dc, rgb(215 240 220 / 25%));
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+
+.eden-home__city-dot {
+  opacity: 0;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: 50%;
+  background: #e2f6d8;
+  box-shadow: 0 0 0 0.25rem rgb(211 248 220 / 15%), 0 0 1rem #c1e9c9;
+}
+
+.eden-home__hero[data-map-settled] .eden-home__city-dot {
+  animation: eden-home-city-dot 10s ease-in-out var(--eden-city-delay) infinite both;
+}
+
+.eden-home__hero[data-map-settled] .eden-home__city-stem {
+  animation: eden-home-city-stem 10s ease-in-out var(--eden-city-delay) infinite both;
+}
+
+.eden-home__hero[data-map-settled] .eden-home__city-name {
+  animation: eden-home-city-name 10s ease-in-out var(--eden-city-delay) infinite both;
+}
+
+@keyframes eden-home-city-dot {
+  0%, 100% { opacity: 0; transform: scale(0.6); }
+  4%, 78% { opacity: 1; transform: scale(1); }
+  86% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes eden-home-city-stem {
+  0%, 6%, 82%, 100% { transform: scaleY(0); }
+  16%, 72% { transform: scaleY(1); }
+}
+
+@keyframes eden-home-city-name {
+  0%, 16%, 75%, 100% { opacity: 0; }
+  23%, 66% { opacity: 1; }
+}
+
+@keyframes eden-home-clouds {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@media (max-width: 48rem) {
+  .eden-home__scene .eden-home__sky {
+    object-position: 72% bottom;
+  }
+
+  .eden-home__world-plane {
+    inline-size: 150vw;
+    inset-block-start: 53%;
+  }
+
+  .eden-home__city-name {
+    font-size: 0.6rem;
+  }
+
+  .eden-home__city:nth-of-type(2) .eden-home__city-stem {
+    block-size: 3rem;
+  }
+
+  .eden-home__city:nth-of-type(4) .eden-home__city-name {
+    transform: translateX(0.25rem);
+  }
+
+  .eden-home__city:nth-of-type(5) :is(.eden-home__city-name, .eden-home__city-stem) {
+    display: none;
+  }
+
+  .eden-home__city:first-of-type :is(.eden-home__city-name, .eden-home__city-stem) {
+    display: none;
+  }
+
+  .eden-home__city:nth-of-type(6) :is(.eden-home__city-name, .eden-home__city-stem) {
+    display: none;
+  }
+
+  .eden-home__city:last-child .eden-home__city-name {
+    transform: translateX(-0.75rem);
+  }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .eden-home__mountain,
+  .eden-home__mountain-front {
+    transform-origin: center top;
+  }
+}
+
+@media (min-aspect-ratio: 4.5/1) {
+  .eden-home__mountain-front {
+    transform: translateY(calc(var(--eden-hero-progress, 0) * 108%)) scale(calc(1 + var(--eden-hero-progress, 0) * 3.2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eden-home__hero {
+    min-block-size: 0;
+  }
+
+  .eden-home__stage {
+    position: relative;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .eden-home__scene,
+  .eden-home__world {
+    position: relative;
+    block-size: 100vh;
+    block-size: 100svh;
+    opacity: 1;
+  }
+
+  .eden-home__sky,
+  .eden-home__cloud-layer,
+  .eden-home__mountain,
+  .eden-home__mountain-front {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .eden-home__clouds {
+    animation: none;
+  }
+
+  .eden-home__world-motion {
+    transform: none;
+    filter: none;
+  }
+
+  .eden-home__hero .eden-home__city .eden-home__city-dot,
+  .eden-home__hero .eden-home__city .eden-home__city-stem,
+  .eden-home__hero .eden-home__city .eden-home__city-name {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .eden-home__scene .eden-home__clouds--alternate {
+    display: none;
+  }
+}

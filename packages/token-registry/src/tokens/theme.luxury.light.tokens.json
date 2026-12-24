@@ -1,0 +1,46 @@
+{
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "accent": {
+        "$type": "color",
+        "bg": {
+          "$value": "{brand.accent.800}"
+        },
+        "bg-hover": {
+          "$value": "{brand.accent.900}"
+        },
+        "bg-active": {
+          "$value": "{brand.accent.950}"
+        },
+        "fg": {
+          "$value": "{color.white}"
+        },
+        "subtle": {
+          "$value": "{brand.accent.50}"
+        },
+        "text": {
+          "$value": "{brand.accent.800}"
+        },
+        "border": {
+          "$value": "{brand.accent.700}"
+        },
+        "border-strong": {
+          "$value": "{brand.accent.900}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "accent": {
+          "$value": "{brand.accent.800}"
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "ring": {
+          "$value": "{brand.accent.700}"
+        }
+      }
+    }
+  }
+}

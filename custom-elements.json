@@ -1,0 +1,3037 @@
+{
+  "schemaVersion": "1.0.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button/solid-button.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "buttonVariants",
+          "type": {
+            "text": "array"
+          },
+          "default": "[\"primary\", \"secondary\", \"tertiary\", \"ghost\", \"destructive\", \"link\"]"
+        },
+        {
+          "kind": "variable",
+          "name": "buttonSizes",
+          "type": {
+            "text": "array"
+          },
+          "default": "[\"small\", \"medium\", \"large\"]"
+        },
+        {
+          "kind": "class",
+          "description": "Native action semantics plus a light-DOM native submitter for real forms.",
+          "name": "SolidButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "blocked",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_syncSubmitter"
+            },
+            {
+              "kind": "method",
+              "name": "_activate",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "leadingIconName",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "click"
+            },
+            {
+              "kind": "method",
+              "name": "renderIcon",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "size"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "internals"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"primary\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "density",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "fieldsetDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"button\"",
+              "attribute": "type",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "formId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
+              "name": "leadingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "leading-icon"
+            },
+            {
+              "kind": "field",
+              "name": "trailingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "trailing-icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconWeight",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon-weight"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accessible-label"
+            },
+            {
+              "kind": "field",
+              "name": "accessibleDescription",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accessible-description"
+            },
+            {
+              "kind": "field",
+              "name": "_activationLocked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "leading-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "leadingIcon"
+            },
+            {
+              "name": "trailing-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "trailingIcon"
+            },
+            {
+              "name": "icon-weight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "iconWeight"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"primary\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "density"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loading"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"button\"",
+              "fieldName": "type"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "formId"
+            },
+            {
+              "name": "accessible-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accessibleLabel"
+            },
+            {
+              "name": "accessible-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accessibleDescription"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "solid-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "buttonVariants",
+          "declaration": {
+            "name": "buttonVariants",
+            "module": "src/components/button/solid-button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "buttonSizes",
+          "declaration": {
+            "name": "buttonSizes",
+            "module": "src/components/button/solid-button.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SolidButton",
+          "declaration": {
+            "name": "SolidButton",
+            "module": "src/components/button/solid-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-button",
+          "declaration": {
+            "name": "SolidButton",
+            "module": "src/components/button/solid-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/button-group/solid-button-group.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "SolidButtonGroup",
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "orientation",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "attribute": "orientation",
+              "reflects": true
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "orientation",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"horizontal\"",
+              "fieldName": "orientation"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "solid-button-group",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SolidButtonGroup",
+          "declaration": {
+            "name": "SolidButtonGroup",
+            "module": "src/components/button-group/solid-button-group.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-button-group",
+          "declaration": {
+            "name": "SolidButtonGroup",
+            "module": "src/components/button-group/solid-button-group.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/icon-button/solid-icon-button.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "SolidIconButton",
+          "members": [
+            {
+              "kind": "field",
+              "name": "buttonLabel",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "leadingIconName",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "icon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"ghost\"",
+              "attribute": "variant",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "blocked",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formAssociatedCallback",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_syncSubmitter",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_activate",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "click",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "renderIcon",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "size"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "attribute": "size",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "density",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "density",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "loading",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "loading",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fieldsetDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"button\"",
+              "attribute": "type",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "form",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "leadingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "leading-icon",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "trailingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "trailing-icon",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "iconWeight",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "icon-weight",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accessibleLabel",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accessible-label",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "accessibleDescription",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "accessible-description",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "_activationLocked",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "icon"
+            },
+            {
+              "name": "leading-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "leadingIcon",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "trailing-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "trailingIcon",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "icon-weight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "iconWeight",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "fieldName": "size",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"primary\"",
+              "fieldName": "variant",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "density",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "density",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "loading",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"button\"",
+              "fieldName": "type",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "value",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "formId",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "accessible-label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accessibleLabel",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            },
+            {
+              "name": "accessible-description",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "accessibleDescription",
+              "inheritedFrom": {
+                "name": "SolidButton",
+                "module": "src/components/button/solid-button.js"
+              }
+            }
+          ],
+          "superclass": {
+            "name": "SolidButton",
+            "module": "/src/components/button/solid-button.js"
+          },
+          "tagName": "solid-icon-button",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SolidIconButton",
+          "declaration": {
+            "name": "SolidIconButton",
+            "module": "src/components/icon-button/solid-icon-button.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-icon-button",
+          "declaration": {
+            "name": "SolidIconButton",
+            "module": "src/components/icon-button/solid-icon-button.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/solid-icon/solid-icon.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "SolidIcon",
+          "members": [
+            {
+              "kind": "method",
+              "name": "_loadActiveCollection"
+            },
+            {
+              "kind": "method",
+              "name": "_getLibrary"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "library",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "library"
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"md\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "weight",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "weight"
+            },
+            {
+              "kind": "field",
+              "name": "collectionReady",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            },
+            {
+              "kind": "field",
+              "name": "activeCollection",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "onLibraryChange"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "library",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "library"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"md\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "weight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "weight"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "solid-icon",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SolidIcon",
+          "declaration": {
+            "name": "SolidIcon",
+            "module": "src/components/solid-icon/solid-icon.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-icon",
+          "declaration": {
+            "name": "SolidIcon",
+            "module": "src/components/solid-icon/solid-icon.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/solid-input/solid-input.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "SolidInput",
+          "members": [
+            {
+              "kind": "method",
+              "name": "_handleInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "label"
+            },
+            {
+              "kind": "field",
+              "name": "placeholder",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "placeholder"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "value"
+            },
+            {
+              "kind": "field",
+              "name": "type",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"text\"",
+              "attribute": "type"
+            },
+            {
+              "kind": "field",
+              "name": "disabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "disabled",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "state",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"default\"",
+              "attribute": "state",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "helperText",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "helper-text"
+            },
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"default\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "size",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "attribute": "size",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "rounded",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "rounded",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "leadingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "leading-icon"
+            },
+            {
+              "kind": "field",
+              "name": "trailingIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "trailing-icon"
+            },
+            {
+              "kind": "field",
+              "name": "helperIcon",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "helper-icon"
+            },
+            {
+              "kind": "field",
+              "name": "iconWeight",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"regular\"",
+              "attribute": "icon-weight"
+            },
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "properties",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ name: { type: String }, required: { type: Boolean, reflect: true }, readonly: { type: Boolean, reflect: true }, autocomplete: { type: String }, formId: { type: String, attribute: \"form\" }, fieldsetDisabled: { state: true, attribute: false }, }",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_syncField",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_handleFieldInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "method",
+              "name": "_handleFieldKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ],
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "internals",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true,
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "autocomplete",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "formId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "form",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fieldsetDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "helpertext"
+            },
+            {
+              "name": "leadingicon"
+            },
+            {
+              "name": "trailingicon"
+            },
+            {
+              "name": "helpericon"
+            },
+            {
+              "name": "iconweight"
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "label"
+            },
+            {
+              "name": "placeholder",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "placeholder"
+            },
+            {
+              "name": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "value"
+            },
+            {
+              "name": "type",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"text\"",
+              "fieldName": "type"
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "disabled"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "name": "state",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"default\"",
+              "fieldName": "state"
+            },
+            {
+              "name": "helper-text",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "helperText"
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"default\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"medium\"",
+              "fieldName": "size"
+            },
+            {
+              "name": "rounded",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "rounded"
+            },
+            {
+              "name": "leading-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "leadingIcon"
+            },
+            {
+              "name": "trailing-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "trailingIcon"
+            },
+            {
+              "name": "helper-icon",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "helperIcon"
+            },
+            {
+              "name": "icon-weight",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"regular\"",
+              "fieldName": "iconWeight"
+            },
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "required",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "autocomplete",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "formId",
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            }
+          ],
+          "mixins": [
+            {
+              "name": "FormFieldMixin",
+              "module": "/src/utils/form-field.js"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "solid-input",
+          "customElement": true,
+          "events": [
+            {
+              "name": "solid-input-change",
+              "type": {
+                "text": "CustomEvent"
+              },
+              "inheritedFrom": {
+                "name": "FormFieldMixin",
+                "module": "src/utils/form-field.js"
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SolidInput",
+          "declaration": {
+            "name": "SolidInput",
+            "module": "src/components/solid-input/solid-input.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-input",
+          "declaration": {
+            "name": "SolidInput",
+            "module": "src/components/solid-input/solid-input.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/storybook-hub/storybook-hub.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "StorybookHub",
+          "members": [
+            {
+              "kind": "method",
+              "name": "_systemBook",
+              "parameters": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_currentBook"
+            },
+            {
+              "kind": "method",
+              "name": "_readBooks"
+            },
+            {
+              "kind": "method",
+              "name": "_persistBooks"
+            },
+            {
+              "kind": "field",
+              "name": "visibleBooks",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_openDialog"
+            },
+            {
+              "kind": "method",
+              "name": "_closeDialog"
+            },
+            {
+              "kind": "method",
+              "name": "_addBook",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_toggleFavorite",
+              "parameters": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_removeBook",
+              "parameters": [
+                {
+                  "name": "id"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_host",
+              "parameters": [
+                {
+                  "name": "url"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "books",
+              "privacy": "public",
+              "type": {
+                "text": "array"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "query",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "view",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"all\""
+            },
+            {
+              "kind": "field",
+              "name": "dialogError",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\""
+            },
+            {
+              "kind": "field",
+              "name": "_onStorage"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "storybook-hub",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "StorybookHub",
+          "declaration": {
+            "name": "StorybookHub",
+            "module": "src/components/storybook-hub/storybook-hub.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "storybook-hub",
+          "declaration": {
+            "name": "StorybookHub",
+            "module": "src/components/storybook-hub/storybook-hub.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/system-showcase/system-showcase.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Registry isolation only. Storybook owns all navigation, arguments and controls.",
+          "name": "SystemShowcase",
+          "members": [
+            {
+              "kind": "field",
+              "name": "system",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "settings",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "section",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "category",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "_onMessage",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_send"
+            },
+            {
+              "kind": "method",
+              "name": "_loaded"
+            },
+            {
+              "kind": "field",
+              "name": "systemId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'solid'",
+              "attribute": "system-id"
+            },
+            {
+              "kind": "field",
+              "name": "previewPath",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "'src/showcase/preview.html'",
+              "attribute": "preview-path"
+            },
+            {
+              "kind": "field",
+              "name": "storySettings",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "initialView",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "tokenOverrides",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "paletteArgs",
+              "privacy": "public",
+              "type": {
+                "text": "object"
+              },
+              "default": "{}"
+            },
+            {
+              "kind": "field",
+              "name": "frameReady",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "frameReady"
+            },
+            {
+              "kind": "field",
+              "name": "frameHeight",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "650",
+              "attribute": "frameHeight"
+            },
+            {
+              "kind": "field",
+              "name": "frameError",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "attribute": "frameError"
+            },
+            {
+              "kind": "field",
+              "name": "contrast",
+              "privacy": "public",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "attribute": "contrast"
+            },
+            {
+              "kind": "field",
+              "name": "sequence",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "system-id",
+              "type": {
+                "text": "string"
+              },
+              "default": "'solid'",
+              "fieldName": "systemId"
+            },
+            {
+              "name": "preview-path",
+              "type": {
+                "text": "string"
+              },
+              "default": "'src/showcase/preview.html'",
+              "fieldName": "previewPath"
+            },
+            {
+              "name": "frameReady",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "frameReady"
+            },
+            {
+              "name": "frameHeight",
+              "type": {
+                "text": "number"
+              },
+              "default": "650",
+              "fieldName": "frameHeight"
+            },
+            {
+              "name": "frameError",
+              "type": {
+                "text": "string"
+              },
+              "default": "''",
+              "fieldName": "frameError"
+            },
+            {
+              "name": "contrast",
+              "type": {
+                "text": "null"
+              },
+              "default": "null",
+              "fieldName": "contrast"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "system-showcase",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SystemShowcase",
+          "declaration": {
+            "name": "SystemShowcase",
+            "module": "src/components/system-showcase/system-showcase.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "system-showcase",
+          "declaration": {
+            "name": "SystemShowcase",
+            "module": "src/components/system-showcase/system-showcase.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/theme-builder/theme-architecture-doc.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ThemeArchitectureDoc",
+          "members": [],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "theme-architecture-doc",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ThemeArchitectureDoc",
+          "declaration": {
+            "name": "ThemeArchitectureDoc",
+            "module": "src/components/theme-builder/theme-architecture-doc.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "theme-architecture-doc",
+          "declaration": {
+            "name": "ThemeArchitectureDoc",
+            "module": "src/components/theme-builder/theme-architecture-doc.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/theme-builder/theme-preview.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "ThemePreview",
+          "members": [
+            {
+              "kind": "method",
+              "name": "generateScale",
+              "parameters": [
+                {
+                  "name": "prefix"
+                },
+                {
+                  "name": "hexValue"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderTypeSpecimen",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "level"
+                },
+                {
+                  "name": "isExpressive",
+                  "default": "true"
+                },
+                {
+                  "name": "isParagraph",
+                  "default": "false"
+                },
+                {
+                  "name": "customLh",
+                  "default": "null"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "getScaleName",
+              "parameters": [
+                {
+                  "name": "ratio"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderPrimitiveRow",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "prefix"
+                },
+                {
+                  "name": "hexValue"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "renderAlphaRow",
+              "parameters": [
+                {
+                  "name": "name"
+                },
+                {
+                  "name": "hexValue"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "brandPrimary",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "brandPrimary"
+            },
+            {
+              "kind": "field",
+              "name": "brandSecondary",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "brandSecondary"
+            },
+            {
+              "kind": "field",
+              "name": "brandTertiary",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "brandTertiary"
+            },
+            {
+              "kind": "field",
+              "name": "colorSlate",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorSlate"
+            },
+            {
+              "kind": "field",
+              "name": "colorNeutral",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorNeutral"
+            },
+            {
+              "kind": "field",
+              "name": "colorSuccess",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorSuccess"
+            },
+            {
+              "kind": "field",
+              "name": "colorWarning",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorWarning"
+            },
+            {
+              "kind": "field",
+              "name": "colorDanger",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorDanger"
+            },
+            {
+              "kind": "field",
+              "name": "colorFocus",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorFocus"
+            },
+            {
+              "kind": "field",
+              "name": "colorWhite",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorWhite"
+            },
+            {
+              "kind": "field",
+              "name": "colorBlack",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "colorBlack"
+            },
+            {
+              "kind": "field",
+              "name": "fontExpressive",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "fontExpressive"
+            },
+            {
+              "kind": "field",
+              "name": "fontInformative",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "fontInformative"
+            },
+            {
+              "kind": "field",
+              "name": "fontArExpressive",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "fontArExpressive"
+            },
+            {
+              "kind": "field",
+              "name": "fontArInformative",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "attribute": "fontArInformative"
+            },
+            {
+              "kind": "field",
+              "name": "baseSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "baseSize"
+            },
+            {
+              "kind": "field",
+              "name": "typeRatio",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "typeRatio"
+            },
+            {
+              "kind": "field",
+              "name": "baseLineHeight",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "attribute": "baseLineHeight"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "brandPrimary",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "brandPrimary"
+            },
+            {
+              "name": "brandSecondary",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "brandSecondary"
+            },
+            {
+              "name": "brandTertiary",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "brandTertiary"
+            },
+            {
+              "name": "colorSlate",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorSlate"
+            },
+            {
+              "name": "colorNeutral",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorNeutral"
+            },
+            {
+              "name": "colorSuccess",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorSuccess"
+            },
+            {
+              "name": "colorWarning",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorWarning"
+            },
+            {
+              "name": "colorDanger",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorDanger"
+            },
+            {
+              "name": "colorFocus",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorFocus"
+            },
+            {
+              "name": "colorWhite",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorWhite"
+            },
+            {
+              "name": "colorBlack",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "colorBlack"
+            },
+            {
+              "name": "fontExpressive",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "fontExpressive"
+            },
+            {
+              "name": "fontInformative",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "fontInformative"
+            },
+            {
+              "name": "fontArExpressive",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "fontArExpressive"
+            },
+            {
+              "name": "fontArInformative",
+              "type": {
+                "text": "string"
+              },
+              "fieldName": "fontArInformative"
+            },
+            {
+              "name": "baseSize",
+              "type": {
+                "text": "number"
+              },
+              "fieldName": "baseSize"
+            },
+            {
+              "name": "typeRatio",
+              "type": {
+                "text": "number"
+              },
+              "fieldName": "typeRatio"
+            },
+            {
+              "name": "baseLineHeight",
+              "type": {
+                "text": "number"
+              },
+              "fieldName": "baseLineHeight"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "theme-preview",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "ThemePreview",
+          "declaration": {
+            "name": "ThemePreview",
+            "module": "src/components/theme-builder/theme-preview.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "theme-preview",
+          "declaration": {
+            "name": "ThemePreview",
+            "module": "src/components/theme-builder/theme-preview.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/typpography/solid-typography.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "",
+          "name": "SolidTypography",
+          "members": [
+            {
+              "kind": "field",
+              "name": "variant",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"p\"",
+              "attribute": "variant",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "as",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "as"
+            }
+          ],
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"p\"",
+              "fieldName": "variant"
+            },
+            {
+              "name": "as",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "as"
+            }
+          ],
+          "superclass": {
+            "name": "LitElement",
+            "package": "lit"
+          },
+          "tagName": "solid-typography",
+          "customElement": true
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "SolidTypography",
+          "declaration": {
+            "name": "SolidTypography",
+            "module": "src/components/typpography/solid-typography.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "solid-typography",
+          "declaration": {
+            "name": "SolidTypography",
+            "module": "src/components/typpography/solid-typography.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/utils/form-field.js",
+      "declarations": [
+        {
+          "kind": "mixin",
+          "description": "Shared form participation for native inputs rendered inside Lit shadow roots.",
+          "name": "FormFieldMixin",
+          "members": [
+            {
+              "kind": "field",
+              "name": "formAssociated",
+              "type": {
+                "text": "boolean"
+              },
+              "static": true,
+              "default": "true"
+            },
+            {
+              "kind": "field",
+              "name": "properties",
+              "type": {
+                "text": "object"
+              },
+              "static": true,
+              "default": "{ name: { type: String }, required: { type: Boolean, reflect: true }, readonly: { type: Boolean, reflect: true }, autocomplete: { type: String }, formId: { type: String, attribute: \"form\" }, fieldsetDisabled: { state: true, attribute: false }, }"
+            },
+            {
+              "kind": "field",
+              "name": "form",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validity",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "validationMessage",
+              "readonly": true
+            },
+            {
+              "kind": "field",
+              "name": "willValidate",
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "checkValidity"
+            },
+            {
+              "kind": "method",
+              "name": "reportValidity"
+            },
+            {
+              "kind": "method",
+              "name": "focus",
+              "parameters": [
+                {
+                  "name": "options"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formDisabledCallback",
+              "parameters": [
+                {
+                  "name": "disabled"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "formResetCallback"
+            },
+            {
+              "kind": "method",
+              "name": "formStateRestoreCallback",
+              "parameters": [
+                {
+                  "name": "state"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_syncField"
+            },
+            {
+              "kind": "method",
+              "name": "_handleFieldInput",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "method",
+              "name": "_handleFieldKeydown",
+              "parameters": [
+                {
+                  "name": "event"
+                }
+              ]
+            },
+            {
+              "kind": "field",
+              "name": "internals"
+            },
+            {
+              "kind": "field",
+              "name": "name",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "name"
+            },
+            {
+              "kind": "field",
+              "name": "required",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "required",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "readonly",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "attribute": "readonly",
+              "reflects": true
+            },
+            {
+              "kind": "field",
+              "name": "autocomplete",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "autocomplete"
+            },
+            {
+              "kind": "field",
+              "name": "formId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "attribute": "form"
+            },
+            {
+              "kind": "field",
+              "name": "fieldsetDisabled",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false"
+            }
+          ],
+          "events": [
+            {
+              "name": "solid-input-change",
+              "type": {
+                "text": "CustomEvent"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "name",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "name"
+            },
+            {
+              "name": "required",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "required"
+            },
+            {
+              "name": "readonly",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "fieldName": "readonly"
+            },
+            {
+              "name": "autocomplete",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "autocomplete"
+            },
+            {
+              "name": "form",
+              "type": {
+                "text": "string"
+              },
+              "default": "\"\"",
+              "fieldName": "formId"
+            }
+          ],
+          "parameters": [
+            {
+              "name": "Base"
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "FormFieldMixin",
+          "declaration": {
+            "name": "FormFieldMixin",
+            "module": "src/utils/form-field.js"
+          }
+        }
+      ]
+    }
+  ]
+}

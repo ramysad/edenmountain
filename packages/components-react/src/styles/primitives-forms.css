@@ -1,0 +1,1319 @@
+/* primitives-forms: styles for this family. Every value comes from a --uxms-* custom property. */
+
+/* Shared field text --------------------------------------------------------
+ * Each field root maps its own component tokens onto private variables (--_*) used by these rules. */
+.uxms-textarea__label,
+.uxms-number-input__label,
+.uxms-radio-group__legend,
+.uxms-file-upload__label,
+.uxms-slider__label {
+  font-family: var(--_label-ff);
+  font-size: var(--_label-fs);
+  font-weight: var(--_label-fw);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+  color: var(--_fg);
+  overflow-wrap: anywhere;
+}
+.uxms-textarea__description,
+.uxms-textarea__message,
+.uxms-number-input__description,
+.uxms-number-input__message,
+.uxms-radio-group__description,
+.uxms-radio-group__message,
+.uxms-file-upload__description,
+.uxms-file-upload__message,
+.uxms-slider__description {
+  margin: 0;
+  font-size: var(--_helper-fs);
+  color: var(--_helper);
+  overflow-wrap: anywhere;
+}
+.uxms-textarea__message,
+.uxms-number-input__message,
+.uxms-radio-group__message,
+.uxms-file-upload__message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_gap);
+  color: var(--_status);
+}
+.uxms-textarea__message > .uxms-icon,
+.uxms-number-input__message > .uxms-icon,
+.uxms-radio-group__message > .uxms-icon,
+.uxms-file-upload__message > .uxms-icon {
+  margin-block-start: 0.05em;
+}
+.uxms-textarea__required,
+.uxms-number-input__required,
+.uxms-radio-group__required {
+  margin-inline-start: 0.25em;
+  color: var(--_required);
+}
+
+/* Textarea ---------------------------------------------------------------- */
+.uxms-textarea {
+  --_fg: var(--uxms-component-textarea-fg);
+  --_helper: var(--uxms-component-textarea-helper);
+  --_label-ff: var(--uxms-component-textarea-label-font-family);
+  --_label-fs: var(--uxms-component-textarea-label-font-size);
+  --_label-fw: var(--uxms-component-textarea-label-font-weight);
+  --_helper-fs: var(--uxms-component-textarea-helper-font-size);
+  --_required: var(--uxms-component-textarea-required-color);
+  --_gap: var(--uxms-component-textarea-gap);
+  --_status: var(--uxms-component-textarea-helper);
+  --_border: var(--uxms-component-textarea-border-color);
+  --_border-hover: var(--uxms-component-textarea-border-color-hover);
+  --_field-bg: var(--uxms-component-textarea-bg);
+  --_field-bg-hover: var(--uxms-component-textarea-bg-hover);
+  --_field-bg-readonly: var(--uxms-component-textarea-readonly-bg);
+  --_h: var(--uxms-component-textarea-height-md);
+  --_py: var(--uxms-component-textarea-padding-y-md);
+  --_fs: var(--uxms-component-textarea-font-size-md);
+  position: relative;
+  display: grid;
+  gap: var(--uxms-component-textarea-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--_fg);
+  font-family: var(--uxms-component-textarea-font-family);
+}
+.uxms-textarea[data-full-width] { inline-size: 100%; }
+.uxms-textarea[data-size="sm"] {
+  --_h: var(--uxms-component-textarea-height-sm);
+  --_py: var(--uxms-component-textarea-padding-y-sm);
+  --_fs: var(--uxms-component-textarea-font-size-sm);
+}
+.uxms-textarea[data-size="lg"] {
+  --_h: var(--uxms-component-textarea-height-lg);
+  --_py: var(--uxms-component-textarea-padding-y-lg);
+  --_fs: var(--uxms-component-textarea-font-size-lg);
+}
+.uxms-textarea[data-status="error"],
+.uxms-textarea[data-over-limit] {
+  --_border: var(--uxms-component-textarea-status-error-border);
+  --_status: var(--uxms-component-textarea-status-error-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-textarea-status-error-bg);
+  --_field-bg-hover: var(--uxms-component-textarea-status-error-bg-hover);
+}
+.uxms-textarea[data-status="warning"] {
+  --_border: var(--uxms-component-textarea-status-warning-border);
+  --_status: var(--uxms-component-textarea-status-warning-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-textarea-status-warning-bg);
+  --_field-bg-hover: var(--uxms-component-textarea-status-warning-bg-hover);
+}
+.uxms-textarea[data-status="success"] {
+  --_border: var(--uxms-component-textarea-status-success-border);
+  --_status: var(--uxms-component-textarea-status-success-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-textarea-status-success-bg);
+  --_field-bg-hover: var(--uxms-component-textarea-status-success-bg-hover);
+}
+/* Field status: the typed value takes the intent, mixed toward the field's text so it reads stronger than the label, message and icons. */
+.uxms-textarea:is([data-status="error"], [data-status="warning"], [data-status="success"], [data-over-limit]) .uxms-textarea__field {
+  color: color-mix(in srgb, var(--_status) 55%, var(--uxms-component-textarea-fg));
+}
+.uxms-textarea__field {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--_h);
+  margin: 0;
+  padding: var(--_py) var(--uxms-component-textarea-padding-x);
+  border: var(--uxms-component-textarea-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-textarea-corners);
+  clip-path: var(--uxms-component-textarea-clip);
+  background: var(--_field-bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--_fs);
+  line-height: var(--uxms-component-textarea-line-height);
+  overflow-wrap: anywhere;
+  resize: vertical;
+  transition:
+    border-color var(--uxms-component-textarea-duration) var(--uxms-component-textarea-easing),
+    background-color var(--uxms-component-textarea-duration) var(--uxms-component-textarea-easing);
+}
+.uxms-textarea__field:is(:hover, [data-preview-state="hover"]) {
+  border-color: var(--_border-hover);
+  background: var(--_field-bg-hover);
+}
+.uxms-textarea__field::placeholder {
+  color: var(--uxms-component-textarea-placeholder);
+  opacity: 1;
+}
+.uxms-textarea__field:is(:focus-visible, [data-preview-state="focus"]) {
+  border-color: var(--_border-focus, var(--_border));
+  background: var(--_field-bg-focus);
+  outline: var(--uxms-component-textarea-focus-ring-width) solid var(--uxms-component-textarea-focus-ring-color);
+  outline-offset: var(--uxms-component-textarea-focus-offset);
+}
+.uxms-textarea[data-auto-resize] .uxms-textarea__field {
+  max-block-size: var(--uxms-component-textarea-max-height);
+  overflow-y: auto;
+  resize: none;
+}
+.uxms-textarea[data-readonly] .uxms-textarea__field {
+  border-color: var(--_border-readonly, var(--_border));
+  background: var(--_field-bg-readonly);
+  border-style: dashed;
+}
+/* Only the control fades: the label and help text stay readable so people can tell why it is unavailable. */
+.uxms-textarea[data-disabled] .uxms-textarea__field {
+  opacity: var(--uxms-component-textarea-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--_border-disabled, var(--uxms-semantic-color-disabled-border));
+  cursor: not-allowed;
+  resize: none;
+}
+.uxms-textarea__count {
+  margin: 0;
+  font-size: var(--_helper-fs);
+  font-variant-numeric: tabular-nums;
+  color: var(--uxms-component-textarea-count-color);
+  text-align: end;
+}
+.uxms-textarea[data-over-limit] .uxms-textarea__count {
+  color: var(--uxms-component-textarea-count-over-color);
+  font-weight: var(--_label-fw);
+}
+
+/* Radio ------------------------------------------------------------------- */
+.uxms-radio {
+  --_size: var(--uxms-component-radio-control-size-md);
+  --_fs: var(--uxms-component-radio-font-size-md);
+  --_gap: var(--uxms-component-radio-label-gap-md);
+  --_desc-fs: var(--uxms-component-radio-description-font-size-md);
+  display: grid;
+  row-gap: var(--uxms-component-radio-description-gap);
+  min-inline-size: 0;
+  color: var(--uxms-component-radio-fg);
+  /* As wide as the content, never wider than the container; Full width stretches it. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+.uxms-radio[data-full-width] { inline-size: auto; }
+.uxms-radio[data-size="sm"] {
+  --_gap: var(--uxms-component-radio-label-gap-sm);
+  --_desc-fs: var(--uxms-component-radio-description-font-size-sm);
+  --_size: var(--uxms-component-radio-control-size-sm);
+  --_fs: var(--uxms-component-radio-font-size-sm);
+}
+.uxms-radio[data-size="lg"] {
+  --_gap: var(--uxms-component-radio-label-gap-lg);
+  --_desc-fs: var(--uxms-component-radio-description-font-size-lg);
+  --_size: var(--uxms-component-radio-control-size-lg);
+  --_fs: var(--uxms-component-radio-font-size-lg);
+}
+.uxms-radio__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_gap);
+  min-inline-size: 0;
+}
+.uxms-radio__control {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  /* Centre the control on the first line of the label, so long labels wrap cleanly. */
+  margin-block-start: max(0px, calc((1lh - var(--_size)) / 2));
+  font-size: var(--_fs);
+}
+.uxms-radio__input {
+  appearance: none;
+  box-sizing: border-box;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: var(--uxms-component-radio-border-width) solid var(--uxms-component-radio-border-color);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--uxms-component-radio-bg);
+  cursor: pointer;
+  transition:
+    background-color var(--uxms-component-radio-duration) var(--uxms-component-radio-easing),
+    border-color var(--uxms-component-radio-duration) var(--uxms-component-radio-easing);
+}
+.uxms-radio__input:hover:not(:disabled, :checked) {
+  border-color: var(--uxms-component-radio-tone-border);
+}
+.uxms-radio__input:checked {
+  border-color: var(--uxms-component-radio-tone-bg);
+  background: var(--uxms-component-radio-tone-bg);
+}
+.uxms-radio__input:checked:hover:not(:disabled) {
+  border-color: var(--uxms-component-radio-tone-bg-hover);
+  background: var(--uxms-component-radio-tone-bg-hover);
+}
+.uxms-radio__input:focus-visible {
+  outline: var(--uxms-component-radio-focus-ring-width) solid var(--uxms-component-radio-focus-ring-color);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+.uxms-radio__mark {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: var(--uxms-component-radio-tone-fg);
+  pointer-events: none;
+  opacity: 0;
+}
+.uxms-radio__input:checked + .uxms-radio__mark {
+  opacity: 1;
+}
+.uxms-radio__label {
+  min-inline-size: 0;
+  font-size: var(--_fs);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.uxms-radio__description {
+  margin: 0;
+  padding-inline-start: calc(var(--_size) + var(--_gap));
+  font-size: var(--_desc-fs);
+  color: var(--uxms-component-radio-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-radio[data-disabled] .uxms-radio__control {
+  opacity: var(--uxms-component-radio-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+}
+.uxms-radio[data-disabled] :is(.uxms-radio__input, .uxms-radio__label) {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .uxms-radio__input:checked {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .uxms-radio__mark {
+    fill: HighlightText;
+  }
+}
+
+/* Radio group ------------------------------------------------------------- */
+.uxms-radio-group {
+  /* The group's tone drives its radios. */
+  --uxms-component-radio-tone-bg: var(--uxms-component-radio-group-tone-bg);
+  --uxms-component-radio-tone-bg-hover: var(--uxms-component-radio-group-tone-bg-hover);
+  --uxms-component-radio-tone-bg-active: var(--uxms-component-radio-group-tone-bg-active);
+  --uxms-component-radio-tone-fg: var(--uxms-component-radio-group-tone-fg);
+  --uxms-component-radio-tone-subtle: var(--uxms-component-radio-group-tone-subtle);
+  --uxms-component-radio-tone-text: var(--uxms-component-radio-group-tone-text);
+  --uxms-component-radio-tone-border: var(--uxms-component-radio-group-tone-border);
+  --_fg: var(--uxms-component-radio-group-fg);
+  --_helper: var(--uxms-component-radio-group-helper);
+  --_label-ff: var(--uxms-component-radio-group-label-font-family);
+  --_label-fs: var(--uxms-component-radio-group-label-font-size);
+  --_label-fw: var(--uxms-component-radio-group-label-font-weight);
+  --_helper-fs: var(--uxms-component-radio-group-helper-font-size);
+  --_required: var(--uxms-component-radio-group-required-color);
+  --_gap: var(--uxms-component-radio-group-gap);
+  --_status: var(--uxms-component-radio-group-helper);
+  display: grid;
+  gap: var(--uxms-component-radio-group-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--_fg);
+}
+.uxms-radio-group[data-full-width] { inline-size: 100%; }
+.uxms-radio-group[data-status="error"] {
+  --_status: var(--uxms-component-radio-group-status-error-text);
+  --uxms-component-radio-border-color: var(--uxms-component-radio-group-status-error-border);
+}
+.uxms-radio-group[data-status="warning"] {
+  --_status: var(--uxms-component-radio-group-status-warning-text);
+  --uxms-component-radio-border-color: var(--uxms-component-radio-group-status-warning-border);
+}
+.uxms-radio-group[data-status="success"] {
+  --_status: var(--uxms-component-radio-group-status-success-text);
+}
+/* A floated legend is laid out like any other grid item (so `gap` applies) and keeps naming the fieldset. */
+.uxms-radio-group__legend {
+  float: inline-start;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+.uxms-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uxms-component-radio-group-item-gap-vertical);
+  min-inline-size: 0;
+  padding-block-start: var(--uxms-space-1);
+}
+.uxms-radio-group[data-axis="horizontal"] .uxms-radio-group__options {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: var(--uxms-component-radio-group-item-gap-horizontal);
+}
+
+/* Switch ------------------------------------------------------------------ */
+.uxms-switch {
+  --_w: var(--uxms-component-switch-track-width-md);
+  --_h: var(--uxms-component-switch-track-height-md);
+  --_fs: var(--uxms-component-switch-font-size-md);
+  --_bw: var(--uxms-component-switch-border-width);
+  --_inset: var(--uxms-component-switch-thumb-inset);
+  --_thumb: calc(var(--_h) - 2 * (var(--_inset) + var(--_bw)));
+  --_control-w: max(var(--_w), var(--uxms-component-switch-target-size));
+  --_gap: var(--uxms-component-switch-label-gap-md);
+  --_desc-fs: var(--uxms-component-switch-description-font-size-md);
+  display: grid;
+  row-gap: var(--uxms-component-switch-description-gap);
+  min-inline-size: 0;
+  color: var(--uxms-component-switch-fg);
+  /* As wide as the content, never wider than the container; Full width stretches it. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+.uxms-switch[data-full-width] { inline-size: auto; }
+.uxms-switch[data-size="sm"] {
+  --_gap: var(--uxms-component-switch-label-gap-sm);
+  --_desc-fs: var(--uxms-component-switch-description-font-size-sm);
+  --_w: var(--uxms-component-switch-track-width-sm);
+  --_h: var(--uxms-component-switch-track-height-sm);
+  --_fs: var(--uxms-component-switch-font-size-sm);
+}
+.uxms-switch[data-size="lg"] {
+  --_gap: var(--uxms-component-switch-label-gap-lg);
+  --_desc-fs: var(--uxms-component-switch-description-font-size-lg);
+  --_w: var(--uxms-component-switch-track-width-lg);
+  --_h: var(--uxms-component-switch-track-height-lg);
+  --_fs: var(--uxms-component-switch-font-size-lg);
+}
+.uxms-switch__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_gap);
+  min-inline-size: 0;
+}
+.uxms-switch__control {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: var(--_control-w);
+  min-block-size: max(var(--_h), var(--uxms-component-switch-target-size));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uxms-component-switch-corners);
+  background: transparent;
+  color: inherit;
+  font-size: var(--_fs);
+  cursor: pointer;
+}
+.uxms-switch__control:focus-visible {
+  outline: var(--uxms-component-switch-focus-ring-width) solid var(--uxms-component-switch-focus-ring-color);
+  outline-offset: var(--uxms-component-switch-focus-offset);
+}
+.uxms-switch__track {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--_w);
+  block-size: var(--_h);
+  border: var(--_bw) solid var(--uxms-component-switch-track-border);
+  border-radius: var(--uxms-component-switch-corners);
+  clip-path: var(--uxms-component-switch-clip);
+  background: var(--uxms-component-switch-track-bg);
+  transition:
+    background-color var(--uxms-component-switch-duration) var(--uxms-component-switch-easing),
+    border-color var(--uxms-component-switch-duration) var(--uxms-component-switch-easing);
+}
+.uxms-switch__thumb {
+  position: absolute;
+  inset-block-start: var(--_inset);
+  inset-inline-start: var(--_inset);
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border-radius: var(--uxms-component-switch-corners);
+  clip-path: var(--uxms-component-switch-clip);
+  background: var(--uxms-component-switch-thumb-bg);
+  transition:
+    inset-inline-start var(--uxms-component-switch-duration) var(--uxms-component-switch-easing),
+    background-color var(--uxms-component-switch-duration) var(--uxms-component-switch-easing);
+}
+.uxms-switch__control:hover:not(:disabled) .uxms-switch__track {
+  border-color: var(--uxms-component-switch-tone-border);
+}
+.uxms-switch[data-state="on"] .uxms-switch__track {
+  border-color: var(--uxms-component-switch-tone-bg);
+  background: var(--uxms-component-switch-tone-bg);
+}
+.uxms-switch[data-state="on"] .uxms-switch__control:hover:not(:disabled) .uxms-switch__track {
+  border-color: var(--uxms-component-switch-tone-bg-hover);
+  background: var(--uxms-component-switch-tone-bg-hover);
+}
+.uxms-switch[data-state="on"] .uxms-switch__thumb {
+  inset-inline-start: calc(var(--_w) - 2 * var(--_bw) - var(--_inset) - var(--_thumb));
+  background: var(--uxms-component-switch-tone-fg);
+}
+.uxms-switch__label {
+  min-inline-size: 0;
+  /* Align the first line of text with the centre of the control. */
+  padding-block-start: max(0px, calc((max(var(--_h), var(--uxms-component-switch-target-size)) - 1lh) / 2));
+  font-size: var(--_fs);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.uxms-switch__description {
+  margin: 0;
+  padding-inline-start: calc(var(--_control-w) + var(--_gap));
+  font-size: var(--_desc-fs);
+  color: var(--uxms-component-switch-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-switch[data-disabled] .uxms-switch__control {
+  opacity: var(--uxms-component-switch-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+.uxms-switch[data-disabled] .uxms-switch__label {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .uxms-switch__track,
+  .uxms-switch__thumb {
+    forced-color-adjust: none;
+  }
+  .uxms-switch__track {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+  .uxms-switch__thumb {
+    background: ButtonText;
+  }
+  .uxms-switch[data-state="on"] .uxms-switch__track {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  .uxms-switch[data-state="on"] .uxms-switch__thumb {
+    background: HighlightText;
+  }
+  .uxms-switch[data-disabled] .uxms-switch__track {
+    border-color: GrayText;
+  }
+  .uxms-switch[data-disabled] .uxms-switch__thumb {
+    background: GrayText;
+  }
+}
+
+/* Slider ------------------------------------------------------------------ */
+.uxms-slider {
+  --_fg: var(--uxms-component-slider-fg);
+  --_helper: var(--uxms-component-slider-helper);
+  --_label-ff: var(--uxms-component-slider-label-font-family);
+  --_label-fs: var(--uxms-component-slider-label-font-size);
+  --_label-fw: var(--uxms-component-slider-label-font-weight);
+  --_helper-fs: var(--uxms-component-slider-helper-font-size);
+  --_track: var(--uxms-component-slider-track-height-md);
+  --_thumb: var(--uxms-component-slider-thumb-size-md);
+  --_fill-color: var(--uxms-component-slider-tone-bg);
+  display: grid;
+  gap: var(--uxms-component-slider-gap);
+  min-inline-size: 0;
+  color: var(--_fg);
+}
+.uxms-slider[data-size="sm"] {
+  --_track: var(--uxms-component-slider-track-height-sm);
+  --_thumb: var(--uxms-component-slider-thumb-size-sm);
+}
+.uxms-slider[data-size="lg"] {
+  --_track: var(--uxms-component-slider-track-height-lg);
+  --_thumb: var(--uxms-component-slider-thumb-size-lg);
+}
+.uxms-slider__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--uxms-component-slider-gap);
+  min-inline-size: 0;
+}
+.uxms-slider__value {
+  font-family: var(--uxms-component-slider-value-font-family);
+  font-size: var(--_label-fs);
+  font-variant-numeric: tabular-nums;
+  color: var(--_fg);
+}
+.uxms-slider__input {
+  --_dir: to right;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: max(var(--_thumb), var(--uxms-component-slider-target-size));
+  margin: 0;
+  padding: 0;
+  border-radius: var(--uxms-component-slider-track-radius);
+  background: transparent;
+  cursor: pointer;
+}
+/* Range inputs run right-to-left in RTL, so the filled part must start from the right edge. */
+[dir="rtl"] .uxms-slider__input {
+  --_dir: to left;
+}
+.uxms-slider__input:dir(ltr) {
+  --_dir: to right;
+}
+.uxms-slider__input:dir(rtl) {
+  --_dir: to left;
+}
+.uxms-slider__input:hover:not(:disabled) {
+  --_fill-color: var(--uxms-component-slider-tone-bg-hover);
+}
+.uxms-slider__input:active:not(:disabled) {
+  --_fill-color: var(--uxms-component-slider-tone-bg-active);
+}
+.uxms-slider__input:focus-visible {
+  outline: var(--uxms-component-slider-focus-ring-width) solid var(--uxms-component-slider-focus-ring-color);
+  outline-offset: var(--uxms-component-slider-focus-offset);
+}
+.uxms-slider__input::-webkit-slider-runnable-track {
+  block-size: var(--_track);
+  border-radius: var(--uxms-component-slider-track-radius);
+  background: linear-gradient(var(--_dir), var(--_fill-color) 0 var(--_fill, 0%), var(--uxms-component-slider-track-bg) var(--_fill, 0%) 100%);
+}
+.uxms-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  margin-block-start: calc((var(--_track) - var(--_thumb)) / 2);
+  border: var(--uxms-component-slider-thumb-border-width) solid var(--uxms-component-slider-thumb-border-color);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--_fill-color);
+  box-shadow: var(--uxms-component-slider-thumb-shadow);
+}
+.uxms-slider__input::-moz-range-track {
+  block-size: var(--_track);
+  border-radius: var(--uxms-component-slider-track-radius);
+  background: var(--uxms-component-slider-track-bg);
+}
+.uxms-slider__input::-moz-range-progress {
+  block-size: var(--_track);
+  border-radius: var(--uxms-component-slider-track-radius);
+  background: var(--_fill-color);
+}
+.uxms-slider__input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--_thumb);
+  block-size: var(--_thumb);
+  border: var(--uxms-component-slider-thumb-border-width) solid var(--uxms-component-slider-thumb-border-color);
+  border-radius: var(--uxms-radius-pill);
+  background: var(--_fill-color);
+  box-shadow: var(--uxms-component-slider-thumb-shadow);
+}
+.uxms-slider[data-disabled] .uxms-slider__input {
+  opacity: var(--uxms-component-slider-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+/* System colours: keep the fill and thumb visible with explicit system colours. */
+@media (forced-colors: active) {
+  .uxms-slider__input {
+    forced-color-adjust: none;
+  }
+  .uxms-slider__input:focus-visible {
+    outline-color: CanvasText;
+  }
+  .uxms-slider__input::-webkit-slider-runnable-track {
+    background: linear-gradient(var(--_dir), Highlight 0 var(--_fill, 0%), GrayText var(--_fill, 0%) 100%);
+  }
+  .uxms-slider__input::-webkit-slider-thumb {
+    border-color: Canvas;
+    background: Highlight;
+    box-shadow: none;
+  }
+  .uxms-slider__input::-moz-range-track {
+    background: GrayText;
+  }
+  .uxms-slider__input::-moz-range-progress {
+    background: Highlight;
+  }
+  .uxms-slider__input::-moz-range-thumb {
+    border-color: Canvas;
+    background: Highlight;
+    box-shadow: none;
+  }
+}
+
+/* Number input ------------------------------------------------------------ */
+.uxms-number-input {
+  --_fg: var(--uxms-component-number-input-fg);
+  --_helper: var(--uxms-component-number-input-helper);
+  --_label-ff: var(--uxms-component-number-input-label-font-family);
+  --_label-fs: var(--uxms-component-number-input-label-font-size);
+  --_label-fw: var(--uxms-component-number-input-label-font-weight);
+  --_helper-fs: var(--uxms-component-number-input-helper-font-size);
+  --_required: var(--uxms-component-number-input-required-color);
+  --_gap: var(--uxms-component-number-input-gap);
+  --_status: var(--uxms-component-number-input-helper);
+  --_border: var(--uxms-component-number-input-border-color);
+  --_border-hover: var(--uxms-component-number-input-border-color-hover);
+  --_field-bg: var(--uxms-component-number-input-bg);
+  --_field-bg-hover: var(--uxms-component-number-input-bg-hover);
+  --_field-bg-readonly: var(--uxms-component-number-input-readonly-bg);
+  --_h: var(--uxms-component-number-input-height-md);
+  --_fs: var(--uxms-component-number-input-font-size-md);
+  --_label-gap: var(--uxms-component-number-input-label-gap-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--uxms-component-number-input-stack-gap);
+  column-gap: var(--_label-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--_fg);
+  font-family: var(--uxms-component-number-input-font-family);
+}
+/* Side: label and description lead, centred on the control at the trailing edge. When the label cannot keep a
+   readable width beside the control, the control wraps beneath it instead of crushing the label. */
+.uxms-number-input[data-label-position="side"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.uxms-number-input[data-label-position="side"] > .uxms-number-input__text {
+  flex: 1 1 auto;
+}
+/* A readable measure for helper text also bounds how wide the label column asks to be before the control wraps. */
+.uxms-number-input[data-label-position="side"] .uxms-number-input__description {
+  max-inline-size: 40ch;
+}
+.uxms-number-input[data-label-position="side"] > .uxms-number-input__stepper {
+  flex: none;
+  max-inline-size: 100%;
+}
+.uxms-number-input[data-label-position="side"] > .uxms-number-input__message {
+  flex-basis: 100%;
+}
+.uxms-number-input__text {
+  display: grid;
+  gap: var(--uxms-component-number-input-description-gap);
+  min-inline-size: 0;
+  line-height: var(--uxms-semantic-font-line-height-normal);
+}
+.uxms-number-input__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-space-1);
+  min-inline-size: 0;
+}
+.uxms-number-input__label {
+  overflow-wrap: break-word;
+}
+.uxms-number-input[data-full-width] { inline-size: 100%; }
+/* Top label: the control hugs its value instead of stretching to a longer label or description. */
+.uxms-number-input:not([data-full-width]) > .uxms-number-input__stepper { justify-self: start; }
+.uxms-number-input[data-size="sm"] {
+  --_h: var(--uxms-component-number-input-height-sm);
+  --_fs: var(--uxms-component-number-input-font-size-sm);
+  --_label-gap: var(--uxms-component-number-input-label-gap-sm);
+}
+.uxms-number-input[data-size="lg"] {
+  --_h: var(--uxms-component-number-input-height-lg);
+  --_fs: var(--uxms-component-number-input-font-size-lg);
+  --_label-gap: var(--uxms-component-number-input-label-gap-lg);
+}
+.uxms-number-input[data-status="error"] {
+  --_border: var(--uxms-component-number-input-status-error-border);
+  --_status: var(--uxms-component-number-input-status-error-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-number-input-status-error-bg);
+  --_field-bg-hover: var(--uxms-component-number-input-status-error-bg-hover);
+}
+.uxms-number-input[data-status="warning"] {
+  --_border: var(--uxms-component-number-input-status-warning-border);
+  --_status: var(--uxms-component-number-input-status-warning-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-number-input-status-warning-bg);
+  --_field-bg-hover: var(--uxms-component-number-input-status-warning-bg-hover);
+}
+.uxms-number-input[data-status="success"] {
+  --_border: var(--uxms-component-number-input-status-success-border);
+  --_status: var(--uxms-component-number-input-status-success-text);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-number-input-status-success-bg);
+  --_field-bg-hover: var(--uxms-component-number-input-status-success-bg-hover);
+}
+.uxms-number-input__stepper {
+  display: flex;
+  align-items: stretch;
+  gap: var(--uxms-component-number-input-gap);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.uxms-number-input__control {
+  display: flex;
+  align-items: stretch;
+  min-inline-size: 0;
+  min-block-size: var(--_h);
+  overflow: hidden;
+  border: var(--uxms-component-number-input-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-number-input-corners);
+  clip-path: var(--uxms-component-number-input-clip);
+  background: var(--_field-bg);
+  transition:
+    border-color var(--uxms-component-number-input-duration) var(--uxms-component-number-input-easing),
+    box-shadow var(--uxms-component-number-input-duration) var(--uxms-component-number-input-easing),
+    background-color var(--uxms-component-number-input-duration) var(--uxms-component-number-input-easing);
+}
+.uxms-number-input__control:hover,
+.uxms-number-input:has(.uxms-number-input__field[data-preview-state="hover"]) .uxms-number-input__control {
+  border-color: var(--_border-hover);
+  background: var(--_field-bg-hover);
+}
+/* Same focus as Input: one stroke on the control's own edge (no second ring) and a subtle halo in the same intent on
+   the unclipped frame, so the halo follows clipped shapes. */
+.uxms-number-input { --_focus: var(--uxms-component-number-input-focus-ring-color); }
+.uxms-number-input:is([data-status="error"], [data-status="warning"], [data-status="success"]) { --_focus: var(--_border); }
+.uxms-number-input__frame {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  transition: filter var(--uxms-component-number-input-duration) var(--uxms-component-number-input-easing);
+}
+.uxms-number-input__frame > .uxms-number-input__control {
+  flex: 1 1 auto;
+}
+.uxms-number-input__control:focus-within,
+.uxms-number-input:has(.uxms-number-input__field[data-preview-state="focus"]) .uxms-number-input__control {
+  border-color: var(--_border-focus, var(--_focus));
+  background: var(--_field-bg-focus);
+  outline: var(--uxms-component-number-input-focus-ring-width) solid var(--_border-focus, var(--_focus));
+  outline-offset: calc(-1 * var(--uxms-component-number-input-focus-ring-width));
+}
+.uxms-number-input__frame:focus-within,
+.uxms-number-input__frame:has(.uxms-number-input__field[data-preview-state="focus"]) {
+  filter:
+    drop-shadow(0 0 calc(var(--uxms-space-1) / 4) color-mix(in srgb, var(--_focus-glow, var(--_focus)) 40%, transparent))
+    drop-shadow(0 0 var(--uxms-space-1) color-mix(in srgb, var(--_focus-glow, var(--_focus)) 35%, transparent));
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .uxms-number-input__frame:is(:focus-within, :has(.uxms-number-input__field[data-preview-state="focus"])) {
+    filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .uxms-number-input__control:focus-within,
+  .uxms-number-input:has(.uxms-number-input__field[data-preview-state="focus"]) .uxms-number-input__control {
+    outline: var(--uxms-component-number-input-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--uxms-component-number-input-focus-ring-width));
+  }
+}
+.uxms-number-input__field {
+  flex: 1;
+  /* Sized to the longest value the range allows (--_chars, set by the component); Fill Container still stretches it. */
+  box-sizing: content-box;
+  inline-size: calc(var(--_chars, 6) * 1ch);
+  min-inline-size: 2ch;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--uxms-component-number-input-padding-x);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--_fs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+.uxms-number-input__field::placeholder {
+  color: var(--uxms-component-number-input-placeholder);
+  opacity: 1;
+}
+/* Field status: the typed value takes the intent, mixed toward the field's text so it reads stronger than the label and message. */
+.uxms-number-input:is([data-status="error"], [data-status="warning"], [data-status="success"]) .uxms-number-input__field {
+  color: color-mix(in srgb, var(--_status) 55%, var(--uxms-component-number-input-fg));
+}
+.uxms-number-input__step {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--_h);
+  block-size: var(--_h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uxms-semantic-radius-control);
+  background: var(--uxms-component-number-input-stepper-bg);
+  color: var(--uxms-component-number-input-stepper-fg);
+  font-size: var(--_fs);
+  cursor: pointer;
+  transition: background-color var(--uxms-component-number-input-duration) var(--uxms-component-number-input-easing);
+}
+.uxms-number-input__step:hover:not(:disabled) {
+  background: var(--uxms-component-number-input-stepper-bg-hover);
+}
+.uxms-number-input__step:focus-visible {
+  outline: var(--uxms-component-number-input-focus-ring-width) solid var(--_focus);
+  outline-offset: var(--uxms-component-number-input-focus-offset);
+}
+.uxms-number-input__step:disabled {
+  cursor: not-allowed;
+}
+.uxms-number-input__step:disabled > .uxms-icon {
+  opacity: var(--uxms-component-number-input-disabled-opacity);
+  color: var(--uxms-semantic-color-disabled-fg);
+}
+.uxms-number-input[data-readonly] .uxms-number-input__control {
+  border-color: var(--_border-readonly, var(--_border));
+  border-style: dashed;
+  background: var(--_field-bg-readonly);
+}
+.uxms-number-input[data-disabled] .uxms-number-input__control {
+  opacity: var(--uxms-component-number-input-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--_border-disabled, var(--uxms-semantic-color-disabled-border));
+}
+.uxms-number-input[data-disabled] .uxms-number-input__field {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .uxms-number-input__step:hover:not(:disabled) {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .uxms-number-input__step:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* File upload ------------------------------------------------------------- */
+.uxms-file-upload {
+  --_fg: var(--uxms-component-file-upload-fg);
+  --_helper: var(--uxms-component-file-upload-helper);
+  --_label-ff: var(--uxms-component-file-upload-label-font-family);
+  --_label-fs: var(--uxms-component-file-upload-label-font-size);
+  --_label-fw: var(--uxms-component-file-upload-label-font-weight);
+  --_helper-fs: var(--uxms-component-file-upload-helper-font-size);
+  --_required: var(--uxms-component-file-upload-required-color);
+  --_gap: var(--uxms-component-file-upload-gap);
+  --_status: var(--uxms-component-file-upload-helper);
+  --_border: var(--uxms-component-file-upload-border-color);
+  position: relative;
+  display: grid;
+  gap: var(--uxms-component-file-upload-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--_fg);
+}
+.uxms-file-upload[data-full-width] { inline-size: 100%; }
+.uxms-file-upload[data-status="error"] {
+  --_border: var(--uxms-component-file-upload-status-error-border);
+  --_status: var(--uxms-component-file-upload-status-error-text);
+}
+.uxms-file-upload[data-status="warning"] {
+  --_border: var(--uxms-component-file-upload-status-warning-border);
+  --_status: var(--uxms-component-file-upload-status-warning-text);
+}
+.uxms-file-upload[data-status="success"] {
+  --_border: var(--uxms-component-file-upload-status-success-border);
+  --_status: var(--uxms-component-file-upload-status-success-text);
+}
+.uxms-file-upload__dropzone {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uxms-component-file-upload-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-file-upload-padding);
+  border: var(--uxms-component-file-upload-border-width) var(--uxms-component-file-upload-border-style) var(--_border);
+  border-radius: var(--uxms-component-file-upload-corners);
+  clip-path: var(--uxms-component-file-upload-clip);
+  background: var(--uxms-component-file-upload-bg);
+  color: var(--uxms-component-file-upload-muted);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--uxms-component-file-upload-duration) var(--uxms-component-file-upload-easing),
+    border-color var(--uxms-component-file-upload-duration) var(--uxms-component-file-upload-easing);
+}
+.uxms-file-upload__dropzone[data-dragging] {
+  border-style: solid;
+  border-color: var(--uxms-component-file-upload-dragging-border);
+  background: var(--uxms-component-file-upload-dragging-bg);
+  color: var(--uxms-component-file-upload-dragging-fg);
+}
+.uxms-file-upload__prompt {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-file-upload__button {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-block-size: var(--uxms-component-file-upload-button-height);
+  max-inline-size: 100%;
+  padding-inline: var(--uxms-component-file-upload-padding-x);
+  border: var(--uxms-semantic-border-width-default) solid var(--uxms-component-file-upload-button-border);
+  border-radius: var(--uxms-component-file-upload-corners);
+  background: var(--uxms-component-file-upload-button-bg);
+  color: var(--uxms-component-file-upload-button-fg);
+  font-family: var(--_label-ff);
+  font-weight: var(--uxms-component-file-upload-font-weight);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--uxms-component-file-upload-duration) var(--uxms-component-file-upload-easing);
+}
+.uxms-file-upload__button:hover {
+  background: var(--uxms-component-file-upload-button-bg-hover);
+}
+.uxms-file-upload__input:focus-visible + .uxms-file-upload__button {
+  outline: var(--uxms-component-file-upload-focus-ring-width) solid var(--uxms-component-file-upload-focus-ring-color);
+  outline-offset: var(--uxms-component-file-upload-focus-offset);
+}
+/* The prompt stays readable; only the interactive parts fade. */
+.uxms-file-upload[data-disabled] .uxms-file-upload__dropzone {
+  cursor: not-allowed;
+}
+.uxms-file-upload[data-disabled] :is(.uxms-file-upload__button, .uxms-file-upload__icon) {
+  opacity: var(--uxms-component-file-upload-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+}
+.uxms-file-upload[data-disabled] .uxms-file-upload__button {
+  cursor: not-allowed;
+}
+.uxms-file-upload[data-disabled] .uxms-file-upload__button:hover {
+  background: var(--uxms-component-file-upload-button-bg);
+}
+.uxms-file-upload__list {
+  display: grid;
+  gap: var(--uxms-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.uxms-file-upload__item {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-component-file-upload-gap);
+  min-inline-size: 0;
+  padding-block: var(--uxms-space-1);
+  padding-inline: var(--uxms-space-3) var(--uxms-space-1);
+  border: var(--uxms-semantic-border-width-default) solid var(--uxms-component-file-upload-item-border);
+  border-radius: var(--uxms-component-file-upload-item-radius);
+  background: var(--uxms-component-file-upload-item-bg);
+}
+.uxms-file-upload__file-icon {
+  color: var(--uxms-component-file-upload-muted);
+}
+.uxms-file-upload__name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.uxms-file-upload__size {
+  flex: none;
+  font-size: var(--_helper-fs);
+  font-variant-numeric: tabular-nums;
+  color: var(--uxms-component-file-upload-muted);
+  white-space: nowrap;
+}
+.uxms-file-upload__remove {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--uxms-semantic-size-control-sm);
+  block-size: var(--uxms-semantic-size-control-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uxms-component-file-upload-item-radius);
+  background: transparent;
+  color: var(--uxms-component-file-upload-muted);
+  cursor: pointer;
+}
+.uxms-file-upload__remove:hover:not(:disabled) {
+  background: var(--uxms-component-file-upload-remove-hover-bg);
+  color: var(--uxms-component-file-upload-remove-hover-fg);
+}
+.uxms-file-upload__remove:focus-visible {
+  outline: var(--uxms-component-file-upload-focus-ring-width) solid var(--uxms-component-file-upload-focus-ring-color);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+.uxms-file-upload__remove:disabled {
+  cursor: not-allowed;
+}
+@media (forced-colors: active) {
+  .uxms-file-upload__dropzone[data-dragging] {
+    border-color: Highlight;
+  }
+  .uxms-file-upload__button {
+    border-color: ButtonText;
+  }
+}
+
+/* Label ------------------------------------------------------------------- */
+.uxms-label {
+  --_fs: var(--uxms-component-label-font-size-md);
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--uxms-component-label-gap);
+  min-inline-size: 0;
+  font-family: var(--uxms-component-label-font-family);
+  font-size: var(--_fs);
+  font-weight: var(--uxms-component-label-font-weight);
+  letter-spacing: var(--uxms-component-label-letter-spacing);
+  color: var(--uxms-component-label-fg);
+  overflow-wrap: anywhere;
+}
+.uxms-label[data-size="sm"] {
+  --_fs: var(--uxms-component-label-font-size-sm);
+}
+.uxms-label[data-size="lg"] {
+  --_fs: var(--uxms-component-label-font-size-lg);
+}
+.uxms-label__text {
+  min-inline-size: 0;
+}
+.uxms-label__required {
+  color: var(--uxms-component-label-required-color);
+}
+.uxms-label__optional {
+  font-weight: var(--uxms-component-label-optional-font-weight);
+  color: var(--uxms-component-label-optional-color);
+}
+
+/* Helper text ------------------------------------------------------------- */
+.uxms-helper-text {
+  --_fs: var(--uxms-component-helper-text-font-size-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uxms-component-helper-text-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--_fs);
+  line-height: var(--uxms-component-helper-text-line-height);
+  color: var(--uxms-component-helper-text-fg);
+  overflow-wrap: anywhere;
+}
+.uxms-helper-text[data-full-width] { inline-size: 100%; }
+.uxms-helper-text:is([data-size="md"], [data-size="lg"]) {
+  --_fs: var(--uxms-component-helper-text-font-size-md);
+}
+.uxms-helper-text__icon {
+  margin-block-start: 0.05em;
+}
+.uxms-helper-text__text {
+  min-inline-size: 0;
+}
+
+/* Validation message ------------------------------------------------------ */
+.uxms-validation-message {
+  --_fs: var(--uxms-component-validation-message-font-size-md);
+  --_status: var(--uxms-component-validation-message-status-error-text);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uxms-component-validation-message-gap);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--_fs);
+  font-weight: var(--uxms-component-validation-message-font-weight);
+  line-height: var(--uxms-component-validation-message-line-height);
+  color: var(--_status);
+  overflow-wrap: anywhere;
+}
+.uxms-validation-message[data-full-width] { inline-size: 100%; }
+.uxms-validation-message[data-size="sm"] {
+  --_fs: var(--uxms-component-validation-message-font-size-sm);
+}
+.uxms-validation-message[data-size="lg"] {
+  --_fs: var(--uxms-component-validation-message-font-size-lg);
+}
+.uxms-validation-message[data-status="warning"] {
+  --_status: var(--uxms-component-validation-message-status-warning-text);
+}
+.uxms-validation-message[data-status="success"] {
+  --_status: var(--uxms-component-validation-message-status-success-text);
+}
+/* Centre the icon (Icon's default 1.25em) on the first line of the message, also when it wraps. */
+.uxms-validation-message__icon {
+  margin-block-start: calc((1lh - 1.25em) / 2);
+}
+.uxms-validation-message__text {
+  min-inline-size: 0;
+}
+
+/* Icon button ------------------------------------------------------------- */
+.uxms-icon-button {
+  --_size: var(--uxms-component-icon-button-size-md);
+  --_icon: var(--uxms-component-icon-button-icon-size-md);
+  --_bg: var(--uxms-component-icon-button-tone-bg);
+  --_bg-hover: var(--uxms-component-icon-button-tone-bg-hover);
+  --_bg-active: var(--uxms-component-icon-button-tone-bg-active);
+  --_fg: var(--uxms-component-icon-button-tone-fg);
+  --_border: var(--uxms-component-icon-button-tone-bg);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: max(var(--_size), var(--uxms-component-icon-button-min-target));
+  block-size: max(var(--_size), var(--uxms-component-icon-button-min-target));
+  margin: 0;
+  padding: 0;
+  border: var(--uxms-component-icon-button-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-icon-button-corners);
+  clip-path: var(--uxms-component-icon-button-clip);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-size: var(--_icon);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--uxms-component-icon-button-duration) var(--uxms-component-icon-button-easing),
+    border-color var(--uxms-component-icon-button-duration) var(--uxms-component-icon-button-easing),
+    color var(--uxms-component-icon-button-duration) var(--uxms-component-icon-button-easing);
+}
+.uxms-icon-button[data-size="sm"] {
+  --_size: var(--uxms-component-icon-button-size-sm);
+  --_icon: var(--uxms-component-icon-button-icon-size-sm);
+}
+.uxms-icon-button[data-size="lg"] {
+  --_size: var(--uxms-component-icon-button-size-lg);
+  --_icon: var(--uxms-component-icon-button-icon-size-lg);
+}
+.uxms-icon-button[data-appearance="outline"] {
+  --_bg: transparent;
+  --_bg-hover: var(--uxms-component-icon-button-tone-subtle);
+  --_bg-active: var(--uxms-component-icon-button-tone-subtle);
+  --_fg: var(--uxms-component-icon-button-tone-text);
+  --_border: var(--uxms-component-icon-button-tone-border);
+}
+.uxms-icon-button[data-appearance="ghost"] {
+  --_bg: transparent;
+  --_bg-hover: var(--uxms-component-icon-button-tone-subtle);
+  --_bg-active: var(--uxms-component-icon-button-tone-subtle);
+  --_fg: var(--uxms-component-icon-button-tone-text);
+  --_border: transparent;
+}
+.uxms-icon-button[data-selected] {
+  --_bg: var(--uxms-component-icon-button-tone-bg-active);
+  --_fg: var(--uxms-component-icon-button-tone-fg);
+  --_border: var(--uxms-component-icon-button-tone-bg-active);
+}
+.uxms-icon-button[data-selected]:is([data-appearance="outline"], [data-appearance="ghost"]) {
+  --_bg: var(--uxms-component-icon-button-tone-subtle);
+  --_fg: var(--uxms-component-icon-button-tone-text);
+  --_border: var(--uxms-component-icon-button-tone-border);
+}
+.uxms-icon-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_bg-hover);
+}
+.uxms-icon-button[data-appearance="solid"]:hover:not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--_bg-hover);
+}
+.uxms-icon-button:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_bg-active);
+}
+.uxms-icon-button:focus-visible {
+  outline: var(--uxms-component-icon-button-focus-ring-width) solid var(--uxms-component-icon-button-focus-ring-color);
+  outline-offset: var(--uxms-component-icon-button-focus-offset);
+}
+.uxms-icon-button:disabled {
+  opacity: var(--uxms-component-icon-button-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+.uxms-icon-button[data-loading] {
+  cursor: progress;
+}
+.uxms-icon-button__spinner {
+  box-sizing: border-box;
+  inline-size: 1em;
+  block-size: 1em;
+  border: var(--uxms-semantic-border-width-strong) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--uxms-radius-pill);
+  animation: uxms-icon-button-spin calc(var(--uxms-semantic-motion-duration-base) * 4) linear infinite;
+}
+@keyframes uxms-icon-button-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (forced-colors: active) {
+  .uxms-icon-button {
+    border-color: ButtonText;
+  }
+  .uxms-icon-button[data-selected] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .uxms-icon-button[data-selected]:focus-visible {
+    outline-color: CanvasText;
+  }
+  /* Keep the spinner's gap so it still reads as "busy" when colours are forced. */
+  .uxms-icon-button__spinner {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    border-inline-end-color: transparent;
+  }
+}
+
+/* Reduced motion ------------------------------------------------------------
+ * Studio scopes set data-uxms-motion; without a scope the operating-system preference applies. */
+[data-uxms-motion="reduce"] :is(.uxms-textarea__field, .uxms-radio__input, .uxms-switch__track, .uxms-switch__thumb, .uxms-number-input__control, .uxms-number-input__frame, .uxms-number-input__step, .uxms-file-upload__dropzone, .uxms-file-upload__button, .uxms-icon-button) {
+  transition: none !important;
+}
+[data-uxms-motion="reduce"] .uxms-icon-button__spinner {
+  animation: none;
+  border-inline-end-color: currentColor;
+  border-block-end-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.uxms-textarea__field, .uxms-radio__input, .uxms-switch__track, .uxms-switch__thumb, .uxms-number-input__control, .uxms-number-input__frame, .uxms-number-input__step, .uxms-file-upload__dropzone, .uxms-file-upload__button, .uxms-icon-button):not([data-uxms-motion="no-preference"] *) {
+    transition: none !important;
+  }
+  .uxms-icon-button__spinner:not([data-uxms-motion="no-preference"] *) {
+    animation: none;
+    border-inline-end-color: currentColor;
+    border-block-end-color: transparent;
+  }
+}
+
+/* Field roots keep label, help and messages packed together when a grid cell is taller than the field. */
+:is(.uxms-textarea, .uxms-radio, .uxms-radio-group, .uxms-switch, .uxms-slider, .uxms-number-input, .uxms-file-upload) {
+  align-content: start;
+}

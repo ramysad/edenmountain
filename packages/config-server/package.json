@@ -1,0 +1,23 @@
+{
+  "name": "@uxms/config-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local, dependency-free configuration and release server that stores Studio data as Git-friendly JSON files.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "uxms-config-server": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC",
+  "dependencies": {}
+}

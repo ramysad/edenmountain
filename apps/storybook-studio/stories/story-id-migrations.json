@@ -1,0 +1,754 @@
+{
+  "studio-2-primitives-accordion--faq": {
+    "storyId": "studio-2-primitives-accordion--playground",
+    "scenario": "faq"
+  },
+  "studio-2-primitives-avatar--examples": {
+    "storyId": "studio-2-primitives-avatar--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-badge--variants": {
+    "storyId": "studio-2-primitives-badge--playground",
+    "scenario": "variants"
+  },
+  "studio-2-primitives-breadcrumb--pageheader": {
+    "storyId": "studio-2-primitives-breadcrumb--playground",
+    "scenario": "page-header"
+  },
+  "studio-2-primitives-cluster--compositions": {
+    "storyId": "studio-2-primitives-cluster--playground",
+    "scenario": "compositions"
+  },
+  "studio-2-primitives-codeblock--variants": {
+    "storyId": "studio-2-primitives-codeblock--playground",
+    "scenario": "variants"
+  },
+  "studio-2-primitives-container--widths": {
+    "storyId": "studio-2-primitives-container--playground",
+    "scenario": "widths"
+  },
+  "studio-2-primitives-context-menu--filelistregion": {
+    "storyId": "studio-2-primitives-context-menu--playground",
+    "scenario": "file-list"
+  },
+  "studio-2-primitives-descriptionlist--layouts": {
+    "storyId": "studio-2-primitives-descriptionlist--playground",
+    "scenario": "layouts"
+  },
+  "studio-2-primitives-disclosure--examples": {
+    "storyId": "studio-2-primitives-disclosure--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-divider--examples": {
+    "storyId": "studio-2-primitives-divider--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-dropdown-menu--moreactions": {
+    "storyId": "studio-2-primitives-dropdown-menu--playground",
+    "scenario": "more-actions"
+  },
+  "studio-2-primitives-dropdown-menu--appearances": {
+    "storyId": "studio-2-primitives-dropdown-menu--playground",
+    "scenario": "appearances"
+  },
+  "studio-2-primitives-file-upload--states": {
+    "storyId": "studio-2-primitives-file-upload--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-grid--responsivetiles": {
+    "storyId": "studio-2-primitives-grid--playground",
+    "scenario": "responsive-tiles"
+  },
+  "studio-2-primitives-helper-text--states": {
+    "storyId": "studio-2-primitives-helper-text--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-icon-button--states": {
+    "storyId": "studio-2-primitives-icon-button--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-icon-button--toolbar": {
+    "storyId": "studio-2-primitives-icon-button--playground",
+    "scenario": "toolbar"
+  },
+  "studio-2-primitives-inline--compositions": {
+    "storyId": "studio-2-primitives-inline--playground",
+    "scenario": "compositions"
+  },
+  "studio-2-primitives-keyvaluerow--examples": {
+    "storyId": "studio-2-primitives-keyvaluerow--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-label--states": {
+    "storyId": "studio-2-primitives-label--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-label--composedfield": {
+    "storyId": "studio-2-primitives-label--playground",
+    "scenario": "composed-field"
+  },
+  "studio-2-primitives-link--states": {
+    "storyId": "studio-2-primitives-link--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-list--examples": {
+    "storyId": "studio-2-primitives-list--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-listitem--states": {
+    "storyId": "studio-2-primitives-listitem--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-menu--examples": {
+    "storyId": "studio-2-primitives-menu--playground",
+    "scenario": "examples"
+  },
+  "studio-2-primitives-navigation-item--sidebar": {
+    "storyId": "studio-2-primitives-navigation-item--playground",
+    "scenario": "sidebar"
+  },
+  "studio-2-primitives-number-input--states": {
+    "storyId": "studio-2-primitives-number-input--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-number-input--sizes": {
+    "storyId": "studio-2-primitives-number-input--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-pagination--underatable": {
+    "storyId": "studio-2-primitives-pagination--playground",
+    "scenario": "under-a-table"
+  },
+  "studio-2-primitives-pagination--variants": {
+    "storyId": "studio-2-primitives-pagination--playground",
+    "scenario": "variants"
+  },
+  "studio-2-primitives-popover--open": {
+    "storyId": "studio-2-primitives-popover--playground",
+    "scenario": "open"
+  },
+  "studio-2-primitives-progressbar--states": {
+    "storyId": "studio-2-primitives-progressbar--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-progress-stepper--checkout": {
+    "storyId": "studio-2-primitives-progress-stepper--playground",
+    "scenario": "checkout"
+  },
+  "studio-2-primitives-radio--states": {
+    "storyId": "studio-2-primitives-radio--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-radio--sizes": {
+    "storyId": "studio-2-primitives-radio--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-radio-group--states": {
+    "storyId": "studio-2-primitives-radio-group--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-radio-group--horizontal": {
+    "storyId": "studio-2-primitives-radio-group--playground",
+    "scenario": "horizontal"
+  },
+  "studio-2-primitives-skeleton--shapes": {
+    "storyId": "studio-2-primitives-skeleton--playground",
+    "scenario": "shapes"
+  },
+  "studio-2-primitives-slider--states": {
+    "storyId": "studio-2-primitives-slider--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-slider--sizes": {
+    "storyId": "studio-2-primitives-slider--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-sort-control--filelist": {
+    "storyId": "studio-2-primitives-sort-control--playground",
+    "scenario": "file-list"
+  },
+  "studio-2-primitives-spacer--scale": {
+    "storyId": "studio-2-primitives-spacer--playground",
+    "scenario": "scale"
+  },
+  "studio-2-primitives-spinner--states": {
+    "storyId": "studio-2-primitives-spinner--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-stack--compositions": {
+    "storyId": "studio-2-primitives-stack--playground",
+    "scenario": "compositions"
+  },
+  "studio-2-primitives-switch--states": {
+    "storyId": "studio-2-primitives-switch--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-switch--sizes": {
+    "storyId": "studio-2-primitives-switch--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-table--variants": {
+    "storyId": "studio-2-primitives-table--playground",
+    "scenario": "variants"
+  },
+  "studio-2-primitives-tag--states": {
+    "storyId": "studio-2-primitives-tag--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-textarea--states": {
+    "storyId": "studio-2-primitives-textarea--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-textarea--charactercount": {
+    "storyId": "studio-2-primitives-textarea--playground",
+    "scenario": "character-count-and-auto-resize"
+  },
+  "studio-2-primitives-textarea--sizes": {
+    "storyId": "studio-2-primitives-textarea--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-toast--statuses": {
+    "storyId": "studio-2-primitives-toast--playground",
+    "scenario": "statuses"
+  },
+  "studio-2-primitives-toast--demo": {
+    "storyId": "studio-2-primitives-toast--playground",
+    "scenario": "demo"
+  },
+  "studio-2-primitives-tooltip--toolbar": {
+    "storyId": "studio-2-primitives-tooltip--playground",
+    "scenario": "toolbar"
+  },
+  "studio-2-primitives-tooltip--placements": {
+    "storyId": "studio-2-primitives-tooltip--playground",
+    "scenario": "placements"
+  },
+  "studio-2-primitives-validation-message--states": {
+    "storyId": "studio-2-primitives-validation-message--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-visuallyhidden--patterns": {
+    "storyId": "studio-2-primitives-visuallyhidden--playground",
+    "scenario": "patterns"
+  },
+  "studio-3-composites-alert--statuses": {
+    "storyId": "studio-3-composites-alert--playground",
+    "scenario": "statuses"
+  },
+  "studio-3-composites-alert--incontext": {
+    "storyId": "studio-3-composites-alert--playground",
+    "scenario": "in-context"
+  },
+  "studio-3-composites-autocomplete--asyncusers": {
+    "storyId": "studio-3-composites-autocomplete--playground",
+    "scenario": "async-user-search"
+  },
+  "studio-3-composites-autocomplete--states": {
+    "storyId": "studio-3-composites-autocomplete--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-avatargroup--examples": {
+    "storyId": "studio-3-composites-avatargroup--playground",
+    "scenario": "examples"
+  },
+  "studio-3-composites-banner--overpageheader": {
+    "storyId": "studio-3-composites-banner--playground",
+    "scenario": "over-a-page-header"
+  },
+  "studio-3-composites-banner--statuses": {
+    "storyId": "studio-3-composites-banner--playground",
+    "scenario": "statuses"
+  },
+  "studio-3-composites-bulk-action-bar--workflow": {
+    "storyId": "studio-3-composites-bulk-action-bar--playground",
+    "scenario": "selection-workflow"
+  },
+  "studio-3-composites-bulk-action-bar--tabletoolbar": {
+    "storyId": "studio-3-composites-bulk-action-bar--playground",
+    "scenario": "table-toolbar"
+  },
+  "studio-3-composites-button-group--variants": {
+    "storyId": "studio-3-composites-button-group--playground",
+    "scenario": "variants"
+  },
+  "studio-3-composites-combobox--countrypickerspecimen": {
+    "storyId": "studio-3-composites-combobox--playground",
+    "scenario": "country-picker"
+  },
+  "studio-3-composites-combobox--states": {
+    "storyId": "studio-3-composites-combobox--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-combobox--sizes": {
+    "storyId": "studio-3-composites-combobox--playground",
+    "scenario": "sizes"
+  },
+  "studio-3-composites-emptystate--inprojectlist": {
+    "storyId": "studio-3-composites-emptystate--playground",
+    "scenario": "in-a-project-list"
+  },
+  "studio-3-composites-emptystate--sizesandalignment": {
+    "storyId": "studio-3-composites-emptystate--playground",
+    "scenario": "sizes-and-alignment"
+  },
+  "studio-3-composites-emptytablestate--insideatable": {
+    "storyId": "studio-3-composites-emptytablestate--playground",
+    "scenario": "inside-a-table"
+  },
+  "studio-3-composites-emptytablestate--reasons": {
+    "storyId": "studio-3-composites-emptytablestate--playground",
+    "scenario": "reasons"
+  },
+  "studio-3-composites-errorstate--withdetails": {
+    "storyId": "studio-3-composites-errorstate--playground",
+    "scenario": "with-technical-details"
+  },
+  "studio-3-composites-form-field--wrappingcontrols": {
+    "storyId": "studio-3-composites-form-field--playground",
+    "scenario": "wrapping-controls"
+  },
+  "studio-3-composites-form-field--states": {
+    "storyId": "studio-3-composites-form-field--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-multi-select--limitandbulk": {
+    "storyId": "studio-3-composites-multi-select--playground",
+    "scenario": "limit-select-all-and-clear"
+  },
+  "studio-3-composites-multi-select--states": {
+    "storyId": "studio-3-composites-multi-select--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-multi-select--sizes": {
+    "storyId": "studio-3-composites-multi-select--playground",
+    "scenario": "sizes"
+  },
+  "studio-3-composites-saved-view-selector--states": {
+    "storyId": "studio-3-composites-saved-view-selector--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-saved-view-selector--tabletoolbar": {
+    "storyId": "studio-3-composites-saved-view-selector--playground",
+    "scenario": "table-toolbar"
+  },
+  "studio-3-composites-search-input--states": {
+    "storyId": "studio-3-composites-search-input--playground",
+    "scenario": "states"
+  },
+  "studio-3-composites-search-input--sizes": {
+    "storyId": "studio-3-composites-search-input--playground",
+    "scenario": "sizes"
+  },
+  "studio-3-composites-search-input--filterformspecimen": {
+    "storyId": "studio-3-composites-search-input--playground",
+    "scenario": "filter-form"
+  },
+  "studio-3-composites-segmented-control--variants": {
+    "storyId": "studio-3-composites-segmented-control--playground",
+    "scenario": "variants"
+  },
+  "studio-3-composites-segmented-control--sizesandwidth": {
+    "storyId": "studio-3-composites-segmented-control--playground",
+    "scenario": "sizes-and-full-width"
+  },
+  "studio-3-composites-stat--dashboardrow": {
+    "storyId": "studio-3-composites-stat--playground",
+    "scenario": "dashboard-row"
+  },
+  "studio-3-composites-successconfirmation--postsubmitflow": {
+    "storyId": "studio-3-composites-successconfirmation--playground",
+    "scenario": "after-submitting-a-form"
+  },
+  "studio-3-composites-successconfirmation--confirmationpage": {
+    "storyId": "studio-3-composites-successconfirmation--playground",
+    "scenario": "confirmation-page"
+  },
+  "studio-3-composites-tag-input--emailrecipients": {
+    "storyId": "studio-3-composites-tag-input--playground",
+    "scenario": "email-recipients"
+  },
+  "studio-3-composites-tag-input--states": {
+    "storyId": "studio-3-composites-tag-input--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-button--appearances": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "appearances"
+  },
+  "studio-2-primitives-button--sizes-and-padding": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "sizes-and-padding"
+  },
+  "studio-2-primitives-button--tones": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "tones"
+  },
+  "studio-2-primitives-button--icons": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "icons"
+  },
+  "studio-2-primitives-button--states": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-button--long-label-and-rtl": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "long-label-and-rtl"
+  },
+  "studio-2-primitives-button--icon-only": {
+    "storyId": "studio-2-primitives-button--playground",
+    "scenario": "icon-only"
+  },
+  "studio-2-primitives-input--states": {
+    "storyId": "studio-2-primitives-input--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-input--sizes": {
+    "storyId": "studio-2-primitives-input--playground",
+    "scenario": "sizes"
+  },
+  "studio-2-primitives-input--directional-values": {
+    "storyId": "studio-2-primitives-input--playground",
+    "scenario": "directional-values-in-rtl"
+  },
+  "studio-2-primitives-card--recipes": {
+    "storyId": "studio-2-primitives-card--playground",
+    "scenario": "recipes"
+  },
+  "studio-2-primitives-card--overlay-opacity": {
+    "storyId": "studio-2-primitives-card--playground",
+    "scenario": "overlay-opacity-steps"
+  },
+  "studio-2-primitives-card--motion-and-states": {
+    "storyId": "studio-2-primitives-card--playground",
+    "scenario": "motion-and-states"
+  },
+  "studio-2-primitives-checkbox--states": {
+    "storyId": "studio-2-primitives-checkbox--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-select--states": {
+    "storyId": "studio-2-primitives-select--playground",
+    "scenario": "states"
+  },
+  "studio-2-primitives-tabs--variants": {
+    "storyId": "studio-2-primitives-tabs--playground",
+    "scenario": "variants"
+  },
+  "studio-4-complex-components-calendar--locales": {
+    "storyId": "studio-4-complex-components-calendar--playground",
+    "scenario": "locales"
+  },
+  "studio-4-complex-components-calendar--range": {
+    "storyId": "studio-4-complex-components-calendar--playground",
+    "scenario": "range-selection"
+  },
+  "studio-4-complex-components-data-table--empty": {
+    "storyId": "studio-4-complex-components-data-table--playground",
+    "scenario": "empty"
+  },
+  "studio-4-complex-components-data-table--selection-pagination-actions": {
+    "storyId": "studio-4-complex-components-data-table--playground",
+    "scenario": "selection-pagination-and-row-actions"
+  },
+  "studio-4-complex-components-data-table--states-and-density": {
+    "storyId": "studio-4-complex-components-data-table--playground",
+    "scenario": "loading-empty-and-density"
+  },
+  "studio-2-primitives-breadcrumb--page-header": {
+    "storyId": "studio-2-primitives-breadcrumb--playground",
+    "scenario": "page-header"
+  },
+  "studio-2-primitives-context-menu--file-list-region": {
+    "storyId": "studio-2-primitives-context-menu--playground",
+    "scenario": "file-list"
+  },
+  "studio-2-primitives-dropdown-menu--more-actions": {
+    "storyId": "studio-2-primitives-dropdown-menu--playground",
+    "scenario": "more-actions"
+  },
+  "studio-2-primitives-grid--responsive-tiles": {
+    "storyId": "studio-2-primitives-grid--playground",
+    "scenario": "responsive-tiles"
+  },
+  "studio-2-primitives-label--composed-field": {
+    "storyId": "studio-2-primitives-label--playground",
+    "scenario": "composed-field"
+  },
+  "studio-2-primitives-pagination--under-a-table": {
+    "storyId": "studio-2-primitives-pagination--playground",
+    "scenario": "under-a-table"
+  },
+  "studio-2-primitives-sort-control--file-list": {
+    "storyId": "studio-2-primitives-sort-control--playground",
+    "scenario": "file-list"
+  },
+  "studio-2-primitives-textarea--character-count": {
+    "storyId": "studio-2-primitives-textarea--playground",
+    "scenario": "character-count-and-auto-resize"
+  },
+  "studio-3-composites-alert--in-context": {
+    "storyId": "studio-3-composites-alert--playground",
+    "scenario": "in-context"
+  },
+  "studio-3-composites-autocomplete--async-users": {
+    "storyId": "studio-3-composites-autocomplete--playground",
+    "scenario": "async-user-search"
+  },
+  "studio-3-composites-banner--over-page-header": {
+    "storyId": "studio-3-composites-banner--playground",
+    "scenario": "over-a-page-header"
+  },
+  "studio-3-composites-bulk-action-bar--table-toolbar": {
+    "storyId": "studio-3-composites-bulk-action-bar--playground",
+    "scenario": "table-toolbar"
+  },
+  "studio-3-composites-combobox--country-picker-specimen": {
+    "storyId": "studio-3-composites-combobox--playground",
+    "scenario": "country-picker"
+  },
+  "studio-3-composites-emptystate--in-project-list": {
+    "storyId": "studio-3-composites-emptystate--playground",
+    "scenario": "in-a-project-list"
+  },
+  "studio-3-composites-emptystate--sizes-and-alignment": {
+    "storyId": "studio-3-composites-emptystate--playground",
+    "scenario": "sizes-and-alignment"
+  },
+  "studio-3-composites-emptytablestate--inside-a-table": {
+    "storyId": "studio-3-composites-emptytablestate--playground",
+    "scenario": "inside-a-table"
+  },
+  "studio-3-composites-errorstate--with-details": {
+    "storyId": "studio-3-composites-errorstate--playground",
+    "scenario": "with-technical-details"
+  },
+  "studio-3-composites-form-field--wrapping-controls": {
+    "storyId": "studio-3-composites-form-field--playground",
+    "scenario": "wrapping-controls"
+  },
+  "studio-3-composites-multi-select--limit-and-bulk": {
+    "storyId": "studio-3-composites-multi-select--playground",
+    "scenario": "limit-select-all-and-clear"
+  },
+  "studio-3-composites-saved-view-selector--table-toolbar": {
+    "storyId": "studio-3-composites-saved-view-selector--playground",
+    "scenario": "table-toolbar"
+  },
+  "studio-3-composites-search-input--filter-form-specimen": {
+    "storyId": "studio-3-composites-search-input--playground",
+    "scenario": "filter-form"
+  },
+  "studio-3-composites-segmented-control--sizes-and-width": {
+    "storyId": "studio-3-composites-segmented-control--playground",
+    "scenario": "sizes-and-full-width"
+  },
+  "studio-3-composites-stat--dashboard-row": {
+    "storyId": "studio-3-composites-stat--playground",
+    "scenario": "dashboard-row"
+  },
+  "studio-3-composites-successconfirmation--post-submit-flow": {
+    "storyId": "studio-3-composites-successconfirmation--playground",
+    "scenario": "after-submitting-a-form"
+  },
+  "studio-3-composites-successconfirmation--confirmation-page": {
+    "storyId": "studio-3-composites-successconfirmation--playground",
+    "scenario": "confirmation-page"
+  },
+  "studio-3-composites-tag-input--email-recipients": {
+    "storyId": "studio-3-composites-tag-input--playground",
+    "scenario": "email-recipients"
+  },
+  "studio-4-complex-components-action-panel--inspector-beside-list": {
+    "storyId": "studio-4-complex-components-action-panel--playground",
+    "scenario": "inspector-beside-a-list"
+  },
+  "studio-4-complex-components-activity-feed--team-activity": {
+    "storyId": "studio-4-complex-components-activity-feed--playground",
+    "scenario": "team-activity-with-load-more"
+  },
+  "studio-4-complex-components-command-palette--open": {
+    "storyId": "studio-4-complex-components-command-palette--playground",
+    "scenario": "open-with-ctrl-k"
+  },
+  "studio-4-complex-components-confirm-dialog--delete-project": {
+    "storyId": "studio-4-complex-components-confirm-dialog--playground",
+    "scenario": "delete-project-open"
+  },
+  "studio-4-complex-components-confirm-dialog--accent-confirmation": {
+    "storyId": "studio-4-complex-components-confirm-dialog--playground",
+    "scenario": "non-destructive"
+  },
+  "studio-4-complex-components-create-and-edit-form--create-project": {
+    "storyId": "studio-4-complex-components-create-and-edit-form--playground",
+    "scenario": "create-project"
+  },
+  "studio-4-complex-components-create-and-edit-form--edit-project": {
+    "storyId": "studio-4-complex-components-create-and-edit-form--playground",
+    "scenario": "edit-project"
+  },
+  "studio-4-complex-components-create-and-edit-form--error-summary": {
+    "storyId": "studio-4-complex-components-create-and-edit-form--playground",
+    "scenario": "error-summary"
+  },
+  "studio-4-complex-components-create-and-edit-form--custom-fields": {
+    "storyId": "studio-4-complex-components-create-and-edit-form--playground",
+    "scenario": "custom-fields"
+  },
+  "studio-4-complex-components-date-picker--booking": {
+    "storyId": "studio-4-complex-components-date-picker--playground",
+    "scenario": "booking-with-min-max"
+  },
+  "studio-4-complex-components-date-picker--states": {
+    "storyId": "studio-4-complex-components-date-picker--playground",
+    "scenario": "states"
+  },
+  "studio-4-complex-components-date-range-picker--report": {
+    "storyId": "studio-4-complex-components-date-range-picker--playground",
+    "scenario": "report-with-presets"
+  },
+  "studio-4-complex-components-date-range-picker--apply-cancel": {
+    "storyId": "studio-4-complex-components-date-range-picker--playground",
+    "scenario": "apply-and-cancel"
+  },
+  "studio-4-complex-components-date-range-picker--states": {
+    "storyId": "studio-4-complex-components-date-range-picker--playground",
+    "scenario": "states"
+  },
+  "studio-4-complex-components-drawer--filters": {
+    "storyId": "studio-4-complex-components-drawer--playground",
+    "scenario": "filters-open"
+  },
+  "studio-4-complex-components-drawer--details": {
+    "storyId": "studio-4-complex-components-drawer--playground",
+    "scenario": "details-drawer"
+  },
+  "studio-4-complex-components-filter-bar--connected-results": {
+    "storyId": "studio-4-complex-components-filter-bar--playground",
+    "scenario": "filtering-a-list"
+  },
+  "studio-4-complex-components-filter-bar--narrow-width": {
+    "storyId": "studio-4-complex-components-filter-bar--playground",
+    "scenario": "narrow-width"
+  },
+  "studio-4-complex-components-page-header--project-header": {
+    "storyId": "studio-4-complex-components-page-header--playground",
+    "scenario": "project-header"
+  },
+  "studio-4-complex-components-settings-section--account-settings-page": {
+    "storyId": "studio-4-complex-components-settings-section--playground",
+    "scenario": "account-settings-page"
+  },
+  "studio-4-complex-components-settings-section--narrow": {
+    "storyId": "studio-4-complex-components-settings-section--playground",
+    "scenario": "narrow-container"
+  },
+  "studio-4-complex-components-side-navigation--saas-workspace": {
+    "storyId": "studio-4-complex-components-side-navigation--playground",
+    "scenario": "saas-workspace"
+  },
+  "studio-4-complex-components-side-navigation--collapsed-rail": {
+    "storyId": "studio-4-complex-components-side-navigation--playground",
+    "scenario": "collapsed-rail"
+  },
+  "studio-4-complex-components-table-with-filters--projects-with-views": {
+    "storyId": "studio-4-complex-components-table-with-filters--playground",
+    "scenario": "projects-with-saved-views-and-bulk-actions"
+  },
+  "studio-4-complex-components-table-with-filters--no-results": {
+    "storyId": "studio-4-complex-components-table-with-filters--playground",
+    "scenario": "no-results"
+  },
+  "studio-4-complex-components-timeline--incident": {
+    "storyId": "studio-4-complex-components-timeline--playground",
+    "scenario": "incident-and-deployment"
+  },
+  "studio-4-complex-components-toolbar--editor-toolbar": {
+    "storyId": "studio-4-complex-components-toolbar--playground",
+    "scenario": "editor-toolbar"
+  },
+  "studio-4-complex-components-toolbar--vertical": {
+    "storyId": "studio-4-complex-components-toolbar--playground",
+    "scenario": "vertical"
+  },
+  "studio-4-complex-components-top-bar--desktop": {
+    "storyId": "studio-4-complex-components-top-bar--playground",
+    "scenario": "desktop"
+  },
+  "studio-4-complex-components-top-bar--narrow": {
+    "storyId": "studio-4-complex-components-top-bar--playground",
+    "scenario": "narrow-width"
+  },
+  "studio-4-complex-components-top-bar--custom-actions": {
+    "storyId": "studio-4-complex-components-top-bar--playground",
+    "scenario": "custom-actions"
+  },
+  "studio-4-complex-components-wizard--onboarding": {
+    "storyId": "studio-4-complex-components-wizard--playground",
+    "scenario": "onboarding"
+  },
+  "studio-4-complex-components-wizard--review-step": {
+    "storyId": "studio-4-complex-components-wizard--playground",
+    "scenario": "review-step"
+  },
+  "studio-6-templates-app-shell--regions": {
+    "storyId": "studio-6-templates-app-shell--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-app-shell--example": {
+    "storyId": "studio-6-templates-app-shell--playground",
+    "scenario": "example"
+  },
+  "studio-6-templates-app-shell--compact-navigation": {
+    "storyId": "studio-6-templates-app-shell--playground",
+    "scenario": "compact-navigation-drawer"
+  },
+  "studio-6-templates-auth-layout--regions": {
+    "storyId": "studio-6-templates-auth-layout--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-auth-layout--example": {
+    "storyId": "studio-6-templates-auth-layout--playground",
+    "scenario": "example-split-sign-in"
+  },
+  "studio-6-templates-auth-layout--sign-up": {
+    "storyId": "studio-6-templates-auth-layout--playground",
+    "scenario": "sign-up-decorative-panel"
+  },
+  "studio-6-templates-dashboard-layout--regions": {
+    "storyId": "studio-6-templates-dashboard-layout--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-dashboard-layout--example": {
+    "storyId": "studio-6-templates-dashboard-layout--playground",
+    "scenario": "example"
+  },
+  "studio-6-templates-detail-layout--regions": {
+    "storyId": "studio-6-templates-detail-layout--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-detail-layout--example": {
+    "storyId": "studio-6-templates-detail-layout--playground",
+    "scenario": "example"
+  },
+  "studio-6-templates-form-layout--regions": {
+    "storyId": "studio-6-templates-form-layout--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-form-layout--example": {
+    "storyId": "studio-6-templates-form-layout--playground",
+    "scenario": "example"
+  },
+  "studio-6-templates-marketing-layout--regions": {
+    "storyId": "studio-6-templates-marketing-layout--playground",
+    "scenario": "regions"
+  },
+  "studio-6-templates-marketing-layout--example": {
+    "storyId": "studio-6-templates-marketing-layout--playground",
+    "scenario": "example"
+  },
+  "studio-6-templates-marketing-section--tones": {
+    "storyId": "studio-6-templates-marketing-section--playground",
+    "scenario": "tones"
+  }
+}

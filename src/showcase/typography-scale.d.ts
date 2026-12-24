@@ -1,0 +1,1 @@
+export function scaleRatioLabel(ratio: string | number): string;

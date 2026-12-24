@@ -1,0 +1,26 @@
+// File: .codexrules
+
+# Project Guidelines: Solid Design System (Lit + Style Dictionary)
+
+## 1. Stack & Architecture Standards
+- **Framework:** Lit (`LitElement`) via ES modules using native Shadow DOM.
+- **Tokens:** Style Dictionary (`sd.config.json`) compiled to CSS custom properties (`build/css/variables.css`).
+- **Tooling:** Storybook v8 (Web Components runner) with custom viewports and global context traits.
+- **Styling:** Pure CSS inside Lit `css` tagged templates consuming `var(--token-name)`.
+- **Component Rules:**
+  - Component Padding: Strictly consume `--component-padding-text-*` and `--component-padding-icon-*` semantic variables.
+  - Optical Balance: Apply asymmetrical inline padding (`padding-inline-start` / `padding-inline-end`) when conditional icons are rendered.
+  - Icons: Use `<solid-icon>` child elements mapped dynamically (`sm` | `md` | `lg`) based on parent size attributes.
+  - Imports: Do NOT import `@storybook/test` without version verification.
+
+## 2. Hard Token & Context Boundaries (Strict Cost Control)
+- **Direct Scope Only:** Read or edit ONLY files explicitly attached with `@` in the user prompt. DO NOT scan directory trees or unreferenced sibling files.
+- **Disable Automated Tooling:** NEVER automatically run CLI tools, build commands, or analyzers (`npm run build`, `npx cem analyze`, `npx storybook build`) unless directly commanded in the prompt.
+- **Single Execution Turn:** Fulfill prompts in one direct completion. Do NOT trigger recursive sub-agent loops or multi-turn background chains.
+- **Output Budget:** Keep outputs concise (max 800 tokens). For edits under 50 lines, output targeted inline diffs rather than re-printing whole files.
+- **Cost Estimation:** Append an estimated completion line to every major response (e.g., `Estimated completion: ~350 tokens`).
+
+## 3. Plan-First Protocol
+- **Plan Before Code:** For multi-step tasks, architectural updates, or new components, output a step-by-step implementation plan FIRST.
+- **Explicit Approval Pause:** Stop and wait for user confirmation before editing, creating, or deleting any workspace files.
+- **Diff Preview:** Detail target file paths and logic changes inside the plan before execution.

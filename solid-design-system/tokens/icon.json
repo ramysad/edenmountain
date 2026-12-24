@@ -1,0 +1,9 @@
+{
+  "icon": {
+    "size": {
+      "sm": { "value": "16px", "type": "dimension" },
+      "md": { "value": "20px", "type": "dimension" },
+      "lg": { "value": "24px", "type": "dimension" }
+    }
+  }
+}

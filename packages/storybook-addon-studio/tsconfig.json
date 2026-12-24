@@ -1,0 +1,49 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "jsx": "react"
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "src/**/*.json"
+  ],
+  "references": [
+    {
+      "path": "../token-registry"
+    },
+    {
+      "path": "../token-resolver"
+    },
+    {
+      "path": "../property-registry"
+    },
+    {
+      "path": "../component-registry"
+    },
+    {
+      "path": "../recipe-engine"
+    },
+    {
+      "path": "../icon-engine"
+    },
+    {
+      "path": "../validation-engine"
+    },
+    {
+      "path": "../configuration-compiler"
+    },
+    {
+      "path": "../design-system-profiles"
+    },
+    {
+      "path": "../typography-engine"
+    },
+    {
+      "path": "../components-react"
+    }
+  ]
+}

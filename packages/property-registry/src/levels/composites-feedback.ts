@@ -1,0 +1,20 @@
+import type { PropertyDefinition } from "../index.js";
+import { seg } from "../options.js";
+
+/** Properties first introduced by this family. Reuse existing properties wherever possible. */
+export const COMPOSITES_FEEDBACK_PROPERTIES: readonly PropertyDefinition[] = [
+  { id: "alertStatus", kind: "enum", control: "segmented", group: "state", affects: "token", label: "Message status", description: "Severity of the message: sets the icon, the status colours and a visually hidden status word, so meaning never relies on colour alone.", options: seg("info", "success", "warning", "error") },
+  { id: "alertVariant", kind: "enum", control: "segmented", group: "appearance", affects: "token", label: "Message style", description: "Tinted (subtle), outlined, or solid status fill.", options: seg("subtle", "outline", "solid") },
+  { id: "live", kind: "boolean", control: "toggle", group: "accessibility", affects: "accessibility", label: "Announce", description: "Announce the message when it appears: errors interrupt (role=\"alert\"), anything else waits politely (role=\"status\"). Leave off for content already present on page load." },
+  { id: "sticky", kind: "boolean", control: "toggle", group: "layout", affects: "structure", label: "Sticky", description: "Stay pinned to the top of the scroll container (sticky layer) while the page scrolls." },
+  { id: "autoFocus", kind: "boolean", control: "toggle", group: "accessibility", affects: "accessibility", label: "Focus heading on show", description: "Move keyboard focus to the heading when it appears (e.g. after a form submits) so the outcome is read out and Tab continues from there." },
+  { id: "details", kind: "text", control: "text", maxLength: 2000, group: "content", affects: "content", label: "Technical details", description: "Error code or log excerpt, collapsed in a native <details> section with a copy button." },
+  { id: "statValue", kind: "text", control: "text", maxLength: 40, group: "content", affects: "content", label: "Value", description: "The metric, already formatted for the locale (e.g. 12,480)." },
+  { id: "statUnit", kind: "text", control: "text", maxLength: 24, group: "content", affects: "content", label: "Unit", description: "Unit after the value (e.g. ms, %, users); part of the accessible text." },
+  { id: "delta", kind: "text", control: "text", maxLength: 24, group: "content", affects: "content", label: "Change", description: "Change since the comparison period, e.g. 12.5; shown with its unit, an arrow and announced direction." },
+  { id: "trend", kind: "enum", control: "segmented", group: "state", affects: "accessibility", label: "Trend", description: "Direction of the change: an arrow plus visually hidden \"increased by\" / \"decreased by\" text. Up and down arrows never mirror in RTL.", options: seg("up", "down", "flat") },
+  { id: "invertTrend", kind: "boolean", control: "toggle", group: "behavior", affects: "token", label: "Lower is better", description: "Swap the good/bad colours for metrics where a decrease is good (errors, load time, churn)." },
+  { id: "comparison", kind: "text", control: "text", maxLength: 80, group: "content", affects: "content", label: "Comparison period", description: "What the change is measured against, e.g. \"vs last month\"." },
+  { id: "maxAvatars", kind: "step", control: "slider", min: 1, max: 10, step: 1, unit: "", group: "layout", affects: "structure", label: "Visible avatars", description: "Avatars shown before the rest collapse into a \"+N\" button (named \"and N more\") that reveals a list of the remaining names." },
+  { id: "emptyReason", kind: "enum", control: "select", group: "state", affects: "structure", label: "Empty reason", description: "Why there are no rows: nothing yet, filters exclude everything (offers Clear filters), loading failed (offers Try again) or still loading (skeleton rows).", options: [{ value: "no-data", label: "No data" }, { value: "no-results", label: "No results" }, { value: "error", label: "Error" }, { value: "loading", label: "Loading" }] },
+];

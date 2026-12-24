@@ -1,0 +1,236 @@
+/* Opt-in Eden Mountain treatment; other themes and existing compositions keep their defaults. */
+.eden-editorial {
+  --eden-ink: color-mix(in srgb, var(--uxms-brand-accent-950) 24%, #070a09);
+  --eden-surface: color-mix(in srgb, var(--uxms-brand-accent-950) 32%, #0b100e);
+  --eden-text: #edf1e9;
+  --eden-muted: #b6c3b8;
+  --eden-accent: #c7ddb7;
+  --eden-line: rgb(211 232 213 / 24%);
+  color: var(--eden-text);
+  background: var(--eden-ink);
+  color-scheme: dark;
+}
+
+.eden-editorial .uxms-card {
+  border: 1px solid var(--eden-line);
+  border-radius: 1rem;
+  background: var(--eden-surface);
+  color: var(--eden-text);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.eden-editorial .uxms-card__content {
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.eden-editorial .uxms-card__title {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.eden-editorial .uxms-card__body,
+.eden-editorial .uxms-card__eyebrow {
+  color: var(--eden-muted);
+}
+
+.eden-editorial .uxms-card__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.eden-editorial .uxms-card[data-interactive]:is(:hover, :focus-within) {
+  border-color: var(--eden-accent);
+  box-shadow: 0 0 24px rgb(143 183 126 / 8%);
+  transform: none;
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"] {
+  border-color: transparent;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgb(161 210 197 / 20%), transparent 75%),
+    linear-gradient(160deg, rgb(237 249 247 / 6%), transparent 50%),
+    color-mix(in srgb, var(--uxms-brand-accent-950) 80%, transparent);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(237 249 247 / 6%);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"]::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, rgb(237 249 247 / 28%), rgb(237 249 247 / 4%) 45%, rgb(161 210 197 / 14%));
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"][data-interactive]:is(:hover, :focus-within) {
+  border-color: transparent;
+  box-shadow: 0 24px 56px rgb(0 0 0 / 28%), inset 0 1px 0 rgb(237 249 247 / 12%);
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"] .uxms-card__media.uxms-media {
+  background: radial-gradient(ellipse at 30% 85%, rgb(161 210 197 / 15%), transparent 70%), rgb(237 249 247 / 2%);
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"] .uxms-card__cta {
+  display: inline-flex;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgb(237 249 247 / 38%);
+  border-radius: 2rem;
+  background: rgb(237 249 247 / 6%);
+  color: var(--eden-text);
+}
+
+.eden-editorial .uxms-card[data-surface="surface.glass"][data-interactive]:is(:hover, :focus-within) .uxms-card__cta {
+  border-color: rgb(237 249 247 / 65%);
+  background: rgb(237 249 247 / 12%);
+  color: var(--eden-text);
+}
+
+.eden-editorial .uxms-media {
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 30% 85%, rgb(141 163 103 / 13%), transparent 65%), var(--eden-surface);
+  color: rgb(153 184 136 / 23%);
+}
+
+.eden-editorial .uxms-card__media.uxms-media {
+  border-radius: 0;
+}
+
+.eden-editorial .uxms-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.eden-editorial .uxms-stat__value {
+  order: -1;
+  color: var(--eden-text);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.eden-editorial .uxms-stat__label,
+.eden-editorial .uxms-stat__meta {
+  color: var(--eden-muted);
+}
+
+.eden-editorial .uxms-stat__label {
+  font-weight: 400;
+}
+
+.eden-editorial .uxms-list-item {
+  color: var(--eden-muted);
+}
+
+.eden-editorial .uxms-list-item__label {
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.eden-editorial .uxms-list[data-ordered] > li::marker {
+  color: var(--eden-accent);
+}
+
+.eden-editorial .uxms-link {
+  color: var(--eden-accent);
+}
+
+.eden-editorial .uxms-social-links__link {
+  color: var(--eden-text);
+}
+
+.eden-editorial .uxms-button[data-appearance="outline"] {
+  color: var(--eden-text);
+  border-color: var(--eden-line);
+  background: transparent;
+}
+
+.eden-editorial .uxms-button[data-appearance="outline"]:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--eden-accent);
+  background: rgb(198 223 179 / 6%);
+}
+
+.eden-editorial :is(.uxms-link, .uxms-card__link, .uxms-button):focus-visible {
+  outline: 2px solid var(--eden-accent);
+  outline-offset: 4px;
+}
+
+.eden-editorial .uxms-dialog__surface {
+  border: 1px solid var(--eden-line);
+  background: var(--eden-surface);
+  color: var(--eden-text);
+}
+
+.eden-editorial :is(.uxms-dialog__description, .uxms-dialog__body) {
+  color: var(--eden-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eden-editorial .uxms-card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .eden-editorial {
+    --eden-ink: Canvas;
+    --eden-surface: Canvas;
+    --eden-text: CanvasText;
+    --eden-muted: CanvasText;
+    --eden-accent: LinkText;
+    --eden-line: CanvasText;
+    color-scheme: light dark;
+  }
+
+  .eden-editorial .uxms-media {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .eden-editorial .uxms-card[data-surface="surface.glass"],
+  .eden-editorial .uxms-card[data-surface="surface.glass"][data-interactive]:is(:hover, :focus-within) {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .eden-editorial .uxms-card[data-surface="surface.glass"]::before {
+    display: none;
+  }
+
+  .eden-editorial .uxms-card[data-surface="surface.glass"] .uxms-card__cta,
+  .eden-editorial .uxms-card[data-surface="surface.glass"][data-interactive]:is(:hover, :focus-within) .uxms-card__cta {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "@uxms/icon-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lucide, Material Symbols and Phosphor adapters over a generated licensed subset with semantic aliases.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@iconify-json/lucide": "^1.2.146"
+  }
+}

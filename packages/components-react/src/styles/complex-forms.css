@@ -1,0 +1,658 @@
+/* complex-forms: styles for this family. Every value comes from a --uxms-* custom property.
+ * Family files are appended in alphabetical order (this one precedes composites and primitives), so rules that
+ * adjust nested components use an extra class for specificity. */
+
+/* Calendar: range selection and several months (extends the core Calendar) ------------------------- */
+.uxms-calendar__nav-spacer {
+  flex: none;
+  inline-size: var(--uxms-component-calendar-cell-size);
+}
+.uxms-calendar__months {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--uxms-space-6);
+  min-inline-size: 0;
+}
+.uxms-calendar__panel {
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-calendar-gap);
+  min-inline-size: 0;
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__day {
+  position: relative;
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-in-range] {
+  background: var(--uxms-component-calendar-tone-subtle);
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-range-start] {
+  border-start-start-radius: var(--uxms-component-calendar-day-radius);
+  border-end-start-radius: var(--uxms-component-calendar-day-radius);
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-range-end] {
+  border-start-end-radius: var(--uxms-component-calendar-day-radius);
+  border-end-end-radius: var(--uxms-component-calendar-day-radius);
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid :is(td[data-range-start], td[data-range-end]) .uxms-calendar__day {
+  background: var(--uxms-component-calendar-tone-bg);
+  color: var(--uxms-component-calendar-tone-fg);
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-in-range]:not([data-range-start], [data-range-end]) .uxms-calendar__day:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--uxms-component-calendar-tone-border);
+}
+/* Hover / keyboard preview of the range before the end date is picked. */
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-preview] {
+  padding-block: 0;
+  border-block: 1px dashed var(--uxms-component-calendar-tone-border);
+}
+.uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-preview-end] {
+  padding-inline-end: 0;
+  border-inline-end: 1px dashed var(--uxms-component-calendar-tone-border);
+}
+
+/* Date picker ------------------------------------------------------------------------------------- */
+.uxms-date-picker,
+.uxms-date-range-picker {
+  min-inline-size: 0;
+}
+.uxms-date-picker {
+  --_h: var(--uxms-component-date-picker-height-md);
+  --_fs: var(--uxms-component-date-picker-font-size-md);
+  --_border: var(--uxms-component-date-picker-border-color);
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-date-picker-gap);
+  color: var(--uxms-component-date-picker-fg);
+  font-family: var(--uxms-component-date-picker-font-family);
+}
+.uxms-date-picker[data-size="sm"] {
+  --_h: var(--uxms-component-date-picker-height-sm);
+  --_fs: var(--uxms-component-date-picker-font-size-sm);
+}
+.uxms-date-picker[data-size="lg"] {
+  --_h: var(--uxms-component-date-picker-height-lg);
+  --_fs: var(--uxms-component-date-picker-font-size-lg);
+}
+.uxms-date-picker[data-status="error"] { --_border: var(--uxms-component-date-picker-status-error-border); }
+.uxms-date-picker[data-status="warning"] { --_border: var(--uxms-component-date-picker-status-warning-border); }
+.uxms-date-picker[data-status="success"] { --_border: var(--uxms-component-date-picker-status-success-border); }
+.uxms-date-picker__control {
+  position: relative;
+  inline-size: min(100%, var(--uxms-component-date-picker-width));
+  min-inline-size: 0;
+}
+.uxms-date-picker__input,
+.uxms-date-range-picker__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--_h);
+  margin: 0;
+  padding-block: 0;
+  border: var(--_border-width) solid var(--_border);
+  border-radius: var(--_corners);
+  clip-path: var(--_clip);
+  background: var(--_bg);
+  color: inherit;
+  font: inherit;
+  font-size: var(--_fs);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--_duration) var(--_easing);
+}
+.uxms-date-picker {
+  --_border-width: var(--uxms-component-date-picker-border-width);
+  --_corners: var(--uxms-component-date-picker-corners);
+  --_clip: var(--uxms-component-date-picker-clip);
+  --_bg: var(--uxms-component-date-picker-bg);
+  --_duration: var(--uxms-component-date-picker-duration);
+  --_easing: var(--uxms-component-date-picker-easing);
+}
+.uxms-date-picker__input {
+  padding-inline: var(--uxms-component-date-picker-padding-x) calc(var(--_h) + var(--uxms-space-1));
+}
+.uxms-date-picker__input::placeholder {
+  color: var(--uxms-component-date-picker-placeholder);
+  opacity: 1;
+}
+.uxms-date-picker__input:focus-visible {
+  outline: var(--uxms-component-date-picker-focus-ring-width) solid var(--uxms-component-date-picker-focus-ring-color);
+  outline-offset: var(--uxms-component-date-picker-focus-offset);
+}
+.uxms-date-picker__input[readonly] {
+  background: var(--uxms-component-date-picker-readonly-bg);
+  border-style: dashed;
+}
+.uxms-date-picker__input:disabled {
+  opacity: var(--uxms-component-date-picker-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+.uxms-date-picker .uxms-date-picker__trigger {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--uxms-space-1);
+  translate: 0 -50%;
+}
+.uxms-date-picker__popover,
+.uxms-date-range-picker__popover {
+  position: absolute;
+  z-index: var(--_popover-layer);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--_popover-gap);
+  /* Natural width (presets on one row, months side by side), capped by the viewport; content wraps below that.
+     min-content collapsed the popover to its narrowest word because the months and presets may shrink. */
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 1rem);
+  padding: var(--_popover-padding);
+  border: 1px solid var(--_popover-border);
+  border-radius: var(--_popover-corners);
+  background: color-mix(in srgb, var(--_popover-bg) 90%, transparent);
+  -webkit-backdrop-filter: blur(var(--uxms-blur-surface));
+  backdrop-filter: blur(var(--uxms-blur-surface));
+  color: var(--_popover-fg);
+  box-shadow: var(--_popover-shadow);
+  text-align: start;
+  translate: var(--_shift, 0px) 0;
+  animation: uxms-overlay-in var(--_duration) var(--_easing);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .uxms-date-picker__popover,
+  .uxms-date-range-picker__popover {
+    background: var(--_popover-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.uxms-date-picker__popover {
+  --_popover-layer: var(--uxms-component-date-picker-popover-layer);
+  --_popover-gap: var(--uxms-component-date-picker-popover-gap);
+  --_popover-padding: var(--uxms-component-date-picker-popover-padding);
+  --_popover-border: var(--uxms-component-date-picker-popover-border-color);
+  --_popover-corners: var(--uxms-component-date-picker-popover-corners);
+  --_popover-bg: var(--uxms-component-date-picker-popover-bg);
+  --_popover-fg: var(--uxms-component-date-picker-popover-fg);
+  --_popover-shadow: var(--uxms-component-date-picker-popover-shadow);
+  inset-inline-start: 0;
+}
+.uxms-date-picker__popover[data-side="bottom"],
+.uxms-date-range-picker__popover[data-side="bottom"] {
+  inset-block-start: calc(100% + var(--_popover-offset));
+}
+.uxms-date-picker__popover[data-side="top"],
+.uxms-date-range-picker__popover[data-side="top"] {
+  inset-block-end: calc(100% + var(--_popover-offset));
+}
+.uxms-date-picker { --_popover-offset: var(--uxms-component-date-picker-popover-offset); }
+.uxms-date-range-picker { --_popover-offset: var(--uxms-component-date-range-picker-popover-offset); }
+/* The calendar sits flush inside the dialog; cells shrink rather than overflow very narrow viewports. */
+:is(.uxms-date-picker__popover, .uxms-date-range-picker__popover) .uxms-calendar {
+  --_cell: min(var(--uxms-component-calendar-cell-size), calc((100vw - 5rem) / 7));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+}
+:is(.uxms-date-picker__popover, .uxms-date-range-picker__popover) :is(.uxms-calendar__day, .uxms-calendar__nav, .uxms-calendar__nav-spacer) {
+  inline-size: var(--_cell);
+  block-size: var(--_cell);
+}
+/* A 100%-wide table reports an unbounded natural width; in a popover the day cells set the width instead. */
+:is(.uxms-date-picker__popover, .uxms-date-range-picker__popover) .uxms-calendar__grid {
+  inline-size: auto;
+}
+
+/* Date range picker -------------------------------------------------------------------------------- */
+.uxms-date-range-picker {
+  --_h: var(--uxms-component-date-range-picker-height-md);
+  --_fs: var(--uxms-component-date-range-picker-font-size-md);
+  --_border: var(--uxms-component-date-range-picker-border-color);
+  --_border-width: var(--uxms-component-date-range-picker-border-width);
+  --_corners: var(--uxms-component-date-range-picker-corners);
+  --_clip: var(--uxms-component-date-range-picker-clip);
+  --_bg: var(--uxms-component-date-range-picker-bg);
+  --_duration: var(--uxms-component-date-range-picker-duration);
+  --_easing: var(--uxms-component-date-range-picker-easing);
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-date-range-picker-gap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--uxms-component-date-range-picker-fg);
+  font-family: var(--uxms-component-date-range-picker-font-family);
+}
+.uxms-date-range-picker[data-size="sm"] {
+  --_h: var(--uxms-component-date-range-picker-height-sm);
+  --_fs: var(--uxms-component-date-range-picker-font-size-sm);
+}
+.uxms-date-range-picker[data-size="lg"] {
+  --_h: var(--uxms-component-date-range-picker-height-lg);
+  --_fs: var(--uxms-component-date-range-picker-font-size-lg);
+}
+.uxms-date-range-picker[data-status="error"] { --_border: var(--uxms-component-date-range-picker-status-error-border); }
+.uxms-date-range-picker[data-status="warning"] { --_border: var(--uxms-component-date-range-picker-status-warning-border); }
+.uxms-date-range-picker[data-status="success"] { --_border: var(--uxms-component-date-range-picker-status-success-border); }
+.uxms-date-range-picker__legend {
+  margin-block-end: var(--uxms-component-date-range-picker-gap);
+  padding: 0;
+  font-family: var(--uxms-component-date-range-picker-legend-font-family);
+  font-size: var(--uxms-component-date-range-picker-legend-font-size);
+  font-weight: var(--uxms-component-date-range-picker-legend-font-weight);
+  overflow-wrap: anywhere;
+}
+.uxms-date-range-picker__required {
+  color: var(--uxms-component-date-range-picker-required-color);
+}
+.uxms-date-range-picker__body {
+  position: relative;
+  max-inline-size: var(--uxms-component-date-range-picker-field-width);
+  min-inline-size: 0;
+}
+.uxms-date-range-picker__fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--uxms-component-date-range-picker-gap);
+}
+.uxms-date-range-picker__field {
+  display: grid;
+  gap: var(--uxms-space-1);
+  min-inline-size: 0;
+}
+.uxms-date-range-picker__input {
+  padding-inline: var(--uxms-component-date-range-picker-padding-x);
+}
+.uxms-date-range-picker__input:focus-visible {
+  outline: var(--uxms-component-date-range-picker-focus-ring-width) solid var(--uxms-component-date-range-picker-focus-ring-color);
+  outline-offset: var(--uxms-component-date-range-picker-focus-offset);
+}
+.uxms-date-range-picker__input:disabled {
+  opacity: var(--uxms-component-date-range-picker-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+.uxms-date-range-picker__input[aria-invalid="true"] {
+  border-color: var(--uxms-component-date-range-picker-status-error-border);
+}
+.uxms-date-range-picker__popover {
+  --_popover-layer: var(--uxms-component-date-range-picker-popover-layer);
+  --_popover-gap: var(--uxms-component-date-range-picker-popover-gap);
+  --_popover-padding: var(--uxms-component-date-range-picker-popover-padding);
+  --_popover-border: var(--uxms-component-date-range-picker-popover-border-color);
+  --_popover-corners: var(--uxms-component-date-range-picker-popover-corners);
+  --_popover-bg: var(--uxms-component-date-range-picker-popover-bg);
+  --_popover-fg: var(--uxms-component-date-range-picker-popover-fg);
+  --_popover-shadow: var(--uxms-component-date-range-picker-popover-shadow);
+  inset-inline-start: 0;
+}
+.uxms-date-range-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-space-2);
+}
+.uxms-date-range-picker__popover .uxms-calendar__months {
+  /* Side by side at the popover's natural width; stacked when the viewport cap is narrower. */
+  flex-wrap: wrap;
+  gap: var(--uxms-component-date-range-picker-months-gap);
+}
+.uxms-date-range-picker__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--uxms-space-2);
+}
+
+/* Settings section --------------------------------------------------------------------------------- */
+.uxms-settings-section {
+  container: uxms-settings-section / inline-size;
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--uxms-component-settings-section-gap);
+  min-inline-size: 0;
+  padding: var(--uxms-component-settings-section-padding);
+  border: var(--uxms-component-settings-section-border-width) solid var(--uxms-component-settings-section-border-color);
+  border-radius: var(--uxms-component-settings-section-corners);
+  background: var(--uxms-component-settings-section-bg);
+  color: var(--uxms-component-settings-section-fg);
+}
+.uxms-settings-section__header {
+  display: grid;
+  gap: var(--uxms-space-1);
+  min-inline-size: 0;
+}
+.uxms-settings-section__title {
+  margin: 0;
+  font-family: var(--uxms-component-settings-section-title-font-family);
+  font-size: var(--uxms-component-settings-section-title-font-size);
+  font-weight: var(--uxms-component-settings-section-title-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+.uxms-settings-section__title:focus-visible {
+  outline: var(--uxms-component-settings-section-focus-ring-width) solid var(--uxms-component-settings-section-focus-ring-color);
+  outline-offset: var(--uxms-component-settings-section-focus-offset);
+}
+.uxms-settings-section__description,
+.uxms-settings-row__description {
+  margin: 0;
+  color: var(--uxms-component-settings-section-muted);
+  font-size: var(--uxms-semantic-font-size-sm);
+  line-height: var(--uxms-semantic-font-line-height-normal);
+  overflow-wrap: anywhere;
+}
+.uxms-settings-section__rows {
+  display: grid;
+  min-inline-size: 0;
+}
+.uxms-settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--uxms-component-settings-section-row-gap);
+  min-inline-size: 0;
+  padding-block: var(--uxms-component-settings-section-row-padding-y);
+}
+.uxms-settings-section[data-divided] .uxms-settings-row + .uxms-settings-row {
+  border-block-start: 1px solid var(--uxms-component-settings-section-divider-color);
+}
+.uxms-settings-row__text {
+  display: grid;
+  gap: var(--uxms-space-1);
+  min-inline-size: 0;
+}
+.uxms-settings-row__label {
+  font-weight: var(--uxms-component-settings-section-label-font-weight);
+  overflow-wrap: anywhere;
+}
+.uxms-settings-row__control {
+  justify-self: end;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+/* The row label names design-system controls, so their own copy of it is visually hidden. */
+.uxms-settings-row[data-label-source="control"] .uxms-settings-row__control :is(.uxms-switch__label, .uxms-select__label, .uxms-input__label, .uxms-textarea__label, .uxms-radio-group__legend, .uxms-number-input__label) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@container uxms-settings-section (max-width: 30rem) {
+  .uxms-settings-row:not([data-control="switch"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uxms-settings-row:not([data-control="switch"]) .uxms-settings-row__control {
+    justify-self: stretch;
+  }
+}
+.uxms-settings-section__save-bar {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--uxms-component-settings-section-save-bar-layer);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uxms-space-3);
+  min-inline-size: 0;
+  padding: var(--uxms-space-3) var(--uxms-space-4);
+  border: 1px solid var(--uxms-component-settings-section-save-bar-border-color);
+  border-radius: var(--uxms-component-settings-section-corners);
+  background: var(--uxms-component-settings-section-save-bar-bg);
+  box-shadow: var(--uxms-component-settings-section-save-bar-shadow);
+}
+.uxms-settings-section__save-bar:is([data-state="clean"], [data-state="saved"]) {
+  position: static;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+.uxms-settings-section__save-bar[data-state="clean"] {
+  margin-block-start: calc(-1 * var(--uxms-component-settings-section-gap));
+}
+.uxms-settings-section__save-status {
+  margin: 0;
+  min-inline-size: 0;
+  font-weight: var(--uxms-component-settings-section-label-font-weight);
+  overflow-wrap: anywhere;
+}
+.uxms-settings-section__save-bar[data-state="saved"] .uxms-settings-section__save-status {
+  color: var(--uxms-component-settings-section-muted);
+  font-weight: inherit;
+}
+.uxms-settings-section__save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-space-2);
+  margin-inline-start: auto;
+}
+.uxms-settings-section__save-error {
+  flex-basis: 100%;
+}
+
+/* Create / edit form ------------------------------------------------------------------------------- */
+.uxms-create-edit-form {
+  --_strong-weight: var(--uxms-component-create-edit-form-title-font-weight);
+  display: grid;
+  gap: var(--uxms-component-create-edit-form-section-gap);
+  max-inline-size: var(--uxms-component-create-edit-form-max-width);
+  min-inline-size: 0;
+  color: var(--uxms-component-create-edit-form-fg);
+}
+.uxms-create-edit-form__header {
+  display: grid;
+  gap: var(--uxms-space-2);
+  min-inline-size: 0;
+}
+.uxms-create-edit-form__title {
+  margin: 0;
+  font-family: var(--uxms-component-create-edit-form-title-font-family);
+  font-size: var(--uxms-component-create-edit-form-title-font-size);
+  font-weight: var(--uxms-component-create-edit-form-title-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-tight);
+  overflow-wrap: anywhere;
+}
+.uxms-create-edit-form__description,
+.uxms-create-edit-form__note,
+.uxms-create-edit-form__section-description {
+  margin: 0;
+  color: var(--uxms-component-create-edit-form-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-create-edit-form__note {
+  font-size: var(--uxms-semantic-font-size-sm);
+}
+.uxms-create-edit-form :is(.uxms-create-edit-form__title, .uxms-create-edit-form__summary):focus-visible {
+  outline: var(--uxms-component-create-edit-form-focus-ring-width) solid var(--uxms-component-create-edit-form-focus-ring-color);
+  outline-offset: 2px;
+}
+.uxms-create-edit-form__summary-list {
+  display: grid;
+  gap: var(--uxms-space-1);
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+/* Summary entries are Links (underline, focus ring); they take the error message colour instead of the link tone. */
+.uxms-link.uxms-create-edit-form__summary-link,
+.uxms-link.uxms-create-edit-form__summary-link:active {
+  color: inherit;
+  font-weight: var(--_strong-weight);
+}
+.uxms-create-edit-form__section {
+  display: grid;
+  gap: var(--uxms-component-create-edit-form-field-gap);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--uxms-component-create-edit-form-gap) 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--uxms-component-create-edit-form-divider-color);
+}
+.uxms-create-edit-form__legend {
+  float: inline-start;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+}
+.uxms-create-edit-form__legend + * {
+  clear: both;
+}
+.uxms-create-edit-form__section-title {
+  margin: 0;
+  font-family: var(--uxms-component-create-edit-form-title-font-family);
+  font-size: var(--uxms-component-create-edit-form-section-title-font-size);
+  font-weight: var(--uxms-component-create-edit-form-title-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+.uxms-create-edit-form__fields {
+  display: grid;
+  gap: var(--uxms-component-create-edit-form-field-gap);
+  min-inline-size: 0;
+}
+.uxms-create-edit-form__switch {
+  display: grid;
+  gap: var(--uxms-space-1);
+}
+.uxms-create-edit-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-component-create-edit-form-gap);
+}
+
+/* Wizard ------------------------------------------------------------------------------------------- */
+.uxms-wizard {
+  --_strong-weight: var(--uxms-component-wizard-title-font-weight);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--uxms-component-wizard-gap);
+  /* A flow fills its container up to its max width; centered parents would otherwise shrink it to min-content. */
+  inline-size: 100%;
+  max-inline-size: var(--uxms-component-wizard-max-width);
+  min-inline-size: 0;
+  padding: var(--uxms-component-wizard-padding);
+  border: var(--uxms-component-wizard-border-width) solid var(--uxms-component-wizard-border-color);
+  border-radius: var(--uxms-component-wizard-corners);
+  background: var(--uxms-component-wizard-bg);
+  color: var(--uxms-component-wizard-fg);
+}
+.uxms-wizard__header,
+.uxms-wizard__step,
+.uxms-wizard__content,
+.uxms-wizard__review {
+  display: grid;
+  min-inline-size: 0;
+}
+.uxms-wizard__header {
+  gap: var(--uxms-space-1);
+}
+.uxms-wizard__step,
+.uxms-wizard__content,
+.uxms-wizard__review {
+  gap: var(--uxms-component-wizard-content-gap);
+}
+.uxms-wizard__title,
+.uxms-wizard__step-title,
+.uxms-wizard__review-title {
+  margin: 0;
+  font-family: var(--uxms-component-wizard-title-font-family);
+  font-weight: var(--uxms-component-wizard-title-font-weight);
+  line-height: var(--uxms-semantic-font-line-height-snug);
+  overflow-wrap: anywhere;
+}
+.uxms-wizard__title { font-size: var(--uxms-component-wizard-title-font-size); }
+.uxms-wizard__step-title { font-size: var(--uxms-component-wizard-step-title-font-size); }
+.uxms-wizard__review-title { font-size: var(--uxms-semantic-font-size-md); }
+.uxms-wizard__step-title:focus-visible {
+  outline: var(--uxms-component-wizard-focus-ring-width) solid var(--uxms-component-wizard-focus-ring-color);
+  outline-offset: 2px;
+}
+.uxms-wizard__description,
+.uxms-wizard__step-description,
+.uxms-wizard__counter {
+  margin: 0;
+  color: var(--uxms-component-wizard-muted);
+  overflow-wrap: anywhere;
+}
+.uxms-wizard__counter {
+  margin-block-end: calc(-1 * var(--uxms-component-wizard-content-gap) + var(--uxms-space-1));
+  font-size: var(--uxms-semantic-font-size-sm);
+  font-weight: var(--_strong-weight);
+}
+.uxms-wizard__step-description {
+  margin-block-start: calc(-1 * var(--uxms-component-wizard-content-gap) + var(--uxms-space-1));
+}
+.uxms-wizard__review-group {
+  display: grid;
+  gap: var(--uxms-space-2);
+  min-inline-size: 0;
+  padding-block-end: var(--uxms-component-wizard-content-gap);
+  border-block-end: 1px solid var(--uxms-component-wizard-border-color);
+}
+.uxms-wizard__review-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uxms-space-2);
+}
+.uxms-wizard__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-space-3);
+  padding-block-start: var(--uxms-space-2);
+}
+.uxms-wizard__actions > :last-child {
+  margin-inline-start: auto;
+}
+
+/* Motion ------------------------------------------------------------------------------------------- */
+[data-uxms-motion="reduce"] :is(.uxms-date-picker__popover, .uxms-date-range-picker__popover, .uxms-date-picker__input, .uxms-date-range-picker__input) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-uxms-motion="system"] :is(.uxms-date-picker__popover, .uxms-date-range-picker__popover, .uxms-date-picker__input, .uxms-date-range-picker__input) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Forced colours ----------------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .uxms-calendar__day[aria-pressed="true"],
+  .uxms-calendar[data-mode="range"] .uxms-calendar__grid :is(td[data-range-start], td[data-range-end]) .uxms-calendar__day {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .uxms-calendar[data-mode="range"] .uxms-calendar__grid td[data-in-range]:not([data-range-start], [data-range-end]) .uxms-calendar__day {
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: inset 0 -3px 0 Highlight;
+  }
+  .uxms-calendar[data-mode="range"] .uxms-calendar__grid :is(td[data-preview], td[data-preview-end]) {
+    border-color: Highlight;
+  }
+  .uxms-date-picker__popover,
+  .uxms-date-range-picker__popover,
+  .uxms-settings-section__save-bar:not([data-state="clean"], [data-state="saved"]) {
+    border-color: CanvasText;
+  }
+  .uxms-date-range-picker__input[aria-invalid="true"],
+  .uxms-date-picker[data-status="error"] .uxms-date-picker__input {
+    border-width: 2px;
+    border-style: dashed;
+  }
+}

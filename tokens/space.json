@@ -1,0 +1,13 @@
+{
+  "space": {
+    "half": { "value": "4px", "type": "spacing" },
+    "1x": { "value": "8px", "type": "spacing" },
+    "1-5x": { "value": "12px", "type": "spacing" },
+    "2x": { "value": "16px", "type": "spacing" },
+    "3x": { "value": "24px", "type": "spacing" },
+    "4x": { "value": "32px", "type": "spacing" },
+    "5x": { "value": "40px", "type": "spacing" },
+    "6x": { "value": "48px", "type": "spacing" },
+    "8x": { "value": "64px", "type": "spacing" }
+  }
+}

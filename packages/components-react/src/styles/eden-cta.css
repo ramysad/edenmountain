@@ -1,0 +1,152 @@
+:is(.eden-page, .eden-home-nav) :is(.uxms-button, .eden-home-nav__login, .eden-home-nav__register) {
+  font-weight: var(--uxms-semantic-font-weight-medium);
+  letter-spacing: 0.02em;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+) {
+  --eden-cta-fill: color-mix(in srgb, var(--uxms-brand-accent-950) 88%, transparent);
+  --eden-cta-glow: color-mix(in srgb, var(--uxms-brand-accent-700) 34%, transparent);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  background: var(--eden-cta-fill);
+  color: white;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, box-shadow 240ms ease;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255 255 255 / 40%), rgb(255 255 255 / 8%) 48%, rgb(255 255 255 / 24%)) border-box;
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 120% 150% at left bottom, var(--eden-cta-glow), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+):is(:hover, :focus-visible):not([aria-disabled="true"]) {
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 12%), 0 12px 24px -8px color-mix(in srgb, var(--uxms-brand-accent-200) 10%, transparent);
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+):is(:hover, :focus-visible):not([aria-disabled="true"])::after {
+  opacity: 1;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+):is(:hover, :focus-visible):not([aria-disabled="true"])::before {
+  animation: eden-cta-glint 3.6s ease-in-out infinite alternate;
+}
+
+:is(.eden-page, .eden-home-nav) :is(
+  .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+  .eden-home-nav__register,
+  .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+):active:not([aria-disabled="true"]) {
+  --eden-cta-fill: color-mix(in srgb, var(--uxms-brand-accent-950) 95%, transparent);
+  border-color: transparent;
+  color: white;
+}
+
+@keyframes eden-cta-glint {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  ) {
+    transition: none;
+  }
+
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  )::after {
+    transition: none;
+  }
+
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  ):is(:hover, :focus-visible):not([aria-disabled="true"])::before {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  ) {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  )::before {
+    display: none;
+  }
+
+  :is(.eden-page, .eden-home-nav) :is(
+    .uxms-button[data-appearance="solid"]:not([data-icon-only]):not(:disabled),
+    .eden-home-nav__register,
+    .uxms-main-navigation__menu .uxms-main-navigation__secondary:not(:disabled)
+  )::after {
+    display: none;
+  }
+}

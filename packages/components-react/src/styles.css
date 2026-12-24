@@ -1,0 +1,1473 @@
+/*
+ * UX/UI Master Studio components. Every visual value comes from a --uxms-* custom property
+ * produced by the token compiler; instance props re-alias component-level properties inline.
+ */
+
+.uxms-root {
+  color: var(--uxms-semantic-color-text-primary);
+  background: var(--uxms-semantic-color-surface-page);
+  font-family: var(--uxms-semantic-font-family-body);
+  font-size: var(--uxms-semantic-font-size-md);
+  line-height: var(--uxms-semantic-font-role-body-line-height);
+  letter-spacing: var(--uxms-semantic-font-role-body-letter-spacing);
+}
+/* Popup dark scope: re-themes its contents without adding a layout box. */
+.uxms-dark-surface {
+  display: contents;
+}
+.uxms-root:lang(ar),
+.uxms-root :lang(ar) {
+  line-height: var(--uxms-semantic-font-line-height-arabic);
+}
+
+.uxms-icon {
+  flex: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+[dir="rtl"] .uxms-icon--mirror {
+  transform: scaleX(-1);
+}
+
+/* Global UI Density ------------------------------------------------------- */
+/* Mobile interceptor: under Compact the compiler sets touch-target-min to 48px; otherwise it is 0. */
+@media (max-width: 767.98px) {
+  :is(.uxms-button, .uxms-input, .uxms-checkbox) {
+    --_touch: var(--uxms-semantic-size-touch-target-min, 0px);
+  }
+}
+
+/* Button ------------------------------------------------------------------ */
+.uxms-button {
+  --_h: var(--uxms-component-button-height-md);
+  --_px: var(--uxms-component-button-padding-x-md);
+  --_py: var(--uxms-semantic-padding-squish-md-block);
+  --_icon-px: var(--uxms-semantic-padding-squish-icon-leading-inline-start);
+  --_icon-pe: var(--uxms-semantic-padding-squish-icon-trailing-inline-end);
+  --_fs: var(--uxms-component-button-font-size-md);
+  --_lh: var(--uxms-semantic-font-line-height-tight);
+  --_content-h: calc(var(--_fs) * var(--_lh));
+  --_bg: var(--uxms-component-button-tone-bg);
+  --_bg-hover: var(--uxms-component-button-tone-bg-hover);
+  --_bg-active: var(--uxms-component-button-tone-bg-active);
+  --_fg: var(--uxms-component-button-tone-fg);
+  --_border: var(--uxms-component-button-tone-bg);
+  /* Slant in degrees (0 = upright). The button skews and its contents counter-skew, so text stays upright and the
+     focus ring follows the slanted edge instead of being cropped. */
+  --_skew: var(--uxms-component-button-skew, 0);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-inline-size: 100%;
+  gap: var(--uxms-component-button-gap);
+  --_py-fit: min(var(--_py), max(0px, calc((var(--_h) - var(--_content-h) - 2 * var(--uxms-component-button-border-width)) / 2)));
+  min-block-size: max(var(--_h), var(--_touch, 0px));
+  padding-block: var(--_py-fit);
+  padding-inline-start: var(--_ps, var(--_px));
+  padding-inline-end: var(--_pe, var(--_px));
+  border: var(--uxms-component-button-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-button-corners);
+  clip-path: var(--uxms-component-button-clip);
+  transform: skewX(calc(var(--_skew) * 1deg));
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--uxms-component-button-shadow);
+  font-family: var(--uxms-component-button-font-family);
+  font-size: var(--_fs);
+  font-weight: var(--uxms-component-button-font-weight);
+  line-height: var(--_lh);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--uxms-component-button-duration) var(--uxms-component-button-easing),
+    border-color var(--uxms-component-button-duration) var(--uxms-component-button-easing),
+    color var(--uxms-component-button-duration) var(--uxms-component-button-easing);
+}
+[data-uxms-density-shift="1"] .uxms-button {
+  --_py-fit: var(--_py);
+}
+.uxms-button:lang(ar) {
+  --_lh: var(--uxms-semantic-font-line-height-arabic);
+  line-height: var(--_lh);
+}
+.uxms-button[data-size="sm"] {
+  --_h: var(--uxms-component-button-height-sm);
+  --_px: var(--uxms-component-button-padding-x-sm);
+  --_py: var(--uxms-semantic-padding-squish-sm-block);
+  --_icon-px: var(--uxms-semantic-padding-squish-icon-leading-sm-inline-start);
+  --_icon-pe: var(--uxms-semantic-padding-squish-icon-trailing-sm-inline-end);
+  --_fs: var(--uxms-component-button-font-size-sm);
+}
+.uxms-button[data-size="lg"] {
+  --_h: var(--uxms-component-button-height-lg);
+  --_px: var(--uxms-component-button-padding-x-lg);
+  --_py: var(--uxms-semantic-padding-squish-lg-block);
+  --_icon-px: var(--uxms-semantic-padding-squish-icon-leading-lg-inline-start);
+  --_icon-pe: var(--uxms-semantic-padding-squish-icon-trailing-lg-inline-end);
+  --_fs: var(--uxms-component-button-font-size-lg);
+}
+.uxms-button[data-appearance="outline"] {
+  --_bg: transparent;
+  --_bg-hover: color-mix(in srgb, var(--uxms-component-button-tone-bg-hover) calc(var(--uxms-opacity-10) * 100%), transparent);
+  --_bg-active: color-mix(in srgb, var(--uxms-component-button-tone-bg-active) calc(var(--uxms-opacity-10) * 100%), transparent);
+  --_fg: var(--uxms-component-button-tone-text);
+  --_border: var(--uxms-component-button-tone-border);
+}
+.uxms-button[data-appearance="ghost"] {
+  --_bg: transparent;
+  --_bg-hover: color-mix(in srgb, var(--uxms-component-button-tone-bg-hover) calc(var(--uxms-opacity-10) * 100%), transparent);
+  --_bg-active: color-mix(in srgb, var(--uxms-component-button-tone-bg-active) calc(var(--uxms-opacity-10) * 100%), transparent);
+  --_fg: var(--uxms-component-button-tone-text);
+  --_border: transparent;
+}
+.uxms-button:hover:not([data-preview-state], :disabled, [aria-disabled="true"]) {
+  background: var(--_bg-hover);
+}
+.uxms-button[data-appearance="solid"]:hover:not([data-preview-state], :disabled, [aria-disabled="true"]) {
+  border-color: var(--_bg-hover);
+}
+.uxms-button:active:not([data-preview-state], :disabled, [aria-disabled="true"]) {
+  background: var(--_bg-active);
+}
+.uxms-button[data-appearance="solid"]:hover:not([data-preview-state], :disabled, [aria-disabled="true"]) {
+  color: var(--uxms-component-button-tone-fg-hover, var(--_fg));
+}
+.uxms-button[data-appearance="solid"]:active:not([data-preview-state], :disabled, [aria-disabled="true"]) {
+  color: var(--uxms-component-button-tone-fg-active, var(--_fg));
+  border-color: var(--_bg-active);
+}
+.uxms-button[data-preview-state="hover"]:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_bg-hover);
+}
+.uxms-button[data-preview-state="pressed"]:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_bg-active);
+}
+.uxms-button[data-appearance="solid"][data-preview-state="hover"] {
+  color: var(--uxms-component-button-tone-fg-hover, var(--_fg));
+  border-color: var(--_bg-hover);
+}
+.uxms-button[data-appearance="solid"][data-preview-state="pressed"] {
+  color: var(--uxms-component-button-tone-fg-active, var(--_fg));
+  border-color: var(--_bg-active);
+}
+.uxms-button[data-appearance="outline"]:is(:hover:not([data-preview-state]), [data-preview-state="hover"]):not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--uxms-component-button-tone-bg-hover);
+}
+.uxms-button[data-appearance="outline"]:is(:active:not([data-preview-state]), [data-preview-state="pressed"]):not(:disabled, [aria-disabled="true"]) {
+  border-color: var(--uxms-component-button-tone-bg-active);
+}
+.uxms-button:focus-visible,
+.uxms-button[data-preview-state="focus"] {
+  outline: var(--uxms-component-button-focus-ring-width) solid var(--uxms-component-button-focus-ring-color);
+  outline-offset: var(--uxms-component-button-focus-offset);
+}
+.uxms-button:disabled {
+  opacity: var(--uxms-component-button-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--uxms-semantic-color-disabled-border);
+  cursor: not-allowed;
+}
+.uxms-button[data-loading] {
+  cursor: progress;
+}
+.uxms-button:is([data-icon-start], [data-icon-end]):not([data-icon-only]) {
+  --_content-h: max(calc(var(--_fs) * var(--_lh)), 1.25em);
+}
+.uxms-button[data-icon-start]:not([data-icon-only]) {
+  --_ps: var(--_icon-px);
+}
+.uxms-button[data-icon-end]:not([data-icon-only]) {
+  --_pe: var(--_icon-pe);
+}
+.uxms-button[data-icon-only] {
+  inline-size: max(var(--_h), var(--_touch, 0px));
+  block-size: max(var(--_h), var(--_touch, 0px));
+  flex: none;
+  padding: var(--uxms-semantic-padding-inset-none-block);
+}
+.uxms-button[data-icon-only][data-radius-inherited] {
+  border-radius: var(--uxms-semantic-radius-circle);
+  clip-path: none;
+}
+.uxms-button[data-full-width]:not([data-icon-only]) {
+  inline-size: 100%;
+}
+.uxms-button[data-loading] > .uxms-button__label,
+.uxms-button[data-loading] > .uxms-icon {
+  opacity: 0;
+}
+/* A slanted button leans with the reading direction; its contents stay upright (mirrored icons keep their flip). */
+[dir="rtl"] .uxms-button {
+  --_skew: calc(var(--uxms-component-button-skew, 0) * -1);
+}
+.uxms-button > :not(.uxms-button__spinner) {
+  transform: skewX(calc(var(--_skew) * -1deg));
+}
+[dir="rtl"] .uxms-button > .uxms-icon--mirror {
+  transform: skewX(calc(var(--_skew) * -1deg)) scaleX(-1);
+}
+/* Buttons never wrap (owner decision 2026-11-22): a label too long for its container truncates; the full text stays the accessible name. */
+.uxms-button__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uxms-button > .uxms-icon {
+  flex-shrink: 0;
+}
+.uxms-button__spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+  inline-size: 1em;
+  block-size: 1em;
+  border: var(--uxms-semantic-border-width-strong) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--uxms-semantic-radius-circle);
+  animation: uxms-spin calc(var(--uxms-semantic-motion-duration-base) * 4) linear infinite;
+}
+@keyframes uxms-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+[data-uxms-motion="reduce"] .uxms-button__spinner {
+  animation: none;
+  border-inline-end-color: currentColor;
+  border-block-end-color: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-uxms-motion="system"] .uxms-button__spinner {
+    animation: none;
+    border-inline-end-color: currentColor;
+    border-block-end-color: transparent;
+  }
+}
+
+/* Input ------------------------------------------------------------------- */
+.uxms-input {
+  --_h: var(--uxms-component-input-height-md);
+  --_padding-block: var(--uxms-semantic-padding-squish-md-block);
+  --_padding-inline: var(--uxms-component-input-padding-x);
+  --_padding-icon: var(--uxms-semantic-padding-squish-icon-leading-inline-start);
+  --_border: var(--uxms-component-input-border-color);
+  --_status: var(--uxms-component-input-helper);
+  --_icon-status: color-mix(in srgb, var(--uxms-semantic-color-neutral-border) 50%, var(--uxms-semantic-color-neutral-graphic));
+  --_filled-label: var(--uxms-semantic-color-accent-text);
+  --_border-hover: var(--uxms-component-input-border-color-hover);
+  --_field-bg: var(--uxms-component-input-bg);
+  --_field-bg-hover: var(--uxms-component-input-bg-hover);
+  --_field-bg-readonly: var(--uxms-component-input-readonly-bg);
+  display: grid;
+  gap: var(--uxms-component-input-gap);
+  font-family: var(--uxms-component-input-font-family);
+  color: var(--uxms-component-input-fg);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  /* A standard field width (20rem, 320px at the default root size) that yields to a narrower container. */
+  min-inline-size: min(100%, 20rem);
+}
+.uxms-input[data-full-width] { inline-size: 100%; }
+.uxms-input[data-size="sm"] {
+  --_h: var(--uxms-component-input-height-sm);
+  --_padding-block: var(--uxms-semantic-padding-squish-sm-block);
+  --_padding-inline: var(--uxms-semantic-padding-squish-sm-inline-start);
+  --_padding-icon: var(--uxms-semantic-padding-squish-icon-leading-sm-inline-start);
+}
+.uxms-input[data-size="lg"] {
+  --_h: var(--uxms-component-input-height-lg);
+  --_padding-block: var(--uxms-semantic-padding-squish-lg-block);
+  --_padding-inline: var(--uxms-semantic-padding-squish-lg-inline-start);
+  --_padding-icon: var(--uxms-semantic-padding-squish-icon-leading-lg-inline-start);
+}
+.uxms-input[data-status="error"] {
+  --_border: var(--uxms-component-input-status-error-border);
+  --_status: var(--uxms-component-input-status-error-text);
+  --_filled-label: var(--_status);
+  --_icon-status: color-mix(in srgb, var(--_border) 50%, var(--uxms-semantic-color-danger-graphic));
+  --_rest-label: var(--_status);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-input-status-error-bg);
+  --_field-bg-hover: var(--uxms-component-input-status-error-bg-hover);
+}
+.uxms-input[data-status="warning"] {
+  --_border: var(--uxms-component-input-status-warning-border);
+  --_status: var(--uxms-component-input-status-warning-text);
+  --_filled-label: var(--_status);
+  --_icon-status: color-mix(in srgb, var(--_border) 50%, var(--uxms-semantic-color-warning-graphic));
+  --_rest-label: var(--_status);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-input-status-warning-bg);
+  --_field-bg-hover: var(--uxms-component-input-status-warning-bg-hover);
+}
+.uxms-input[data-status="success"] {
+  --_border: var(--uxms-component-input-status-success-border);
+  --_status: var(--uxms-component-input-status-success-text);
+  --_filled-label: var(--_status);
+  --_icon-status: color-mix(in srgb, var(--_border) 50%, var(--uxms-semantic-color-success-graphic));
+  --_rest-label: var(--_status);
+  --_border-hover: var(--_border);
+  --_field-bg: var(--uxms-component-input-status-success-bg);
+  --_field-bg-hover: var(--uxms-component-input-status-success-bg-hover);
+}
+/* Text-entry fields rest on the field border (semantic.color.border.field) and strengthen it on hover; status,
+   disabled, read-only and over-limit borders keep their own color. Input, Select, Textarea and Number input paint
+   their hover border from --_border-hover on the field itself (below), so Studio overrides of --_border keep hover. */
+:is(.uxms-file-upload, .uxms-form-field, .uxms-search-input,
+  .uxms-combobox, .uxms-autocomplete, .uxms-multi-select, .uxms-tag-input, .uxms-saved-view-selector, .uxms-date-picker,
+  .uxms-date-range-picker):not([data-disabled], [data-readonly], [data-over-limit], [data-status="error"],
+  [data-status="warning"], [data-status="success"]):not(:has(:disabled)):hover {
+  --_border: var(--uxms-semantic-color-border-field-hover);
+}
+/*
+ * Field fills rest slightly below the surface they sit on (surface.sunken) behind a subtle border and step to
+ * sunken-hover on hover; a status re-points both at its intent's subtle and subtle-hover roles. Focus follows the
+ * resting fill unless the Studio overrides it. Studio state previews set data-preview-state on the native field, so
+ * the root reads it through :has(). --_border-focus, --_border-readonly and --_border-disabled are Studio overrides.
+ */
+:is(.uxms-input, .uxms-select, .uxms-textarea, .uxms-number-input) {
+  --_field-bg-focus: var(--_field-bg);
+}
+.uxms-input__label {
+  font-family: var(--uxms-semantic-font-family-label);
+  font-size: var(--uxms-semantic-font-size-sm);
+  font-weight: var(--uxms-component-input-label-font-weight);
+}
+/* Label and info icon share one row; the icon matches the label's line height and its larger target overlaps the row instead of growing it. */
+.uxms-input__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-space-1);
+  min-inline-size: 0;
+}
+.uxms-input__info,
+.uxms-number-input__info {
+  display: inline-flex;
+  flex: none;
+}
+:is(.uxms-input__info, .uxms-number-input__info) .uxms-icon-button[data-size] {
+  --_size: calc(var(--uxms-semantic-font-size-sm) * var(--uxms-semantic-font-line-height-normal));
+  --_icon: var(--_size);
+  --_fg: var(--_icon-status, var(--uxms-component-input-helper));
+  margin-block: calc((var(--_size) - max(var(--_size), var(--uxms-component-icon-button-min-target))) / 2);
+}
+.uxms-number-input__info .uxms-icon-button[data-size] {
+  --_fg: var(--uxms-component-number-input-helper);
+}
+.uxms-input__control > .uxms-input__info {
+  align-self: center;
+}
+.uxms-input__description {
+  margin: 0;
+  font-size: var(--uxms-component-input-helper-font-size);
+  color: var(--uxms-component-input-helper);
+}
+/* Below-field text fills the field's width and wraps; it never contributes to it, so a long message cannot widen the field. */
+.uxms-input > :is(.uxms-input__message, .uxms-input__description) {
+  inline-size: 0;
+  min-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.uxms-input__control {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-component-input-gap);
+  min-block-size: max(var(--_h), var(--_touch, 0px));
+  padding-block: var(--_padding-block);
+  padding-inline-start: var(--_padding-inline);
+  padding-inline-end: var(--_padding-inline);
+  border: var(--uxms-component-input-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-input-corners);
+  clip-path: var(--uxms-component-input-clip);
+  background: var(--_field-bg);
+  transition: border-color var(--uxms-component-input-duration) ease, box-shadow var(--uxms-component-input-duration) ease,
+    background-color var(--uxms-component-input-duration) ease;
+}
+.uxms-input__control:hover,
+.uxms-input:has(.uxms-input__field[data-preview-state="hover"]) .uxms-input__control {
+  border-color: var(--_border-hover);
+  background: var(--_field-bg-hover);
+}
+/*
+ * One focus stroke on the field's own edge, not a second ring outside it: the border takes the focus color and an
+ * inset shadow thickens it to the focus width, so the field never changes size. A status field keeps its status color.
+ */
+.uxms-input__control:focus-within,
+.uxms-input:has(.uxms-input__field[data-preview-state="focus"]) .uxms-input__control {
+  border-color: var(--_border-focus, var(--_focus));
+  background: var(--_field-bg-focus);
+  box-shadow: inset 0 0 0 max(0px, calc(var(--uxms-component-input-focus-ring-width) - var(--uxms-component-input-border-width))) var(--_border-focus, var(--_focus));
+}
+/*
+ * The subtle halo in the same intent (brand, danger, warning or success) sits on the unclipped frame as a drop-shadow,
+ * which follows the control's rendered outline: radius, cut corners, notches and polygons alike. A box-shadow on the
+ * control itself would be cut off by its clip-path.
+ */
+.uxms-input__frame {
+  display: flex;
+  min-inline-size: 0;
+  transition: filter var(--uxms-component-input-duration) ease;
+}
+.uxms-input__frame > .uxms-input__control {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.uxms-input__frame:focus-within,
+.uxms-input__frame:has(.uxms-input__field[data-preview-state="focus"]) {
+  filter:
+    drop-shadow(0 0 calc(var(--uxms-space-1) / 4) color-mix(in srgb, var(--_focus-glow, var(--_focus)) 40%, transparent))
+    drop-shadow(0 0 var(--uxms-space-1) color-mix(in srgb, var(--_focus-glow, var(--_focus)) 35%, transparent));
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .uxms-input__frame:is(:focus-within, :has(.uxms-input__field[data-preview-state="focus"])) {
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uxms-input__frame {
+    transition: none;
+  }
+}
+.uxms-input { --_focus: var(--uxms-component-input-focus-ring-color); }
+.uxms-input:is([data-status="error"], [data-status="warning"], [data-status="success"]) { --_focus: var(--_border); }
+@media (forced-colors: active) {
+  .uxms-input__control:focus-within,
+  .uxms-input:has(.uxms-input__field[data-preview-state="focus"]) .uxms-input__control {
+    outline: var(--uxms-component-input-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--uxms-component-input-focus-ring-width));
+  }
+}
+/* Tooltip message placement: the Tooltip wraps the control and the control keeps the field's width. */
+.uxms-input__tooltip {
+  display: flex;
+  min-inline-size: 0;
+}
+.uxms-input__tooltip > .uxms-input__frame {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+/*
+ * Floating label: the label/value gap fits both lines into the control's existing vertical inset. The label rests on
+ * the value line while empty, then rises and shrinks on focus, value, autofill or read-only.
+ */
+.uxms-input[data-label-style="floating"] {
+  --_h: calc(var(--uxms-component-input-height-md) + var(--uxms-space-4));
+  --_padding-block: var(--uxms-space-1);
+  --_float-value-gap: var(--uxms-space-1);
+  --_float-label-line: calc(var(--uxms-semantic-font-size-sm) * var(--uxms-semantic-font-line-height-tight));
+}
+.uxms-input[data-label-style="floating"][data-size="sm"] {
+  --_h: calc(var(--uxms-component-input-height-sm) + var(--uxms-space-4));
+  --_padding-block: 0px;
+}
+.uxms-input[data-label-style="floating"][data-size="lg"] {
+  --_h: calc(var(--uxms-component-input-height-lg) + var(--uxms-space-4));
+}
+.uxms-input__float {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  min-inline-size: 0;
+}
+/* Keep the label/value gap and vertical inset on the same spacing scale. */
+.uxms-input__float > .uxms-input__field {
+  padding-block-start: calc(var(--_padding-block) + var(--_float-label-line) + var(--_float-value-gap));
+  line-height: var(--uxms-semantic-font-line-height-tight);
+}
+.uxms-input__float > .uxms-input__label {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: var(--_padding-block);
+  max-inline-size: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: var(--uxms-semantic-font-size-sm);
+  line-height: var(--uxms-semantic-font-line-height-tight);
+  color: var(--_rest-label, var(--uxms-component-input-helper));
+  pointer-events: none;
+  transition: inset-block-start var(--uxms-component-input-duration) ease, translate var(--uxms-component-input-duration) ease,
+    font-size var(--uxms-component-input-duration) ease;
+}
+.uxms-input:not([data-readonly]) .uxms-input__float > .uxms-input__field:placeholder-shown:not(:focus):not(:-webkit-autofill) + .uxms-input__label {
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  font-size: var(--uxms-component-input-font-size);
+  font-weight: var(--uxms-semantic-font-weight-regular);
+}
+.uxms-input[data-label-style="floating"] .uxms-input__field:not(:focus)::placeholder {
+  color: transparent;
+}
+.uxms-input[data-label-style="floating"] > .uxms-input__description {
+  padding-inline-start: calc(var(--_padding-inline) + var(--uxms-component-input-border-width));
+}
+.uxms-input[data-label-style="floating"] .uxms-input__control:focus-within .uxms-input__label {
+  color: var(--_focus);
+}
+/*
+ * Floating label with a leading icon: the icon travels with the label. Empty and unfocused, it sits on the value line
+ * with the label and value after it. Raised (focus, value, autofill, read-only), icon and label share the small top
+ * line, both secondary; the value and helper align with the icon's leading edge.
+ */
+.uxms-input[data-label-style="floating"]:has(.uxms-input__icon) {
+  --_icon-raised: calc(var(--uxms-semantic-font-size-sm) * 1.25);
+  --_icon-rest: calc(var(--uxms-component-input-font-size) * 1.25);
+  --_icon-gap: var(--uxms-space-1);
+}
+.uxms-input[data-label-style="floating"][data-icon-start] > .uxms-input__description {
+  padding-inline-start: calc(var(--_padding-icon) + var(--uxms-component-input-border-width));
+}
+.uxms-input__float > .uxms-input__icon {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(var(--_padding-block) + var(--_float-label-line) / 2);
+  translate: 0 -50%;
+  font-size: var(--uxms-semantic-font-size-sm);
+  color: var(--_icon-status, var(--uxms-component-input-helper));
+  pointer-events: none;
+  transition: inset-block-start var(--uxms-component-input-duration) ease, font-size var(--uxms-component-input-duration) ease;
+}
+.uxms-input__float:has(> .uxms-input__icon) > .uxms-input__label {
+  inset-inline-start: calc(var(--_icon-raised) + var(--_icon-gap));
+  inset-inline-end: 0;
+}
+.uxms-input[data-label-style="floating"] .uxms-input__control:focus-within .uxms-input__float:has(> .uxms-input__icon) > .uxms-input__label {
+  color: var(--uxms-component-input-helper);
+}
+.uxms-input[data-label-style="floating"]:has(.uxms-input__field:not(:placeholder-shown)) .uxms-input__label {
+  color: var(--_filled-label);
+}
+/* Focus must not override the intent color while typing: the icon variant above greys the label, so restate it. */
+.uxms-input[data-label-style="floating"]:has(.uxms-input__field:not(:placeholder-shown)) .uxms-input__control:focus-within .uxms-input__float:has(> .uxms-input__icon) > .uxms-input__label,
+.uxms-input[data-label-style="floating"]:is([data-status="error"], [data-status="warning"], [data-status="success"]) .uxms-input__control:focus-within .uxms-input__float:has(> .uxms-input__icon) > .uxms-input__label {
+  color: var(--_filled-label);
+}
+.uxms-input:not([data-readonly]) .uxms-input__float > .uxms-input__field:placeholder-shown:not(:focus):not(:-webkit-autofill) ~ .uxms-input__icon {
+  inset-block-start: 50%;
+  font-size: var(--uxms-component-input-font-size);
+}
+.uxms-input:not([data-readonly]) .uxms-input__float:has(> .uxms-input__icon) > .uxms-input__field:placeholder-shown:not(:focus):not(:-webkit-autofill) + .uxms-input__label {
+  inset-inline-start: calc(var(--_icon-rest) + var(--uxms-component-input-gap));
+}
+.uxms-input__float:has(> .uxms-input__icon) > .uxms-input__field {
+  padding-inline-start: 0;
+}
+.uxms-input__float:has(> .uxms-input__icon) > .uxms-input__label {
+  transition: inset-block-start var(--uxms-component-input-duration) ease, inset-inline-start var(--uxms-component-input-duration) ease,
+    translate var(--uxms-component-input-duration) ease, font-size var(--uxms-component-input-duration) ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .uxms-input__float > .uxms-input__label,
+  .uxms-input__float > .uxms-input__icon,
+  .uxms-input__float > .uxms-input__field {
+    transition: none;
+  }
+}
+/*
+ * The leading icon matches the placeholder while the field is empty and darkens once it holds a value. With a floating
+ * label the label takes the placeholder's place, so the icon stays the secondary helper color.
+ */
+.uxms-input__icon {
+  color: var(--_icon-status, var(--uxms-component-input-helper));
+}
+.uxms-input:not([data-label-style="floating"]) .uxms-input__icon {
+  color: var(--_icon-status, var(--uxms-component-input-icon-filled));
+}
+.uxms-input:not([data-label-style="floating"]) .uxms-input__control:has(.uxms-input__field:placeholder-shown) .uxms-input__icon {
+  color: var(--_icon-status, var(--uxms-component-input-placeholder));
+}
+.uxms-input[data-icon-start] .uxms-input__control {
+  padding-inline-start: var(--_padding-icon);
+}
+.uxms-input__field {
+  flex: 1;
+  min-inline-size: 0;
+  align-self: stretch;
+  border: 0;
+  padding: var(--uxms-semantic-padding-inset-none-block);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--uxms-component-input-font-size);
+  outline: none;
+}
+.uxms-input__field::placeholder {
+  color: var(--uxms-component-input-placeholder);
+}
+/* The typed value follows the status intent but reads stronger than the label, message and icons around it. */
+.uxms-input:is([data-status="error"], [data-status="warning"], [data-status="success"]) .uxms-input__field {
+  color: color-mix(in srgb, var(--_status) 55%, var(--uxms-component-input-fg));
+}
+.uxms-input[data-readonly] .uxms-input__control {
+  border-color: var(--_border-readonly, var(--_border));
+  background: var(--_field-bg-readonly);
+  border-style: dashed;
+}
+/* Only the control fades: the label and help text stay readable so people can tell why the field is unavailable. */
+.uxms-input[data-disabled] .uxms-input__control {
+  opacity: var(--uxms-component-input-disabled-opacity);
+  background-color: var(--uxms-semantic-color-disabled-bg);
+  color: var(--uxms-semantic-color-disabled-fg);
+  border-color: var(--_border-disabled, var(--uxms-semantic-color-disabled-border));
+}
+.uxms-input[data-disabled] .uxms-input__field {
+  cursor: not-allowed;
+}
+
+/* Card -------------------------------------------------------------------- */
+.uxms-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  min-inline-size: 0;
+  border: var(--uxms-component-card-border-width) var(--uxms-component-card-border-style) var(--uxms-component-card-border-color);
+  border-radius: var(--uxms-component-card-corners);
+  clip-path: var(--uxms-component-card-clip);
+  background: var(--uxms-component-card-bg);
+  color: var(--uxms-component-card-fg);
+  box-shadow: var(--uxms-component-card-shadow);
+  transition: box-shadow var(--uxms-component-card-duration) ease, transform var(--uxms-component-card-duration) ease;
+}
+.uxms-card[data-orientation="horizontal"] {
+  grid-template-rows: none;
+  grid-template-columns: minmax(8rem, 2fr) 3fr;
+}
+.uxms-card[data-surface="surface.glass"] {
+  -webkit-backdrop-filter: blur(var(--uxms-component-card-backdrop-blur));
+  backdrop-filter: blur(var(--uxms-component-card-backdrop-blur));
+}
+.uxms-card[data-content-placement="overlay"] {
+  grid-template: minmax(18rem, 1fr) / minmax(0, 1fr);
+}
+.uxms-card[data-content-placement="overlay"] > .uxms-card__media,
+.uxms-card[data-content-placement="overlay"] > .uxms-card__content {
+  grid-area: 1 / 1;
+}
+/* Overlaid content defaults to the 60% overlay step (a chosen opacity is set inline and wins), and the media
+   stretches to the content's height so no text runs off it; the aspect ratio stays the minimum height. */
+.uxms-card[data-content-placement="overlay"] {
+  --uxms-component-card-overlay-opacity: var(--uxms-opacity-60);
+}
+.uxms-card[data-content-placement="overlay"] > .uxms-card__media {
+  align-self: stretch;
+}
+.uxms-card[data-content-placement="overlay"] > .uxms-card__content {
+  z-index: 1;
+  align-self: end;
+  /* Content over media reads on the dark overlay in both modes, so it switches to the on-media text roles. */
+  --uxms-component-card-fg: var(--uxms-component-card-overlay-fg);
+  --uxms-component-card-muted: var(--uxms-component-card-overlay-muted);
+  color: var(--uxms-component-card-fg);
+}
+.uxms-card[data-content-placement="overlay"] .uxms-card__eyebrow {
+  color: var(--uxms-component-card-overlay-muted);
+}
+/* The media region is the Media primitive; the card clips it, so its own corners and clip are cleared. */
+.uxms-card__media.uxms-media {
+  border-radius: 0;
+  clip-path: none;
+}
+.uxms-card[data-orientation="horizontal"] .uxms-card__media.uxms-media {
+  aspect-ratio: auto;
+  min-block-size: 100%;
+}
+.uxms-card[data-gradient-fill] { background-image: var(--uxms-component-card-fill-gradient); }
+@media (forced-colors: active) {
+  .uxms-card[data-gradient-fill] { background-image: none; }
+  .uxms-card__media.uxms-media { border: 0; }
+}
+.uxms-card__media-actions {
+  position: absolute;
+  inset-block-start: var(--uxms-semantic-space-gap-sm);
+  inset-inline-end: var(--uxms-semantic-space-gap-sm);
+  display: flex;
+  gap: var(--uxms-semantic-space-gap-sm);
+  z-index: 2;
+}
+.uxms-card__corner-actions {
+  position: absolute;
+  inset-block-start: var(--uxms-semantic-space-gap-sm);
+  inset-inline-end: var(--uxms-semantic-space-gap-sm);
+  display: flex;
+  gap: var(--uxms-semantic-space-gap-sm);
+  z-index: 2;
+}
+.uxms-card__media-badges {
+  position: absolute;
+  inset-block-end: var(--uxms-semantic-space-gap-sm);
+  inset-inline-end: var(--uxms-semantic-space-gap-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--uxms-space-1);
+  max-inline-size: calc(100% - 2 * var(--uxms-semantic-space-gap-sm));
+  z-index: 1;
+}
+.uxms-card__content {
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-component-card-gap);
+  padding: var(--uxms-component-card-padding);
+  min-inline-size: 0;
+}
+.uxms-card__leading {
+  min-inline-size: 0;
+}
+.uxms-card__eyebrow {
+  margin: 0;
+  color: var(--uxms-component-card-accent);
+  font-family: var(--uxms-semantic-font-family-label);
+  font-size: var(--uxms-component-card-eyebrow-font-size);
+  font-weight: var(--uxms-semantic-font-role-label-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.uxms-card[data-surface="surface.inverse"] .uxms-card__eyebrow,
+.uxms-card[data-surface="surface.image-overlay"] .uxms-card__eyebrow {
+  color: var(--uxms-component-card-muted);
+}
+/* On inverse and image-overlay surfaces the accent tone is unreadable, so outline and ghost actions use the card foreground. */
+.uxms-card:is([data-surface="surface.inverse"], [data-surface="surface.image-overlay"]) .uxms-button:is([data-appearance="outline"], [data-appearance="ghost"]),
+.uxms-card[data-content-placement="overlay"] .uxms-button:is([data-appearance="outline"], [data-appearance="ghost"]) {
+  --_fg: var(--uxms-component-card-fg);
+  --_bg-hover: color-mix(in srgb, var(--uxms-component-card-fg) 16%, transparent);
+  --_bg-active: color-mix(in srgb, var(--uxms-component-card-fg) 24%, transparent);
+}
+.uxms-card:is([data-surface="surface.inverse"], [data-surface="surface.image-overlay"]) .uxms-button[data-appearance="outline"],
+.uxms-card[data-content-placement="overlay"] .uxms-button[data-appearance="outline"] {
+  --_border: var(--uxms-component-card-fg);
+}
+/* A linked card's call to action is a cue, not a second target: clicks reach the stretched title link, and hovering
+   the card previews the cue's hover state. */
+.uxms-card__cta {
+  pointer-events: none;
+}
+.uxms-card__cta.uxms-link {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--uxms-component-card-body-font-family);
+  font-size: var(--uxms-component-card-body-font-size);
+  white-space: nowrap;
+}
+.uxms-card__cta-end {
+  margin-inline-start: var(--uxms-component-link-gap);
+}
+.uxms-card:is([data-surface="surface.inverse"], [data-surface="surface.image-overlay"], [data-content-placement="overlay"]) .uxms-card__cta.uxms-link {
+  color: var(--uxms-component-card-fg);
+}
+.uxms-card[data-interactive]:hover .uxms-card__cta.uxms-button {
+  background: var(--_bg-hover);
+}
+.uxms-card[data-interactive]:hover .uxms-card__cta.uxms-button[data-appearance="solid"] {
+  color: var(--uxms-component-button-tone-fg-hover, var(--_fg));
+  border-color: var(--_bg-hover);
+}
+.uxms-card[data-interactive]:hover .uxms-card__cta.uxms-link .uxms-link__label {
+  text-decoration-thickness: var(--uxms-component-link-underline-thickness-hover);
+}
+/* With a call to action the cue carries the hover feedback, so the title keeps its plain heading style. */
+.uxms-card[data-interactive]:has(.uxms-card__cta):hover .uxms-card__link {
+  text-decoration: none;
+}
+/* Card titles sit two Typography steps below the page scale, so the level changes size without outgrowing the card:
+   H2 uses the H4 style (2xl), H3 the H5 style (the title token, xl) and H4 the H6 style (lg). */
+.uxms-card__title {
+  --_title-size: var(--uxms-component-card-title-font-size);
+  --_title-size-narrow: var(--uxms-semantic-font-size-lg);
+  margin: 0;
+  font-family: var(--uxms-component-card-title-font-family);
+  font-size: var(--_title-size);
+  font-weight: var(--uxms-semantic-font-role-heading-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+  line-height: var(--uxms-semantic-font-role-heading-line-height);
+}
+h2.uxms-card__title {
+  --_title-size: var(--uxms-semantic-font-size-2xl);
+  --_title-size-narrow: var(--uxms-component-card-title-font-size);
+}
+h4.uxms-card__title {
+  --_title-size: var(--uxms-semantic-font-size-lg);
+  --_title-size-narrow: var(--uxms-semantic-font-size-md);
+}
+.uxms-card__body {
+  color: var(--uxms-component-card-muted);
+  font-family: var(--uxms-component-card-body-font-family);
+  font-size: var(--uxms-component-card-body-font-size);
+}
+.uxms-card__body > :first-child {
+  margin-block-start: 0;
+}
+.uxms-card__body > :last-child {
+  margin-block-end: 0;
+}
+.uxms-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uxms-semantic-space-gap-sm);
+  padding-block-start: var(--uxms-semantic-space-gap-sm);
+}
+.uxms-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+.uxms-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.uxms-card[data-interactive]:hover .uxms-card__link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.uxms-news-card[data-interactive]:hover .uxms-card__link {
+  text-decoration: none;
+}
+.uxms-card[data-interactive]:focus-within {
+  outline: var(--uxms-semantic-focus-width) solid var(--uxms-component-card-focus-ring-color);
+  outline-offset: var(--uxms-component-card-focus-offset);
+}
+.uxms-card__link:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 30rem) {
+  .uxms-card[data-orientation="horizontal"] {
+    grid-template-columns: none;
+  }
+  .uxms-card[data-orientation="horizontal"] .uxms-card__media.uxms-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Motion presets. Timing comes from the selected motion choice; keyframes are chosen by preset. */
+@keyframes uxms-enter-fade {
+  from { opacity: 0; }
+}
+@keyframes uxms-enter-slide {
+  from { opacity: 0; transform: translateY(var(--uxms-semantic-motion-distance)); }
+}
+@keyframes uxms-enter-scale {
+  from { opacity: 0; transform: scale(0.94); }
+}
+@keyframes uxms-enter-flip {
+  from { opacity: 0; transform: perspective(60rem) rotateX(-14deg); }
+}
+@keyframes uxms-enter-expand {
+  from { opacity: 0; transform: scaleY(0.85); }
+}
+.uxms-card[data-motion] {
+  animation-duration: var(--uxms-component-card-motion-duration);
+  animation-timing-function: var(--uxms-component-card-motion-easing);
+  animation-fill-mode: both;
+}
+.uxms-card[data-motion="fade"] { animation-name: uxms-enter-fade; }
+.uxms-card[data-motion="slide"] { animation-name: uxms-enter-slide; }
+.uxms-card[data-motion="scale"] { animation-name: uxms-enter-scale; }
+.uxms-card[data-motion="flip"] { animation-name: uxms-enter-flip; transform-origin: 50% 0; }
+.uxms-card[data-motion="expand"] { animation-name: uxms-enter-expand; transform-origin: 50% 0; }
+.uxms-card[data-expanded="true"] > .uxms-card__content > .uxms-card__body {
+  animation: uxms-enter-expand var(--uxms-component-card-motion-duration) var(--uxms-component-card-motion-easing) both;
+  transform-origin: 50% 0;
+}
+
+/* States */
+.uxms-card[data-selected] {
+  outline: var(--uxms-semantic-focus-width) solid var(--uxms-semantic-color-accent-border);
+  outline-offset: var(--uxms-component-card-focus-offset);
+}
+.uxms-card[data-dragging] {
+  box-shadow: var(--uxms-semantic-shadow-overlay);
+  transform: rotate(-1deg) scale(1.02);
+  cursor: grabbing;
+  z-index: 1;
+}
+.uxms-card__disclosure {
+  justify-self: start;
+}
+.uxms-card__disclosure > svg:last-child {
+  transition: transform var(--uxms-component-card-motion-duration) var(--uxms-component-card-motion-easing);
+}
+.uxms-card__disclosure[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+.uxms-button[data-selected] {
+  --_bg: var(--uxms-component-button-tone-bg-active);
+  --_fg: var(--uxms-component-button-tone-fg);
+  --_border: var(--uxms-component-button-tone-bg-active);
+}
+.uxms-button[data-selected]:is([data-appearance="outline"], [data-appearance="ghost"]) {
+  --_bg: var(--uxms-component-button-tone-subtle);
+  --_fg: var(--uxms-component-button-tone-text);
+  --_border: var(--uxms-component-button-tone-border);
+}
+
+[data-uxms-motion="reduce"] :is(.uxms-card, .uxms-card__body, .uxms-card__disclosure > svg) {
+  animation: none !important;
+  transition: none !important;
+}
+[data-uxms-motion="reduce"] .uxms-card[data-dragging] {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-uxms-motion="system"] :is(.uxms-card, .uxms-card__body, .uxms-card__disclosure > svg) {
+    animation: none !important;
+    transition: none !important;
+  }
+  [data-uxms-motion="system"] .uxms-card[data-dragging] {
+    transform: none;
+  }
+}
+
+.uxms-visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Media aspect ratios come from the Media primitive; horizontal cards fill the row height instead. */
+.uxms-card[data-orientation="horizontal"] .uxms-card__media[data-aspect] { aspect-ratio: auto; }
+
+/* Patterned surface: a dot texture drawn with the default border colour, so it adapts to every theme and mode. */
+.uxms-card[data-surface="surface.patterned"] {
+  background-image: radial-gradient(var(--uxms-semantic-color-border-default) 1px, transparent 1.5px);
+  background-size: 12px 12px;
+}
+
+/* Card content adapts to the width it actually receives (container queries), not the viewport. */
+.uxms-card__content {
+  container-type: inline-size;
+}
+@container (max-width: 16rem) {
+  .uxms-card__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .uxms-card__title {
+    font-size: var(--_title-size-narrow);
+  }
+}
+
+/* Shared field text ------------------------------------------------------- */
+.uxms-select__label {
+  font-size: var(--uxms-semantic-font-size-sm);
+}
+/* Choice options (Checkbox, Radio, Switch) are body text, not field labels. */
+.uxms-select__label {
+  font-family: var(--uxms-semantic-font-family-label);
+  font-weight: var(--uxms-semantic-font-role-label-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+}
+.uxms-checkbox__description,
+.uxms-select__description,
+.uxms-select__message {
+  margin: 0;
+  font-size: var(--uxms-semantic-font-size-sm);
+  color: var(--uxms-semantic-color-text-secondary);
+}
+.uxms-select__message {
+  display: flex;
+  align-items: center;
+  gap: var(--uxms-semantic-space-gap-sm);
+  color: var(--_status);
+}
+:is(.uxms-checkbox, .uxms-select)[data-status="error"] { --_status: var(--uxms-semantic-color-danger-text); --_border: var(--uxms-semantic-color-danger-border); }
+:is(.uxms-checkbox, .uxms-select)[data-status="warning"] { --_status: var(--uxms-semantic-color-warning-text); --_border: var(--uxms-semantic-color-warning-border); }
+:is(.uxms-checkbox, .uxms-select)[data-status="success"] { --_status: var(--uxms-semantic-color-success-text); --_border: var(--uxms-semantic-color-success-border); }
+
+/* Checkbox ---------------------------------------------------------------- */
+/* The option (label + supporting text) is centred in the density-aware control height, so the target height adds
+   space around the option rather than between the label and its supporting text. */
+.uxms-checkbox {
+  --_box: var(--uxms-component-checkbox-box-size-md);
+  --_gap: var(--uxms-component-checkbox-label-gap-md);
+  --_desc-fs: var(--uxms-component-checkbox-description-font-size-md);
+  --_border: var(--uxms-component-checkbox-border-color);
+  display: grid;
+  align-content: center;
+  gap: var(--uxms-component-checkbox-description-gap);
+  min-block-size: max(var(--uxms-semantic-size-control-md), var(--_touch, 0px));
+  box-sizing: border-box;
+  color: var(--uxms-component-checkbox-fg);
+  min-inline-size: 0;
+  /* As wide as the content, never wider than the container; Full width stretches it. */
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+.uxms-checkbox[data-full-width] { inline-size: auto; }
+.uxms-checkbox[data-size="sm"] { --_box: var(--uxms-component-checkbox-box-size-sm); --_fs: var(--uxms-component-checkbox-font-size-sm); --_gap: var(--uxms-component-checkbox-label-gap-sm); --_desc-fs: var(--uxms-component-checkbox-description-font-size-sm); }
+.uxms-checkbox[data-size="lg"] { --_box: var(--uxms-component-checkbox-box-size-lg); --_fs: var(--uxms-component-checkbox-font-size-lg); --_gap: var(--uxms-component-checkbox-label-gap-lg); --_desc-fs: var(--uxms-component-checkbox-description-font-size-lg); }
+.uxms-checkbox__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_gap);
+  font-size: var(--_fs, var(--uxms-component-checkbox-font-size-md));
+  line-height: var(--uxms-semantic-font-line-height-normal);
+}
+.uxms-checkbox__box {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  inline-size: var(--_box);
+  block-size: var(--_box);
+  /* Centre the box on the label's first line, not on the label + wrapped lines. */
+  margin-block-start: max(0px, calc((1lh - var(--_box)) / 2));
+}
+.uxms-checkbox__input {
+  appearance: none;
+  margin: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: var(--uxms-component-checkbox-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-checkbox-radius);
+  background: var(--uxms-component-checkbox-bg);
+  cursor: pointer;
+  transition: background-color var(--uxms-component-checkbox-duration) ease, border-color var(--uxms-component-checkbox-duration) ease;
+}
+.uxms-checkbox__input:is(:checked, :indeterminate) {
+  border-color: var(--uxms-component-checkbox-tone-bg);
+  background: var(--uxms-component-checkbox-tone-bg);
+}
+.uxms-checkbox__input:focus-visible {
+  outline: var(--uxms-component-checkbox-focus-ring-width) solid var(--uxms-component-checkbox-focus-ring-color);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+.uxms-checkbox__mark {
+  position: absolute;
+  inset: 12%;
+  fill: none;
+  stroke: var(--uxms-component-checkbox-tone-fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  opacity: 0;
+}
+.uxms-checkbox__input:is(:checked, :indeterminate) + .uxms-checkbox__mark { opacity: 1; }
+/* Supporting text starts under the label, not under the box. */
+.uxms-checkbox > :is(.uxms-checkbox__description, .uxms-checkbox__message) {
+  padding-inline-start: calc(var(--_box) + var(--_gap));
+}
+.uxms-checkbox > .uxms-checkbox__description {
+  font-size: var(--_desc-fs);
+}
+.uxms-checkbox[data-disabled] .uxms-checkbox__box { opacity: var(--uxms-component-checkbox-disabled-opacity); background-color: var(--uxms-semantic-color-disabled-bg); color: var(--uxms-semantic-color-disabled-fg); border-color: var(--uxms-semantic-color-disabled-border); }
+.uxms-checkbox[data-disabled] .uxms-checkbox__input { cursor: not-allowed; }
+@media (forced-colors: active) {
+  .uxms-checkbox__input:is(:checked, :indeterminate) { background: Highlight; border-color: Highlight; }
+  .uxms-checkbox__mark { stroke: HighlightText; }
+}
+
+/* Select ------------------------------------------------------------------ */
+.uxms-select {
+  --_h: var(--uxms-component-select-height-md);
+  --_border: var(--uxms-component-select-border-color);
+  --_border-hover: var(--uxms-component-select-border-color-hover);
+  --_field-bg: var(--uxms-component-select-bg);
+  --_field-bg-hover: var(--uxms-component-select-bg-hover);
+  display: grid;
+  align-content: start;
+  gap: var(--uxms-semantic-space-gap-sm);
+  color: var(--uxms-component-select-fg);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.uxms-select[data-full-width] { inline-size: 100%; }
+.uxms-select[data-size="sm"] { --_h: var(--uxms-component-select-height-sm); }
+.uxms-select[data-size="lg"] { --_h: var(--uxms-component-select-height-lg); }
+.uxms-select[data-status="error"] { --_border: var(--uxms-component-select-status-error-border); --_border-hover: var(--_border); --_field-bg: var(--uxms-component-select-status-error-bg); --_field-bg-hover: var(--uxms-component-select-status-error-bg-hover); }
+.uxms-select[data-status="warning"] { --_border: var(--uxms-component-select-status-warning-border); --_border-hover: var(--_border); --_field-bg: var(--uxms-component-select-status-warning-bg); --_field-bg-hover: var(--uxms-component-select-status-warning-bg-hover); }
+.uxms-select[data-status="success"] { --_border: var(--uxms-component-select-status-success-border); --_border-hover: var(--_border); --_field-bg: var(--uxms-component-select-status-success-bg); --_field-bg-hover: var(--uxms-component-select-status-success-bg-hover); }
+.uxms-select__control {
+  position: relative;
+  display: grid;
+  align-items: center;
+}
+.uxms-select__field {
+  appearance: none;
+  min-block-size: var(--_h);
+  padding-inline: var(--uxms-component-select-padding-x) calc(var(--uxms-component-select-padding-x) * 2 + 1.25em);
+  border: var(--uxms-component-select-border-width) solid var(--_border);
+  border-radius: var(--uxms-component-select-corners);
+  clip-path: var(--uxms-component-select-clip);
+  background: var(--_field-bg);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.uxms-select__field:is(:hover, [data-preview-state="hover"]) {
+  border-color: var(--_border-hover);
+  background: var(--_field-bg-hover);
+}
+.uxms-select__field:is(:focus-visible, [data-preview-state="focus"]) {
+  border-color: var(--_border-focus, var(--_border));
+  background: var(--_field-bg-focus);
+  outline: var(--uxms-component-select-focus-ring-width) solid var(--uxms-component-select-focus-ring-color);
+  outline-offset: var(--uxms-component-select-focus-offset);
+}
+.uxms-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--uxms-component-select-padding-x);
+  pointer-events: none;
+  color: var(--uxms-component-select-muted);
+}
+/* Field status: the chevron takes the intent; the chosen value reads stronger than the label, message and icons around it. */
+.uxms-select:is([data-status="error"], [data-status="warning"], [data-status="success"]) .uxms-select__chevron {
+  color: var(--_status);
+}
+.uxms-select:is([data-status="error"], [data-status="warning"], [data-status="success"]) .uxms-select__field {
+  color: color-mix(in srgb, var(--_status) 55%, var(--uxms-component-select-fg, currentColor));
+}
+.uxms-select[data-disabled] .uxms-select__control { opacity: var(--uxms-component-select-disabled-opacity); background-color: var(--uxms-semantic-color-disabled-bg); color: var(--uxms-semantic-color-disabled-fg); border-color: var(--uxms-semantic-color-disabled-border); }
+.uxms-select[data-disabled] .uxms-select__field { background-color: var(--uxms-semantic-color-disabled-bg); border-color: var(--_border-disabled, var(--uxms-semantic-color-disabled-border)); cursor: not-allowed; }
+
+/* Dialog ------------------------------------------------------------------ */
+.uxms-dialog {
+  inline-size: min(var(--uxms-component-dialog-width-md), calc(100vw - 2rem));
+  max-block-size: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--uxms-component-dialog-border-color);
+  border-radius: var(--uxms-component-dialog-corners);
+  clip-path: var(--uxms-component-dialog-clip);
+  background: var(--uxms-component-dialog-bg);
+  color: var(--uxms-component-dialog-fg);
+  box-shadow: var(--uxms-component-dialog-shadow);
+}
+.uxms-dialog[data-size="sm"] { inline-size: min(var(--uxms-component-dialog-width-sm), calc(100vw - 2rem)); }
+.uxms-dialog[data-size="lg"] { inline-size: min(var(--uxms-component-dialog-width-lg), calc(100vw - 2rem)); }
+.uxms-dialog::backdrop { background: var(--uxms-semantic-color-overlay-scrim); opacity: 0.6; }
+.uxms-dialog[open][data-motion] {
+  animation: uxms-enter-scale var(--uxms-component-dialog-duration) var(--uxms-component-dialog-easing) both;
+}
+.uxms-dialog[open][data-motion="fade"] { animation-name: uxms-enter-fade; }
+.uxms-dialog[open][data-motion="slide"] { animation-name: uxms-enter-slide; }
+.uxms-dialog[open][data-motion="flip"] { animation-name: uxms-enter-flip; }
+.uxms-dialog[open][data-motion="expand"] { animation-name: uxms-enter-expand; }
+.uxms-dialog__surface {
+  display: grid;
+  gap: var(--uxms-component-dialog-gap);
+  padding: var(--uxms-component-dialog-padding);
+}
+.uxms-dialog__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--uxms-component-dialog-gap);
+}
+.uxms-dialog__title {
+  margin: 0;
+  font-family: var(--uxms-semantic-font-family-heading);
+  font-size: var(--uxms-semantic-font-size-xl);
+  font-weight: var(--uxms-semantic-font-role-heading-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+  line-height: var(--uxms-semantic-font-role-heading-line-height);
+}
+.uxms-dialog__description { color: var(--uxms-component-dialog-muted); }
+.uxms-dialog__description > :first-child { margin-block-start: 0; }
+.uxms-dialog__body { display: grid; gap: var(--uxms-component-dialog-gap); }
+.uxms-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--uxms-semantic-space-gap-sm);
+}
+
+/* Tabs -------------------------------------------------------------------- */
+.uxms-tabs {
+  --_h: var(--uxms-component-tabs-height-md);
+  display: grid;
+  /* A single shrinkable column: wide panel content (e.g. a data table) scrolls in its own region instead of widening the tabs. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--uxms-component-tabs-gap);
+  color: var(--uxms-component-tabs-fg);
+  /* The nav is a size container, so the tabs always span the available width; Hug Content applies to the labels. */
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.uxms-tabs[data-full-width] { inline-size: 100%; }
+.uxms-tabs[data-size="sm"] { --_h: var(--uxms-component-tabs-height-sm); }
+.uxms-tabs[data-size="lg"] { --_h: var(--uxms-component-tabs-height-lg); }
+.uxms-tabs__nav {
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.uxms-tabs__panel {
+  min-inline-size: 0;
+}
+/* The shown panel replays this each time it leaves `hidden`, giving a subtle section change. */
+.uxms-tabs__panel:not([hidden]) {
+  animation: uxms-tabs-panel-in var(--uxms-component-tabs-duration) ease both;
+}
+@keyframes uxms-tabs-panel-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uxms-tabs__indicator[data-ready] { transition: none; }
+  .uxms-tabs__panel:not([hidden]) { animation: none; }
+}
+.uxms-tabs__list {
+  position: relative;
+  display: flex;
+  gap: var(--uxms-component-tabs-gap);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.uxms-tabs:not([data-full-width]) .uxms-tabs__list { inline-size: fit-content; max-inline-size: 100%; }
+.uxms-tabs:not([data-full-width])[data-variant="line"] .uxms-tabs__list { inline-size: 100%; }
+.uxms-tabs[data-variant="line"] .uxms-tabs__list { border-block-end: 1px solid var(--uxms-component-tabs-border-color); gap: 0; }
+.uxms-tabs[data-variant="enclosed"] .uxms-tabs__list {
+  padding: 4px;
+  background: var(--uxms-component-tabs-surface);
+  border-radius: var(--uxms-component-tabs-corners);
+  gap: 4px;
+}
+.uxms-tabs__tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uxms-component-tabs-gap);
+  min-block-size: var(--_h);
+  padding-inline: var(--uxms-component-tabs-padding-x);
+  border: 0;
+  background: transparent;
+  color: var(--uxms-component-tabs-muted);
+  font: inherit;
+  font-family: var(--uxms-semantic-font-family-label);
+  font-weight: var(--uxms-semantic-font-role-label-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--uxms-component-tabs-duration) ease, background-color var(--uxms-component-tabs-duration) ease, box-shadow var(--uxms-component-tabs-duration) ease;
+}
+.uxms-tabs[data-full-width] .uxms-tabs__tab { flex: 1 1 0; min-inline-size: max-content; }
+.uxms-tabs__tab:hover:not(:disabled) { color: var(--uxms-component-tabs-fg); }
+.uxms-tabs__tab[aria-selected="true"] { color: var(--uxms-component-tabs-tone-text); }
+/* One indicator slides under the selected tab; the selected tab itself only changes its text color. */
+.uxms-tabs__indicator {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 0;
+  inline-size: var(--_w, 0);
+  block-size: var(--_h, 0);
+  transform: translate(var(--_x, 0), var(--_y, 0));
+  pointer-events: none;
+}
+.uxms-tabs__indicator[data-ready] {
+  transition: transform var(--uxms-component-tabs-duration) ease, inline-size var(--uxms-component-tabs-duration) ease, block-size var(--uxms-component-tabs-duration) ease;
+}
+.uxms-tabs[data-variant="line"] .uxms-tabs__indicator {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  block-size: var(--uxms-component-tabs-indicator-width);
+  transform: translateX(var(--_x, 0));
+  background: var(--uxms-component-tabs-tone-bg);
+}
+.uxms-tabs[data-variant="pill"] .uxms-tabs__indicator { border-radius: var(--uxms-radius-pill); background: var(--uxms-component-tabs-tone-bg); }
+.uxms-tabs[data-variant="enclosed"] .uxms-tabs__indicator { border-radius: var(--uxms-component-tabs-corners); background: var(--uxms-semantic-color-surface-raised); box-shadow: var(--uxms-semantic-shadow-raised); }
+.uxms-tabs[data-variant="pill"] .uxms-tabs__tab { border-radius: var(--uxms-radius-pill); }
+.uxms-tabs[data-variant="pill"] .uxms-tabs__tab[aria-selected="true"] { color: var(--uxms-component-tabs-tone-fg); }
+.uxms-tabs[data-variant="enclosed"] .uxms-tabs__tab { border-radius: var(--uxms-component-tabs-corners); }
+.uxms-tabs__tab:disabled { opacity: var(--uxms-semantic-opacity-disabled); background-color: var(--uxms-semantic-color-disabled-bg); color: var(--uxms-semantic-color-disabled-fg); border-color: var(--uxms-semantic-color-disabled-border); cursor: not-allowed; }
+.uxms-tabs__tab:focus-visible,
+.uxms-tabs__panel:focus-visible {
+  outline: var(--uxms-component-tabs-focus-ring-width) solid var(--uxms-component-tabs-focus-ring-color);
+  outline-offset: calc(-1 * var(--uxms-component-tabs-focus-ring-width));
+}
+/* The adaptive select is the Select field itself, so its height, padding, border and focus ring stay identical. */
+.uxms-tabs__select { display: none; inline-size: 100%; }
+.uxms-tabs__select .uxms-select__field { inline-size: 100%; }
+.uxms-tabs__select[data-has-icon] .uxms-select__field { padding-inline-start: calc(var(--uxms-component-select-padding-x) * 2 + 1.25em); }
+.uxms-tabs__select-icon {
+  position: absolute;
+  inset-inline-start: var(--uxms-component-select-padding-x);
+  pointer-events: none;
+  color: var(--uxms-component-select-muted);
+}
+/* Adaptive navigation: hidden controls are display:none, so assistive technology sees only one. */
+@container (max-width: 24rem) {
+  .uxms-tabs[data-adaptive] .uxms-tabs__list { display: none; }
+  .uxms-tabs[data-adaptive] .uxms-tabs__select { display: grid; }
+}
+
+/* Data table -------------------------------------------------------------- */
+.uxms-table {
+  max-inline-size: 100%;
+  max-block-size: 28rem;
+  overflow: auto;
+  border: 1px solid var(--uxms-component-table-border-color);
+  border-radius: var(--uxms-component-table-corners);
+  background: var(--uxms-component-table-bg);
+}
+.uxms-table:focus-visible {
+  outline: var(--uxms-component-table-focus-ring-width) solid var(--uxms-component-table-focus-ring-color);
+  outline-offset: var(--uxms-semantic-focus-offset);
+}
+.uxms-table__table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--uxms-component-table-fg);
+  font-variant-numeric: tabular-nums;
+}
+.uxms-table__caption {
+  padding: var(--uxms-component-table-cell-padding-y) var(--uxms-component-table-cell-padding-x);
+  text-align: start;
+  font-family: var(--uxms-semantic-font-family-heading);
+  font-weight: var(--uxms-semantic-font-role-heading-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+}
+.uxms-table th,
+.uxms-table td {
+  padding: var(--uxms-component-table-cell-padding-y) var(--uxms-component-table-cell-padding-x);
+  border-block-start: 1px solid var(--uxms-component-table-border-color);
+  text-align: start;
+  vertical-align: top;
+}
+.uxms-table thead th {
+  background: var(--uxms-component-table-header-bg);
+  color: var(--uxms-component-table-muted);
+  font-size: var(--uxms-semantic-font-size-sm);
+  font-weight: var(--uxms-semantic-font-role-label-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+  white-space: nowrap;
+}
+.uxms-table[data-sticky] thead th { position: sticky; top: 0; z-index: 1; }
+.uxms-table tbody th { font-weight: var(--uxms-semantic-font-role-label-weight); letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing); text-transform: var(--uxms-semantic-font-role-label-text-transform); }
+.uxms-table [data-align="end"] { text-align: end; }
+.uxms-table [data-align="center"] { text-align: center; }
+.uxms-table[data-striped] tbody tr:nth-child(even) > * { background: var(--uxms-component-table-stripe-bg); }
+.uxms-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.uxms-table__sort:focus-visible {
+  outline: var(--uxms-component-table-focus-ring-width) solid var(--uxms-component-table-focus-ring-color);
+  outline-offset: 2px;
+}
+.uxms-table__sort-icon { opacity: 0.35; transition: transform var(--uxms-semantic-motion-duration-fast) ease; }
+th[aria-sort="ascending"] .uxms-table__sort-icon { opacity: 1; transform: rotate(180deg); color: var(--uxms-component-table-accent); }
+th[aria-sort="descending"] .uxms-table__sort-icon { opacity: 1; color: var(--uxms-component-table-accent); }
+.uxms-table__empty { color: var(--uxms-component-table-muted); text-align: center; }
+
+/* Calendar ---------------------------------------------------------------- */
+.uxms-calendar {
+  display: inline-grid;
+  min-inline-size: 0;
+  gap: var(--uxms-component-calendar-gap);
+  padding: var(--uxms-component-calendar-padding);
+  border: 1px solid var(--uxms-component-calendar-border-color);
+  border-radius: var(--uxms-component-calendar-corners);
+  clip-path: var(--uxms-component-calendar-clip);
+  background: var(--uxms-component-calendar-bg);
+  color: var(--uxms-component-calendar-fg);
+  max-inline-size: 100%;
+}
+.uxms-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uxms-component-calendar-gap);
+}
+.uxms-calendar__month {
+  margin: 0;
+  font-family: var(--uxms-semantic-font-family-heading);
+  font-weight: var(--uxms-semantic-font-role-heading-weight);
+  letter-spacing: var(--uxms-semantic-font-role-heading-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-heading-text-transform);
+}
+.uxms-calendar__nav,
+.uxms-calendar__day {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--uxms-component-calendar-cell-size);
+  max-inline-size: 100%;
+  block-size: var(--uxms-component-calendar-cell-size);
+  padding: 0;
+  border: 0;
+  border-radius: var(--uxms-component-calendar-day-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.uxms-calendar__nav:hover:not(:disabled),
+.uxms-calendar__day:hover:not(:disabled) { background: var(--uxms-component-calendar-tone-subtle); }
+.uxms-calendar__day[aria-current="date"] { box-shadow: inset 0 0 0 1px var(--uxms-component-calendar-tone-border); font-weight: 700; }
+.uxms-calendar__day[aria-pressed="true"] { background: var(--uxms-component-calendar-tone-bg); color: var(--uxms-component-calendar-tone-fg); }
+.uxms-calendar__nav:disabled,
+.uxms-calendar__day:disabled { opacity: var(--uxms-semantic-opacity-disabled); background-color: var(--uxms-semantic-color-disabled-bg); color: var(--uxms-semantic-color-disabled-fg); border-color: var(--uxms-semantic-color-disabled-border); cursor: not-allowed; }
+.uxms-calendar__nav:focus-visible,
+.uxms-calendar__day:focus-visible {
+  outline: var(--uxms-component-calendar-focus-ring-width) solid var(--uxms-component-calendar-focus-ring-color);
+  outline-offset: 1px;
+}
+.uxms-calendar__grid { border-collapse: collapse; table-layout: fixed; inline-size: 100%; }
+.uxms-calendar__grid th {
+  padding-block-end: 4px;
+  color: var(--uxms-component-calendar-muted);
+  font-size: var(--uxms-semantic-font-size-xs);
+  font-weight: var(--uxms-semantic-font-role-label-weight);
+  letter-spacing: var(--uxms-semantic-font-role-label-letter-spacing);
+  text-transform: var(--uxms-semantic-font-role-label-text-transform);
+}
+.uxms-calendar__grid abbr { text-decoration: none; }
+.uxms-calendar__grid td { padding: 1px; }
+
+[data-uxms-motion="reduce"] .uxms-dialog[open] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  [data-uxms-motion="system"] .uxms-dialog[open] { animation: none !important; }
+}
+
+/* Semantic text styles: intent names, never raw HTML levels. Display, heading and body sizes are fluid clamp() values. */
+.uxms-text-display-l { font-family: var(--uxms-semantic-text-display-l-family); font-size: var(--uxms-semantic-text-display-l-size); font-weight: var(--uxms-semantic-text-display-l-weight); line-height: var(--uxms-semantic-text-display-l-line-height); letter-spacing: var(--uxms-semantic-text-display-l-letter-spacing); }
+.uxms-text-display-m { font-family: var(--uxms-semantic-text-display-m-family); font-size: var(--uxms-semantic-text-display-m-size); font-weight: var(--uxms-semantic-text-display-m-weight); line-height: var(--uxms-semantic-text-display-m-line-height); letter-spacing: var(--uxms-semantic-text-display-m-letter-spacing); }
+.uxms-text-display-s { font-family: var(--uxms-semantic-text-display-s-family); font-size: var(--uxms-semantic-text-display-s-size); font-weight: var(--uxms-semantic-text-display-s-weight); line-height: var(--uxms-semantic-text-display-s-line-height); letter-spacing: var(--uxms-semantic-text-display-s-letter-spacing); }
+.uxms-text-heading-xl { font-family: var(--uxms-semantic-text-heading-xl-family); font-size: var(--uxms-semantic-text-heading-xl-size); font-weight: var(--uxms-semantic-text-heading-xl-weight); line-height: var(--uxms-semantic-text-heading-xl-line-height); letter-spacing: var(--uxms-semantic-text-heading-xl-letter-spacing); }
+.uxms-text-heading-l { font-family: var(--uxms-semantic-text-heading-l-family); font-size: var(--uxms-semantic-text-heading-l-size); font-weight: var(--uxms-semantic-text-heading-l-weight); line-height: var(--uxms-semantic-text-heading-l-line-height); letter-spacing: var(--uxms-semantic-text-heading-l-letter-spacing); }
+.uxms-text-heading-m { font-family: var(--uxms-semantic-text-heading-m-family); font-size: var(--uxms-semantic-text-heading-m-size); font-weight: var(--uxms-semantic-text-heading-m-weight); line-height: var(--uxms-semantic-text-heading-m-line-height); letter-spacing: var(--uxms-semantic-text-heading-m-letter-spacing); }
+.uxms-text-heading-s { font-family: var(--uxms-semantic-text-heading-s-family); font-size: var(--uxms-semantic-text-heading-s-size); font-weight: var(--uxms-semantic-text-heading-s-weight); line-height: var(--uxms-semantic-text-heading-s-line-height); letter-spacing: var(--uxms-semantic-text-heading-s-letter-spacing); }
+.uxms-text-body-l { font-family: var(--uxms-semantic-text-body-l-family); font-size: var(--uxms-semantic-text-body-l-size); font-weight: var(--uxms-semantic-text-body-l-weight); line-height: var(--uxms-semantic-text-body-l-line-height); letter-spacing: var(--uxms-semantic-text-body-l-letter-spacing); }
+.uxms-text-body-m { font-family: var(--uxms-semantic-text-body-m-family); font-size: var(--uxms-semantic-text-body-m-size); font-weight: var(--uxms-semantic-text-body-m-weight); line-height: var(--uxms-semantic-text-body-m-line-height); letter-spacing: var(--uxms-semantic-text-body-m-letter-spacing); }
+.uxms-text-body-s { font-family: var(--uxms-semantic-text-body-s-family); font-size: var(--uxms-semantic-text-body-s-size); font-weight: var(--uxms-semantic-text-body-s-weight); line-height: var(--uxms-semantic-text-body-s-line-height); letter-spacing: var(--uxms-semantic-text-body-s-letter-spacing); }
+.uxms-text-label { font-family: var(--uxms-semantic-text-label-family); font-size: var(--uxms-semantic-text-label-size); font-weight: var(--uxms-semantic-text-label-weight); line-height: var(--uxms-semantic-text-label-line-height); letter-spacing: var(--uxms-semantic-text-label-letter-spacing); }
+.uxms-text-label-small { font-family: var(--uxms-semantic-text-label-small-family); font-size: var(--uxms-semantic-text-label-small-size); font-weight: var(--uxms-semantic-text-label-small-weight); line-height: var(--uxms-semantic-text-label-small-line-height); letter-spacing: var(--uxms-semantic-text-label-small-letter-spacing); }
+.uxms-text-mono { font-family: var(--uxms-semantic-text-mono-family); font-size: var(--uxms-semantic-text-mono-size); font-weight: var(--uxms-semantic-text-mono-weight); line-height: var(--uxms-semantic-text-mono-line-height); letter-spacing: var(--uxms-semantic-text-mono-letter-spacing); }
+.uxms-text-mono-small { font-family: var(--uxms-semantic-text-mono-small-family); font-size: var(--uxms-semantic-text-mono-small-size); font-weight: var(--uxms-semantic-text-mono-small-weight); line-height: var(--uxms-semantic-text-mono-small-line-height); letter-spacing: var(--uxms-semantic-text-mono-small-letter-spacing); }
+
+/* Data, money, timers and tracking IDs use tabular figures so numbers never jitter horizontally. */
+:is(.uxms-table, .uxms-simple-table, .uxms-stat, .uxms-progress-bar, .uxms-number-input, .uxms-pagination, .uxms-text-mono, .uxms-text-mono-small, [data-numeric="tabular"]) { font-variant-numeric: var(--uxms-semantic-font-numeric-tabular); }
