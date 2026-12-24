@@ -12,7 +12,7 @@ const meta = {
     uxms: { system: "studio" },
     docs: {
       description: {
-        component: "Mountain-to-map variants reveal a map and sequenced city markers on scroll. The digital landscape, also used on the homepage, uses the Eden Mountain artwork to shape a shimmering particle surface. Each city sends a small ripple through nearby dots that gently settles as the label fades in. The pointer lifts a local peak. All terrain is illustrative, not geographic elevation data. Reduced motion shows static scenes. Navigation is included as composition context.",
+        component: "Mountain-to-map variants reveal a map and sequenced city markers on scroll. The digital landscape, also used on the homepage, uses the Eden Mountain artwork to shape a shimmering particle surface. Each city sends a small ripple through nearby dots that gently settles as the label fades in, and a second ripple as its dot fades away. The pointer lifts a local peak. All terrain is illustrative, not geographic elevation data. Reduced motion shows static scenes. Navigation is included as composition context.",
       },
     },
   },

@@ -133,6 +133,40 @@ try {
     return changed / 3;
   });
   assert.ok(smallDotRipple > 200, `ripple remains visible among smaller particles (${smallDotRipple} changed pixels)`);
+  const fadeRipple = await cities.first().evaluate(async element => {
+    const animations = element.parentElement.getAnimations({ subtree: true });
+    const own = new Set(element.getAnimations({ subtree: true }));
+    const dot = element.querySelector(".eden-digital-landscape__city-dot");
+    const context = document.querySelector(".eden-digital-landscape canvas").getContext("2d");
+    const box = element.getBoundingClientRect();
+    for (const animation of animations) { animation.pause(); animation.currentTime = 0; }
+    const sample = async time => {
+      for (const animation of own) animation.currentTime = time;
+      await new Promise(resolve => setTimeout(resolve, 65));
+      return context.getImageData(Math.round(box.left + box.width / 2) - 160, Math.round(box.bottom) - 75, 320, 150).data;
+    };
+    const stages = [];
+    for (const time of [4000, 4650, 5700]) {
+      const baseline = await sample(3800);
+      const pixels = await sample(time);
+      let changed = 0;
+      let distance = 0;
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (Math.abs(pixels[i] - baseline[i]) <= 50) continue;
+        changed++;
+        const pixel = (i - 3) / 4;
+        distance += Math.hypot(pixel % 320 - 160, (Math.floor(pixel / 320) - 75) * 2.5);
+      }
+      stages.push({ dot: Number(getComputedStyle(dot).opacity), changed, radius: distance / Math.max(1, changed) });
+    }
+    for (const animation of animations) animation.play();
+    return stages;
+  });
+  const [beforeFade, duringFade, afterFade] = fadeRipple;
+  assert.ok(beforeFade.dot === 1 && beforeFade.changed < 30, `no ripple while the dot is lit (${beforeFade.changed} changed pixels)`);
+  assert.ok(duringFade.dot < 0.1 && duringFade.changed > 30 && duringFade.changed > beforeFade.changed * 3, `the fading dot sends a second ripple (${duringFade.changed} changed pixels)`);
+  assert.ok(duringFade.radius < outer.radius * 0.8, `the exit ripple is smaller than the appear ripple (${duringFade.radius.toFixed(1)}px vs ${outer.radius.toFixed(1)}px)`);
+  assert.ok(afterFade.changed < duringFade.changed * 0.2, `the fade ripple settles (${afterFade.changed} changed pixels)`);
   assert.equal(await cities.first().evaluate(element => element.closest("[aria-hidden]")?.getAttribute("aria-hidden")), "true", "decorative city labels are hidden from assistive technology");
   assert.equal(await page.getByRole("heading", { name: "The First ENOR trading platform." }).count(), 1);
   assert.equal(await page.getByRole("link", { name: "Register", exact: true }).last().getAttribute("href"), "#register");

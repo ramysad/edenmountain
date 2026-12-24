@@ -5,6 +5,11 @@ import { createTerrain, sampleMountain, type TerrainPoint } from "./landscape-te
 import "./digital-landscape.css";
 
 const MOUNTAIN = new URL("../../../../../src/assets/images/graphic-mountain.webp", import.meta.url).href;
+const RIPPLE_STARTS = [
+  { progress: 0.02, scale: 1 },
+  { progress: 0.43, scale: 0.65 },
+] as const;
+const RIPPLE_DURATION = 0.12;
 
 export function DigitalLandscape() {
   const sceneRef = useRef<HTMLElement>(null);
@@ -87,16 +92,23 @@ export function DigitalLandscape() {
     };
 
     // The dot's animation clock also pauses the surface wave when the hero is offscreen.
-    const activeRipple = () => {
+    // Ripples start as the dot lights (eden-landscape-dot 0–3%) and midway through its fade (41–45%).
+    // Staggered cities can overlap, so every active ripple is returned.
+    const activeRipples = () => {
+      const active: { origin: TerrainPoint; radius: number; amplitude: number }[] = [];
       for (const { origin, effect } of ripples) {
         const progress = effect.getComputedTiming().progress;
-        if (progress == null || progress <= 0.02 || progress >= 0.14) continue;
-        const t = (progress - 0.02) / 0.12;
-        const radius = Math.min(width, height) * 0.1 * t;
-        // Crest early and taper the wave to zero with no abrupt stop.
-        const amplitude = Math.sin(Math.PI * t) * (1 - t);
-        return { origin, radius, amplitude };
+        if (progress == null) continue;
+        for (const { progress: start, scale } of RIPPLE_STARTS) {
+          if (progress <= start || progress >= start + RIPPLE_DURATION) continue;
+          const t = (progress - start) / RIPPLE_DURATION;
+          const radius = Math.min(width, height) * 0.1 * scale * t;
+          // Crest early and taper the wave to zero with no abrupt stop.
+          const amplitude = Math.sin(Math.PI * t) * (1 - t);
+          active.push({ origin, radius, amplitude });
+        }
       }
+      return active;
     };
 
     const draw = () => {
@@ -107,7 +119,7 @@ export function DigitalLandscape() {
       const lift = radius * 0.48;
       const strength = pointer.strength ** 2 * (3 - 2 * pointer.strength);
       const taperHeight = height * (width <= 600 ? 0.12 : 0.18);
-      const ripple = activeRipple();
+      const activeWaves = activeRipples();
       for (const point of points) {
         const { x, y, sparkle, mountain, marker } = point;
         const wave = point.waveScale * (Math.sin(point.phaseX + phase * 0.65) * 0.65
@@ -118,12 +130,13 @@ export function DigitalLandscape() {
         const distanceSquared = dx * dx + dy * dy;
         const influence = distanceSquared < 1 ? strength * point.response * (1 - Math.sqrt(distanceSquared)) ** 3 : 0;
         let swell = 0;
-        if (ripple && !mountain && !marker) {
-          const rx = x - ripple.origin.x;
-          const ry = (y - ripple.origin.y) * 2.5;
-          if (Math.abs(rx) < ripple.radius + 20 && Math.abs(ry) < ripple.radius + 20) {
+        if (!mountain && !marker) {
+          for (const ripple of activeWaves) {
+            const rx = x - ripple.origin.x;
+            const ry = (y - ripple.origin.y) * 2.5;
+            if (Math.abs(rx) >= ripple.radius + 20 || Math.abs(ry) >= ripple.radius + 20) continue;
             const distance = Math.abs(Math.sqrt(rx * rx + ry * ry) - ripple.radius);
-            if (distance < 20) swell = ripple.amplitude * (1 + Math.cos(distance * Math.PI / 20)) * 0.5;
+            if (distance < 20) swell = Math.max(swell, ripple.amplitude * (1 + Math.cos(distance * Math.PI / 20)) * 0.5);
           }
         }
         const smallDot = Math.max(0, Math.min(1, (1.5 - point.radius) / 0.8));
